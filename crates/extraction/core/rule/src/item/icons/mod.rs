@@ -1,0 +1,75 @@
+use crate::Rule;
+use crate::archive_path::ArchivePath;
+use crate::icons::Icons;
+use crate::source_file::SourceFile;
+use domain_driven_design_core::layer::{DomainLayer, Layer};
+use domain_driven_design_core::value_object::ValueObject;
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct ItemIcons {
+    icons: Icons,
+}
+
+impl Layer for ItemIcons {
+    type Layer = DomainLayer;
+}
+
+impl ValueObject for ItemIcons {}
+
+impl ItemIcons {
+    pub fn icons(&self) -> &Icons {
+        &self.icons
+    }
+}
+
+impl Rule for ItemIcons {
+    fn recognizes_path(path: &ArchivePath) -> bool {
+        path.is_base_file() && path.file_name() == "itemfunc.txt"
+    }
+
+    fn parse_file(source_file: &SourceFile) -> Self {
+        let text = source_file.text();
+        let icons = Icons::from((text, "Art"));
+        Self { icons }
+    }
+
+    fn merge_file(self, supplement: Self) -> Self {
+        supplement
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::source_file::tests::fixture::source_file_factory;
+
+    #[test]
+    fn one_file_alone_states_the_icons() {
+        let paths = [
+            "war3.w3mod:units/itemfunc.txt",
+            "war3.w3mod:units/commandfunc.txt",
+            "x/enus.w3mod:units/itemfunc.txt",
+        ]
+        .map(ArchivePath::from);
+
+        let flags = paths.each_ref().map(ItemIcons::recognizes_path);
+
+        assert_eq!(flags, [true, false, false]);
+    }
+
+    #[test]
+    fn the_last_file_replaces_the_icons() {
+        let source_file = source_file_factory(
+            "war3.w3mod:units/itemfunc.txt",
+            "[hpea]\nArt=peasant.blp\n",
+        );
+        let counterpart_file = source_file_factory(
+            "war3.w3mod:units/itemfunc.txt",
+            "[hpea]\nArt=former.blp\n",
+        );
+
+        let icons = ItemIcons::parse_file(&counterpart_file).append_file(&source_file);
+
+        assert_eq!(icons.icons().maybe_path("hpea"), Some("peasant.blp"));
+    }
+}

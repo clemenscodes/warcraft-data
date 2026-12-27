@@ -1,0 +1,29 @@
+[package]
+name = "warcraft_application"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The use cases on the catalog: units, abilities and commands, their listings and searches."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_core.workspace = true
+warcraft_core_ability.workspace = true
+warcraft_core_catalog.workspace = true
+warcraft_core_combat.workspace = true
+warcraft_core_command.workspace = true
+warcraft_core_grid.workspace = true
+warcraft_core_identity.workspace = true
+warcraft_core_object.workspace = true
+warcraft_core_race.workspace = true
+warcraft_core_statistics.workspace = true
+warcraft_core_unit.workspace = true
+
+[dev-dependencies]
+warcraft_core_catalog = { workspace = true, features = ["fixture"] }

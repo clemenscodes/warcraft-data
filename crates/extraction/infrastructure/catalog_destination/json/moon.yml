@@ -1,0 +1,28 @@
+$schema: '../../../../../.moon/cache/schemas/project.json'
+
+id: 'extraction_infrastructure_catalog_destination_json'
+language: 'rust'
+stack: 'systems'
+layer: 'library'
+tags: ['crate', 'extraction', 'infrastructure']
+
+dependsOn:
+  - 'extraction_application'
+  - 'extraction_core_record'
+  - 'warcraft_infrastructure_catalog_source_json'
+  - id: 'warcraft_core_ability'
+    scope: 'development'
+  - id: 'warcraft_core_command'
+    scope: 'development'
+  - id: 'warcraft_core_hotkey'
+    scope: 'development'
+  - id: 'warcraft_core_item'
+    scope: 'development'
+  - id: 'warcraft_core_quantity'
+    scope: 'development'
+  - id: 'warcraft_core_race'
+    scope: 'development'
+  - id: 'warcraft_core_unit'
+    scope: 'development'
+  - id: 'warcraft_core_upgrade'
+    scope: 'development'

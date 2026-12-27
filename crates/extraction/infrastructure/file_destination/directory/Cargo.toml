@@ -1,0 +1,17 @@
+[package]
+name = "extraction_infrastructure_file_destination_directory"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The port of the extracted files filled with a directory of the file system."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_core.workspace = true
+extraction_application.workspace = true

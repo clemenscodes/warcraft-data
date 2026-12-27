@@ -1,0 +1,19 @@
+$schema: '../../../.moon/cache/schemas/project.json'
+
+id: 'warcraft_application'
+language: 'rust'
+stack: 'systems'
+layer: 'library'
+tags: ['crate', 'warcraft', 'application']
+
+dependsOn:
+  - 'warcraft_core_ability'
+  - 'warcraft_core_catalog'
+  - 'warcraft_core_combat'
+  - 'warcraft_core_command'
+  - 'warcraft_core_grid'
+  - 'warcraft_core_identity'
+  - 'warcraft_core_object'
+  - 'warcraft_core_race'
+  - 'warcraft_core_statistics'
+  - 'warcraft_core_unit'

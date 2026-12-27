@@ -1,0 +1,18 @@
+[package]
+name = "keybind_core_layout"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The letters of the grid of a command card."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_core.workspace = true
+warcraft_core_grid.workspace = true
+warcraft_core_key.workspace = true

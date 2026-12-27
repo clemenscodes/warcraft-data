@@ -1,0 +1,28 @@
+[package]
+name = "keybind_core_conflict"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The graph of the conflicts between positions and the plan that resolves them."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_core.workspace = true
+keybind_core_command_card.workspace = true
+keybind_core_custom_keys.workspace = true
+keybind_core_layout.workspace = true
+keybind_core_slot.workspace = true
+warcraft_core_catalog.workspace = true
+warcraft_core_grid.workspace = true
+warcraft_core_identity.workspace = true
+warcraft_core_unit.workspace = true
+
+[dev-dependencies]
+keybind_core_slot = { workspace = true, features = ["fixture"] }
+warcraft_core_catalog = { workspace = true, features = ["fixture"] }

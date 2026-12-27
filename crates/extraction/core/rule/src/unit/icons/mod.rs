@@ -1,0 +1,75 @@
+use crate::Rule;
+use crate::archive_path::ArchivePath;
+use crate::icons::Icons;
+use crate::source_file::SourceFile;
+use domain_driven_design_core::layer::{DomainLayer, Layer};
+use domain_driven_design_core::value_object::ValueObject;
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct UnitIcons {
+    icons: Icons,
+}
+
+impl Layer for UnitIcons {
+    type Layer = DomainLayer;
+}
+
+impl ValueObject for UnitIcons {}
+
+impl UnitIcons {
+    pub fn icons(&self) -> &Icons {
+        &self.icons
+    }
+}
+
+impl Rule for UnitIcons {
+    fn recognizes_path(path: &ArchivePath) -> bool {
+        path.is_base_file() && path.file_name() == "unitskin.txt"
+    }
+
+    fn parse_file(source_file: &SourceFile) -> Self {
+        let text = source_file.text();
+        let icons = Icons::from((text, "Art"));
+        Self { icons }
+    }
+
+    fn merge_file(self, supplement: Self) -> Self {
+        supplement
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::source_file::tests::fixture::source_file_factory;
+
+    #[test]
+    fn one_file_alone_states_the_icons() {
+        let paths = [
+            "war3.w3mod:units/unitskin.txt",
+            "war3.w3mod:units/commandfunc.txt",
+            "x/enus.w3mod:units/unitskin.txt",
+        ]
+        .map(ArchivePath::from);
+
+        let flags = paths.each_ref().map(UnitIcons::recognizes_path);
+
+        assert_eq!(flags, [true, false, false]);
+    }
+
+    #[test]
+    fn the_last_file_replaces_the_icons() {
+        let source_file = source_file_factory(
+            "war3.w3mod:units/unitskin.txt",
+            "[hpea]\nArt=peasant.blp\n",
+        );
+        let counterpart_file = source_file_factory(
+            "war3.w3mod:units/unitskin.txt",
+            "[hpea]\nArt=former.blp\n",
+        );
+
+        let icons = UnitIcons::parse_file(&counterpart_file).append_file(&source_file);
+
+        assert_eq!(icons.icons().maybe_path("hpea"), Some("peasant.blp"));
+    }
+}

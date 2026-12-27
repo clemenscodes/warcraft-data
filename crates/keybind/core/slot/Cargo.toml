@@ -1,0 +1,22 @@
+[package]
+name = "keybind_core_slot"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The slots of a command card and what each one contains."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+fixture = []
+
+[dependencies]
+domain_driven_design_core.workspace = true
+keybind_core_hotkey.workspace = true
+warcraft_core_grid.workspace = true
+warcraft_core_identity.workspace = true

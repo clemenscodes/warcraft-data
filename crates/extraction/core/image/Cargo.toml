@@ -1,0 +1,19 @@
+[package]
+name = "extraction_core_image"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The images of the format BLP and their pixels."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+fixture = []
+
+[dependencies]
+domain_driven_design_core.workspace = true

@@ -1,0 +1,14 @@
+[CmdMove]
+Buttonpos=3,2
+
+[CmdStop]
+Buttonpos=0,2
+
+[CmdHoldPos]
+Buttonpos=1,2
+
+[CmdPatrol]
+Buttonpos=2,2
+
+[CmdAttack]
+Buttonpos=0,1

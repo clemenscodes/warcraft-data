@@ -1,0 +1,17 @@
+[package]
+name = "warcraft_core_upgrade"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The definition of an upgrade and the units it swaps."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_core.workspace = true
+warcraft_core_identity.workspace = true

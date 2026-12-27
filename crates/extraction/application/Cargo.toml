@@ -1,0 +1,23 @@
+[package]
+name = "extraction_application"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The use cases of the extraction: the catalog of an archive, its files and its images."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_core.workspace = true
+extraction_core_aggregation.workspace = true
+extraction_core_image.workspace = true
+extraction_core_record.workspace = true
+extraction_core_rule.workspace = true
+
+[dev-dependencies]
+extraction_core_image = { workspace = true, features = ["fixture"] }

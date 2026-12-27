@@ -1,0 +1,92 @@
+# The ubiquitous language
+
+| Word | What it means |
+|---|---|
+| Alternate Form | The behavior of the grid of an uprooted structure. |
+| Alternative | A template beside the default template. |
+| Behavior | How a grid reacts to a move of a slot. |
+| Both States | The display of an ability whose two states each have a button. |
+| Collection | The templates a catalog contains. |
+| Complete Ability | To complete the detail of an ability with its texts and its off state. |
+| Complete Command | To complete the detail of a command with its tip. |
+| Compose Catalog Icon | To compose the path of an icon of the catalog. |
+| Compose File Icon | To compose the path of an icon the file states. |
+| Configure Move | To configure a move of a slot with the policies of a grid. |
+| Decision | The permission or the obstruction of a drop. |
+| Default Template | The template with the hotkeys of the game. |
+| Detail | The read model of a slot with every text of it. |
+| Display Off State | To display the texts of the off state in a detail. |
+| Drag Handle | The mark of a tile a person can drag. |
+| Draggable Slot | A slot a person can drag to a different cell. |
+| Drop | The end of a drag of a slot at a target. |
+| Effective Hotkey | The hotkey of a system command after the file and the default. |
+| File Code | The code of a virtual key the file states. |
+| File Icon | An icon the file states. |
+| File Tip | A tip the file states. |
+| Gallery | The application service of the previews of the templates. |
+| Has Alternate Host | Whether the host unit starts in the alternate state. |
+| Has Command | Whether a slot is a command. |
+| Has Command Buttons | Whether a grid displays the buttons of the command card. |
+| Has Conflict | Whether a hotkey of a tile is in conflict. |
+| Has Drag Handle | Whether a tile has a drag handle. |
+| Has Information Purpose | Whether a detail has the purpose of information alone. |
+| Has Mark | Whether a read model has a mark. |
+| Has Off Slot | Whether a detail is of an off state. |
+| Has Passive Badge | Whether a tile has the badge of a passive ability. |
+| Has Reservation | Whether an off state reserves its cell in a grid. |
+| Has Selection | Whether a tile is the selection. |
+| Has Uprooted Form | Whether a query is for the grid of an uprooted structure. |
+| Information Purpose | The mark of a slot a person cannot change. |
+| Is Draggable Slot | Whether a query contains a slot as draggable. |
+| Is Selected Slot | Whether a slot is the selection of a query. |
+| Keybind Application | The crate keybind_application. |
+| List Collisions | To list the system hotkeys that collide with a hotkey. |
+| List Slots | To list the slots of a command card. |
+| Mark | A property a program displays on a tile or a detail. |
+| Maybe Button | The button of a role, where the ability has it. |
+| Maybe Effective Research Token | The token of the research menu after the file and the layout. |
+| Maybe Effective Token | The token of the command card after the file and the layout. |
+| Maybe Host Unit | The unit whose command card displays a slot. |
+| Maybe Layout Token | The letter of the layout at a position. |
+| Maybe Name | The name, where the catalog has one. |
+| Maybe Obstacle | The slot whose off state obstructs a drop. |
+| Maybe Off State | The detail of the off state, where the ability displays both states. |
+| Maybe Replacement | The detail of the unit that replaces a trained unit. |
+| Maybe Research Position | The position in the research menu. |
+| Maybe Research Tip | The tip in the research menu. |
+| Maybe Research Token | The token the file states for the research menu. |
+| Maybe View | The view of a section, where the game has it. |
+| Off Detail | The detail of an off state. |
+| On Hotkey | The hotkey of the on state. |
+| On State | The state of an ability that is off by default and a person turns on. |
+| Overview | The read model of every system hotkey. |
+| Passive Badge | The mark of a tile with a passive ability. |
+| Passive Icon | The mark of a detail whose icon is the one of a passive ability. |
+| Path | The path of an icon. |
+| Permission | The decision that a drop is possible. |
+| Preview | The read model of a template with the grids of a sample unit. |
+| Resolve Conflict Tokens | To resolve the tokens two slots of a grid share. |
+| Resolve Conflicts | To resolve the sections each key is in conflict with. |
+| Resolve Marks | To resolve the marks of a tile. |
+| Resolve Previews | To resolve the preview of every template. |
+| Select Neighbors | To select the system hotkeys whose context overlaps with a section. |
+| Select Slot | To select the slot at a coordinate. |
+| Select Tier | To select the name and the icon of a tier. |
+| Selection | What a person selected in the editor. |
+| Set Draggable Slot | To set the slots a person can drag. |
+| Set Grid Behavior | To set the behavior of a grid. |
+| Set Grid Role | To set the role of a grid. |
+| Set Host Unit | To set the unit that displays a slot. |
+| Set Name | To set the name of a display. |
+| Set Replacement Unit | To set the unit that replaces a trained unit. |
+| Set Selection | To set the selection of a grid. |
+| Set Tier Index | To set the index of a tier of an object. |
+| Set Tier Selection | To set the tiers a person selected. |
+| Slot Display | The name and the icon of a slot. |
+| State | One of the two states of an ability. |
+| State Display | The states of an ability a detail displays. |
+| Strip Color Codes | To remove the color codes of a text. |
+| Template | A text of CustomKeys.txt with a name and a description. |
+| Tile | The read model of one cell of a grid. |
+| Try Read Template | To read the templates or return the error of the adapter. |
+| Try Resolve Preview | To resolve the previews or return the error of the adapter. |

@@ -1,59 +1,127 @@
 [workspace]
-resolver = "2"
+resolver = "3"
 members = [
-    "crates/warcraft-api",
-    "crates/warcraft-keybinds",
-    "crates/warcraft-extractor",
-    "crates/warcraft-slk",
-    "crates/warcraft-primitives",
-    "crates/stack/domain_driven_design/adapter/repository/memory",
-    "crates/stack/domain_driven_design/core",
-]
-# `warcraft-extractor` and `warcraft-slk` are native-only tools kept out of
-# default workspace operations (`cargo build`, `cargo clippy --all-targets`).
-# The pre-extracted database lives inside `warcraft-api` (its `db.rs`), so only
-# that crate may mint object ids. Regenerate the database:
-#   cargo run -p warcraft-extractor -- --casc <PATH>
-#   cargo fmt -p warcraft-api
-default-members = [
-    "crates/warcraft-api",
-    "crates/warcraft-keybinds",
-    "crates/stack/domain_driven_design/adapter/repository/memory",
-    "crates/stack/domain_driven_design/core",
+  "gates",
+  "crates/warcraft/core/memory_value",
+  "crates/warcraft/core/identity",
+  "crates/warcraft/core/quantity",
+  "crates/warcraft/core/race",
+  "crates/warcraft/core/grid",
+  "crates/warcraft/core/combat",
+  "crates/warcraft/core/version",
+  "crates/warcraft/core/text",
+  "crates/warcraft/core/balance",
+  "crates/warcraft/core/ability",
+  "crates/warcraft/core/command",
+  "crates/warcraft/core/item",
+  "crates/warcraft/core/upgrade",
+  "crates/warcraft/core/unit",
+  "crates/warcraft/core/object",
+  "crates/warcraft/core/player",
+  "crates/warcraft/core/statistics",
+  "crates/warcraft/core/key",
+  "crates/warcraft/core/hotkey",
+  "crates/warcraft/core/catalog",
+  "crates/warcraft/application",
+  "crates/warcraft/infrastructure/catalog_source/json",
+  "crates/keybind/core/hotkey",
+  "crates/keybind/core/slot",
+  "crates/keybind/core/layout",
+  "crates/keybind/core/binding",
+  "crates/keybind/core/custom_keys",
+  "crates/keybind/core/command_card",
+  "crates/keybind/core/conflict",
+  "crates/keybind/core/collision",
+  "crates/keybind/core/modification",
+  "crates/keybind/core/editor_history",
+  "crates/keybind/application",
+  "crates/keybind/infrastructure/template_catalog/memory",
+  "crates/extraction/core/table",
+  "crates/extraction/core/section",
+  "crates/extraction/core/record",
+  "crates/extraction/core/rule",
+  "crates/extraction/core/aggregation",
+  "crates/extraction/core/image",
+  "crates/extraction/application",
+  "crates/extraction/infrastructure/archive/casc",
+  "crates/extraction/infrastructure/catalog_destination/json",
+  "crates/extraction/infrastructure/file_destination/directory",
+  "crates/extraction/infrastructure/image/decoder/direct_draw_surface",
+  "crates/extraction/infrastructure/image/encoder/portable_network_graphics",
+  "crates/extraction/presentation/command_line",
 ]
 
 [workspace.package]
-authors = ["clemenscodes"]
+version = "0.12.0"
 edition = "2024"
-license = "AGPL-3.0-only"
-version = "0.7.0"
 publish = false
+license = "AGPL-3.0-only"
 
 [workspace.lints.rust]
 unsafe_code = "forbid"
 
-[workspace.dependencies]
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
-num-traits = "0.2"
-thiserror = "2.0.21"
+[workspace.lints.clippy]
 
-bcdec_rs = "0.2.0"
+[workspace.metadata.crane]
+name = "warcraft_data"
+
+[workspace.dependencies]
+rust_harness_gates = { git = "https://github.com/clemenscodes/rust-harness-gates" }
+domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
+bcdec_rs = "=0.2.0"
 casclib = { git = "https://github.com/clemenscodes/casclib-rs.git" }
-clap = { version = "4.6.7", features = ["derive", "env"] }
-ddsfile = "0.6.0"
-image = "0.25.10"
-paste = "1.0.15"
-tracing = "0.1.44"
-tracing-subscriber = { version = "0.3.23", features = ["env-filter"] }
-stack_domain_driven_design_adapter_repository_memory = { path = "crates/stack/domain_driven_design/adapter/repository/memory" }
-stack_domain_driven_design_core = { path = "crates/stack/domain_driven_design/core" }
-tokio = { version = "1.54.1", default-features = false, features = ["rt", "sync"] }
-wasm-bindgen-futures = "0.4.80"
+clap = { version = "=4.6.6", features = ["derive", "env", "string"] }
+ddsfile = "=0.6.0"
+image = { version = "=0.25.10", default-features = false, features = ["png"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = "=1.0.157"
+warcraft_core_memory_value = { path = "crates/warcraft/core/memory_value" }
+warcraft_core_identity = { path = "crates/warcraft/core/identity" }
+warcraft_core_quantity = { path = "crates/warcraft/core/quantity" }
+warcraft_core_race = { path = "crates/warcraft/core/race" }
+warcraft_core_grid = { path = "crates/warcraft/core/grid" }
+warcraft_core_combat = { path = "crates/warcraft/core/combat" }
+warcraft_core_version = { path = "crates/warcraft/core/version" }
+warcraft_core_text = { path = "crates/warcraft/core/text" }
+warcraft_core_balance = { path = "crates/warcraft/core/balance" }
+warcraft_core_ability = { path = "crates/warcraft/core/ability" }
+warcraft_core_command = { path = "crates/warcraft/core/command" }
+warcraft_core_item = { path = "crates/warcraft/core/item" }
+warcraft_core_upgrade = { path = "crates/warcraft/core/upgrade" }
+warcraft_core_unit = { path = "crates/warcraft/core/unit" }
+warcraft_core_object = { path = "crates/warcraft/core/object" }
+warcraft_core_player = { path = "crates/warcraft/core/player" }
+warcraft_core_statistics = { path = "crates/warcraft/core/statistics" }
+warcraft_core_key = { path = "crates/warcraft/core/key" }
+warcraft_core_hotkey = { path = "crates/warcraft/core/hotkey" }
+warcraft_core_catalog = { path = "crates/warcraft/core/catalog" }
+warcraft_application = { path = "crates/warcraft/application" }
+warcraft_infrastructure_catalog_source_json = { path = "crates/warcraft/infrastructure/catalog_source/json" }
+keybind_core_hotkey = { path = "crates/keybind/core/hotkey" }
+keybind_core_slot = { path = "crates/keybind/core/slot" }
+keybind_core_layout = { path = "crates/keybind/core/layout" }
+keybind_core_binding = { path = "crates/keybind/core/binding" }
+keybind_core_custom_keys = { path = "crates/keybind/core/custom_keys" }
+keybind_core_command_card = { path = "crates/keybind/core/command_card" }
+keybind_core_conflict = { path = "crates/keybind/core/conflict" }
+keybind_core_collision = { path = "crates/keybind/core/collision" }
+keybind_core_modification = { path = "crates/keybind/core/modification" }
+keybind_core_editor_history = { path = "crates/keybind/core/editor_history" }
+keybind_application = { path = "crates/keybind/application" }
+keybind_infrastructure_template_catalog_memory = { path = "crates/keybind/infrastructure/template_catalog/memory" }
+extraction_core_table = { path = "crates/extraction/core/table" }
+extraction_core_section = { path = "crates/extraction/core/section" }
+extraction_core_record = { path = "crates/extraction/core/record" }
+extraction_core_rule = { path = "crates/extraction/core/rule" }
+extraction_core_aggregation = { path = "crates/extraction/core/aggregation" }
+extraction_core_image = { path = "crates/extraction/core/image" }
+extraction_application = { path = "crates/extraction/application" }
+extraction_infrastructure_archive_casc = { path = "crates/extraction/infrastructure/archive/casc" }
+extraction_infrastructure_catalog_destination_json = { path = "crates/extraction/infrastructure/catalog_destination/json" }
+extraction_infrastructure_file_destination_directory = { path = "crates/extraction/infrastructure/file_destination/directory" }
+extraction_infrastructure_image_decoder_direct_draw_surface = { path = "crates/extraction/infrastructure/image/decoder/direct_draw_surface" }
+extraction_infrastructure_image_encoder_portable_network_graphics = { path = "crates/extraction/infrastructure/image/encoder/portable_network_graphics" }
+extraction_presentation_command_line = { path = "crates/extraction/presentation/command_line" }
 
 [profile.release]
-codegen-units = 16
-opt-level = 3
-lto = false
-panic = 'unwind'
-strip = "symbols"
+codegen-units = 1

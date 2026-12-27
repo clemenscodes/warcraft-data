@@ -1,0 +1,20 @@
+[package]
+name = "extraction_infrastructure_image_decoder_direct_draw_surface"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The port of the image decoder filled for the format DDS."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+bcdec_rs.workspace = true
+ddsfile.workspace = true
+domain_driven_design_core.workspace = true
+extraction_application.workspace = true
+extraction_core_image.workspace = true

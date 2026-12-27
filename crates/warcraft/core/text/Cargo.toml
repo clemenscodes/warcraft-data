@@ -1,0 +1,16 @@
+[package]
+name = "warcraft_core_text"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The texts of objects and the lines a person reads in them."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_core.workspace = true

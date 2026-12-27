@@ -1,0 +1,97 @@
+use crate::archive_path::ArchivePath;
+use crate::entries::Entries;
+use crate::object::group::ObjectGroup;
+use crate::object::group::entries::entry::GroupEntry;
+use domain_driven_design_core::layer::{DomainLayer, Layer};
+use domain_driven_design_core::value_object::ValueObject;
+use extraction_core_section::assignments::assignment::value::list::ValueList;
+use extraction_core_section::lists::SectionLists;
+use extraction_core_section::text::{HeaderSyntax, SectionedText, SourceText};
+
+#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct UpgradeNames {
+    pub names: ValueList,
+}
+
+impl Layer for UpgradeNames {
+    type Layer = DomainLayer;
+}
+
+impl ValueObject for UpgradeNames {}
+
+impl GroupEntry for UpgradeNames {
+    fn recognizes_group(path: &ArchivePath, group: ObjectGroup) -> bool {
+        let file_name = format!("{}upgradestrings.txt", group.file_prefix());
+        path.is_english_file() && group.has_upgrades() && path.file_name() == file_name
+    }
+
+    fn parse_entries(source_text: &SourceText) -> Entries<Self> {
+        let sectioned_text = SectionedText::from((source_text, HeaderSyntax::LineEnd));
+        SectionLists::from((sectioned_text, "Name"))
+            .into_iter()
+            .map(|(identity, names)| (identity.to_string(), Self { names }))
+            .collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_file_belongs_to_the_race_of_its_prefix_alone() {
+        let groups = ObjectGroup::GROUPS;
+        let paths = [
+            "human", "nightelf", "orc", "undead", "neutral", "item", "campaign", "common",
+        ]
+        .map(|prefix| format!("x/enus.w3mod:units/{prefix}upgradestrings.txt"))
+        .map(|text| ArchivePath::from(text.as_str()));
+
+        let group_lists = paths.each_ref().map(|path| {
+            let file_groups = groups
+                .into_iter()
+                .filter(|group| UpgradeNames::recognizes_group(path, *group));
+            Vec::from_iter(file_groups)
+        });
+
+        let [human, night_elf, orc, undead, ..] = groups.map(|group| vec![group]);
+        let expectation = [
+            human,
+            night_elf,
+            orc,
+            undead,
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+            Vec::new(),
+        ];
+        assert_eq!(group_lists, expectation);
+    }
+
+    #[test]
+    fn a_file_of_another_directory_belongs_to_no_group() {
+        let path = ArchivePath::from("x/zhcn.w3mod:units/humanupgradestrings.txt");
+        let [group, ..] = ObjectGroup::GROUPS;
+
+        let flag = UpgradeNames::recognizes_group(&path, group);
+
+        assert!(!flag);
+    }
+
+    #[test]
+    fn a_section_states_one_text_for_every_level() {
+        let source_text = SourceText::from(
+            r#"[Rhme]
+Name="Iron Forged Swords","Steel Forged Swords"
+"#,
+        );
+
+        let upgrades = UpgradeNames::parse_entries(&source_text);
+
+        let names = ["Iron Forged Swords", "Steel Forged Swords"]
+            .map(String::from)
+            .into_iter()
+            .collect();
+        assert_eq!(upgrades.maybe_entry("Rhme"), Some(&UpgradeNames { names }));
+    }
+}

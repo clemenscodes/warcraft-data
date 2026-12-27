@@ -1,0 +1,33 @@
+[package]
+name = "warcraft_infrastructure_catalog_source_json"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The port of the catalog filled from the document of the game data in JSON."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+warcraft_application.workspace = true
+warcraft_core_ability.workspace = true
+warcraft_core_balance.workspace = true
+warcraft_core_catalog.workspace = true
+warcraft_core_combat.workspace = true
+warcraft_core_command.workspace = true
+warcraft_core_grid.workspace = true
+warcraft_core_hotkey.workspace = true
+warcraft_core_identity.workspace = true
+warcraft_core_item.workspace = true
+warcraft_core_object.workspace = true
+warcraft_core_quantity.workspace = true
+warcraft_core_race.workspace = true
+warcraft_core_unit.workspace = true
+warcraft_core_upgrade.workspace = true

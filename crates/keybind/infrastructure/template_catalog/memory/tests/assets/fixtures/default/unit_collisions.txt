@@ -1,0 +1,236 @@
+Ancient Hydra (nahy):
+  position (1,2) MainCommand  Awrh, Aspo
+  hotkey X MainCommand  Awrh, Aspo
+Ancient Sasquatch (nsqa):
+  position (1,2) MainCommand  ACfr, ACtc
+  hotkey X MainCommand  ACfr, ACtc
+Ancient of Wonders (eden):
+  position (3,2) MainCommand  Anei, Aro1
+Avatar of Vengeance (espv):
+  hotkey V MainCommand  Avng, ACrk
+Barracks (obar):
+  position (0,0) MainCommand  ogru, ocat
+Beastmaster (Orex):
+  hotkey S MainCommand  CmdStop, Aamk
+Black Citadel (unp2):
+  position (3,0) MainCommand  Rupm, CmdAttack
+Blue Dragon (nadr):
+  position (0,2) MainCommand  Afrc, ACdv
+Blue Dragonspawn Overseer (nbdo):
+  position (2,2) MainCommand  ACav, ACev
+  hotkey C MainCommand  ACav, ACev
+Brewmaster (Nsjs):
+  hotkey S MainCommand  CmdStop, Aamk
+Brood Mother (nsbm):
+  position (0,2) MainCommand  ACen, ACvs
+  hotkey Z MainCommand  ACen, ACvs
+Centaur Sorcerer (ncks):
+  position (0,2) MainCommand  ACdm, ACbl
+Chaplain (nchp):
+  position (0,2) MainCommand  Adsm, Anh2
+Dark Ranger (Uany):
+  hotkey S MainCommand  CmdStop, Aaml
+Dark Troll High Priest (ndth):
+  position (0,2) MainCommand  ACdm, Anh2
+Dark Wizard (nwzd):
+  position (2,2) MainCommand  ACpy, ACba
+  hotkey C MainCommand  ACpy, ACba
+Death Knight (Uarf):
+  hotkey C MainCommand  AUdc, AUau
+Death Knight (Udea):
+  hotkey C MainCommand  AUdc, AUau
+Death Knight (Uear):
+  hotkey C MainCommand  AUdc, AUau
+Death Revenant (nrvd):
+  position (0,2) MainCommand  ACdc, ACrd
+Demigod (Ecen):
+  hotkey S MainCommand  CmdStop, SCc1
+Demon Hunter (Eevi):
+  position (2,0) MainCommand  CmdHoldPos, ANcl
+Demon Hunter (Eevm):
+  position (2,0) MainCommand  CmdHoldPos, ANcl
+Destroyer (ubsp):
+  position (0,2) MainCommand  Aabs, Advm
+Doom Guard (nba2):
+  hotkey F MainCommand  ACsk, ACrf
+Doom Guard (nbal):
+  hotkey F MainCommand  ACsk, ACrf
+Draenei Barracks (ndh3):
+  position (2,0) MainCommand  ndrt, ndrn
+  hotkey E MainCommand  ndrt, ndrn
+Draenei Seer (ndrs):
+  position (0,2) MainCommand  ACsw, AChv
+Dreadlord (Ubal):
+  hotkey E MainCommand  AUsl, AOeq
+  hotkey E HeroSkillTree  AUsl, AOeq
+Dreadlord (Udre):
+  hotkey C MainCommand  AUcs, AUav
+Dreadlord (Udth):
+  hotkey D MainCommand  AEsh, AUdd
+  hotkey D HeroSkillTree  AEsh, AUdd
+Dreadlord (Umal):
+  hotkey C MainCommand  AUcs, ANdc
+  hotkey E HeroSkillTree  AUsl, ANdc
+Dreadlord (Utic):
+  position (1,2) MainCommand  ANrc, AUsl
+  position (3,2) MainCommand  AUin, ANfd
+Dreadlord (Uvng):
+  hotkey C MainCommand  AUcs, AUav
+Earth (npn3):
+  position (0,2) MainCommand  ANta, ACpv
+Earth (npn6):
+  position (0,2) MainCommand  ANta, ACpv
+Elder Voidwalker (nvde):
+  position (0,2) MainCommand  ACde, ACfl
+  hotkey Z MainCommand  ACde, ACfl
+Eredar Diabolist (nerd):
+  position (0,2) MainCommand  ANfb, ACpa
+  hotkey Z MainCommand  ANfb, ACpa
+Faceless One Terror (nfot):
+  position (1,2) MainCommand  ACmf, ACsl
+  hotkey X MainCommand  ACmf, ACsl
+Faceless One Trickster (nfor):
+  position (0,2) MainCommand  ACpu, ACcs
+Fel Ravager (npfm):
+  position (0,2) MainCommand  ACde, ACbk
+  hotkey Z MainCommand  ACde, ACbk
+Forest Troll Shadow Priest (nfsp):
+  position (0,2) MainCommand  ACdm, Anh1
+Forgotten One (nfgo):
+  position (0,2) MainCommand  ACtn, ACfb
+  hotkey Z MainCommand  ACtn, ACfb
+Forsaken (Ugr2):
+  hotkey S MainCommand  CmdStop, Aaml
+Forsaken (Ugr3):
+  hotkey S MainCommand  CmdStop, Aaml
+Forsaken (Ugrk):
+  hotkey S MainCommand  CmdStop, Aaml
+Forsaken Paladin (Npal):
+  hotkey C MainCommand  AHcr, AHpa
+Gargoyle (ugar):
+  position (0,0) MainCommand  CmdMove, Aatp
+Giant Spider (nsgt):
+  position (0,2) MainCommand  ACen, ACvs
+  hotkey Z MainCommand  ACen, ACvs
+Gnoll Warlord (ngow):
+  position (0,2) MainCommand  ACro, ACbl
+  hotkey Z MainCommand  ACro, ACbl
+Goblin Laboratory (ngad):
+  position (0,0) MainCommand  ngsp, nzep, Andt
+Goblin Merchant (ngme):
+  hotkey E MainCommand  bspd, stel
+Halls of the Dead (unp1):
+  position (3,0) MainCommand  Rupm, CmdAttack
+Heretic (nhhr):
+  position (0,2) MainCommand  ACca, ACrd
+High Elven Barracks (nheb):
+  hotkey D MainCommand  nws1, Rhde
+Ice Troll High Priest (nith):
+  position (1,2) MainCommand  ACd2, ACf2
+Kobold Geomancer (nkog):
+  position (0,2) MainCommand  ACdm, ACsw
+Lightning Revenant (nrvl):
+  position (0,2) MainCommand  ACcl, ACpu
+Meat Wagon (umtw):
+  hotkey C MainCommand  Amel, Apts
+Mercenary Camp (nmr4):
+  position (0,0) MainCommand  ncea, ncen
+  hotkey W MainCommand  nhrw, nqbh
+Mercenary Camp (nmrd):
+  position (0,0) MainCommand  ntkh, nbdw, nubw
+Mountain King (Hmbr):
+  hotkey C MainCommand  AHtc, AHbh
+Mountain King (Hmkg):
+  hotkey C MainCommand  AHtc, AHbh
+Mur'gul Snarecaster (nmsn):
+  position (0,2) MainCommand  ACdm, ACsw
+Naga Royal Guard (nnrg):
+  position (0,2) MainCommand  ACcb, ACcv
+  hotkey Z MainCommand  ACcb, ACcv
+Nerubian Queen (nnwq):
+  position (0,2) MainCommand  ACrd, ACca
+Nerubian Seer (nnwr):
+  position (0,2) MainCommand  ACdm, ACrd
+Nerubian Webspinner (nnwl):
+  position (0,2) MainCommand  ACrd, ACwb
+Nether Dragon (nndr):
+  position (2,2) MainCommand  ACcr, ACmi
+  hotkey C MainCommand  ACcr, ACmi
+Pit Lord (Nman):
+  hotkey C MainCommand  AHtc, ANrn
+  hotkey E HeroSkillTree  ANrn, AOeq
+Pit Lord (Npld):
+  hotkey C MainCommand  AHtc, ANrn
+  hotkey E HeroSkillTree  ANrn, AOeq
+Poison Treant (nenp):
+  position (0,2) MainCommand  ACvs, Aenr
+  hotkey Z MainCommand  ACvs, Aenr
+Polar Furbolg Elder Shaman (nfpe):
+  position (0,2) MainCommand  ACfn, AChv
+Priestess of the Moon (Emoo):
+  hotkey C MainCommand  AEst, AEar
+Priestess of the Moon (Etyr):
+  hotkey C MainCommand  AEst, AEar
+Ranger (Hvwd):
+  hotkey C MainCommand  AEst, AEar
+Salamander Vizier (nslv):
+  position (0,2) MainCommand  Ambd, ACdm, ACbl
+  hotkey Z MainCommand  Ambd, ACbl
+Satyr Soulstealer (nstl):
+  position (0,2) MainCommand  ACrd, Ambd
+Sea Giant Behemoth (nsgb):
+  position (0,2) MainCommand  ACtb, ACpv
+Sea Giant Hunter (nsgh):
+  position (0,2) MainCommand  ACen, ACpv
+  hotkey Z MainCommand  ACen, ACpv
+Seer's Den (ndh4):
+  position (0,0) MainCommand  ndrs, ndrh
+  hotkey Q MainCommand  ndrs, ndrh
+Shadow Hunter (Orkn):
+  hotkey S MainCommand  CmdStop, Aamk
+Shrine of Azshara (nnsa):
+  position (0,0) MainCommand  nnsw, nwgs
+Skeletal Orc Champion (nsoc):
+  position (2,2) MainCommand  ACvp, ACcr
+  hotkey C MainCommand  ACvp, ACcr
+Snarlmane the Bloodgorger (ngos):
+  position (0,2) MainCommand  ACac, ACbl
+  hotkey Z MainCommand  ACac, ACbl
+Spawning Grounds (nnsg):
+  position (0,0) MainCommand  nmyr, nsnp, nhyc
+Spellbreaker (hspt):
+  hotkey C MainCommand  Acmg, Amim
+Spirit Walker (ospm):
+  hotkey F MainCommand  ACsk, Acpf
+Stonemaul Warchief (noga):
+  position (2,2) MainCommand  ACbh, SCae
+  hotkey C MainCommand  ACbh, SCae
+Storm (npn2):
+  position (0,2) MainCommand  ANwk, Adsm
+Storm (npn5):
+  position (0,2) MainCommand  ANwk, Adsm
+Storm Wyrm (nstw):
+  position (0,2) MainCommand  ACdv, ACcl
+Stormreaver Necrolyte (nsrn):
+  position (0,2) MainCommand  ACcl, ACbl
+  hotkey Z MainCommand  ACcl, ACbl
+Tauren Chieftain (Ocb2):
+  hotkey S MainCommand  CmdStop, Aamk
+Temple of Tides (nntt):
+  position (0,0) MainCommand  nmpe, nnmg
+Tinker (Nrob):
+  hotkey S MainCommand  CmdStop, ANde
+Tuskarr Healer (ntkh):
+  position (0,2) MainCommand  Anh1, ACdm
+Warden (Ewar):
+  hotkey D HeroSkillTree  AEsh, AIhm
+Warden (Ewrd):
+  hotkey D HeroSkillTree  AEsh, AIhm
+Warlock (Uwar):
+  hotkey S MainCommand  CmdStop, ACm2
+Warrior (Hleo):
+  hotkey S MainCommand  CmdStop, Aaml
+Watery Minion (nsns):
+  position (0,2) MainCommand  ACdm, ACsw
+Wraith (ngh2):
+  hotkey C MainCommand  ACcs, ACps

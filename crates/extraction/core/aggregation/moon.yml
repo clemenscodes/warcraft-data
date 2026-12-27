@@ -1,0 +1,23 @@
+$schema: '../../../../.moon/cache/schemas/project.json'
+
+id: 'extraction_core_aggregation'
+language: 'rust'
+stack: 'systems'
+layer: 'library'
+tags: ['crate', 'extraction', 'domain']
+
+dependsOn:
+  - 'extraction_core_record'
+  - 'extraction_core_rule'
+  - 'extraction_core_section'
+  - 'warcraft_core_ability'
+  - 'warcraft_core_command'
+  - 'warcraft_core_grid'
+  - 'warcraft_core_hotkey'
+  - 'warcraft_core_item'
+  - 'warcraft_core_quantity'
+  - 'warcraft_core_race'
+  - 'warcraft_core_unit'
+  - 'warcraft_core_upgrade'
+  - id: 'warcraft_core_combat'
+    scope: 'development'

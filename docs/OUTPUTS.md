@@ -1,0 +1,16 @@
+# The outputs
+
+Every output of the flake is a row of this table, and the gate `outputs` refuses a flake and a table
+that do not state the same thing. A row whose name contains `<crate>` is a row for every crate under
+`crates`.
+
+| Output | Kind | What it is |
+|---|---|---|
+| `<crate>` | check | the crate, built and tested |
+| `coverage-<crate>` | check | the regions of the crate its tests reach |
+| `gates` | check | every gate that judges the tree |
+| `gates` | package | the program that judges the tree, the coverage and the message of a commit |
+| `default` | shell | the dev shell `warcraft_data` |
+| `formatter` | formatter | the formatter of `nix fmt` |
+
+A crate tagged `nostd` adds a row of its own, `compilation-web_assembly-<name of the crate>`.

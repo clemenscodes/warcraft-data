@@ -1,0 +1,17 @@
+$schema: '../../../../.moon/cache/schemas/project.json'
+
+id: 'keybind_core_conflict'
+language: 'rust'
+stack: 'systems'
+layer: 'library'
+tags: ['crate', 'keybind', 'domain']
+
+dependsOn:
+  - 'keybind_core_command_card'
+  - 'keybind_core_custom_keys'
+  - 'keybind_core_layout'
+  - 'keybind_core_slot'
+  - 'warcraft_core_catalog'
+  - 'warcraft_core_grid'
+  - 'warcraft_core_identity'
+  - 'warcraft_core_unit'

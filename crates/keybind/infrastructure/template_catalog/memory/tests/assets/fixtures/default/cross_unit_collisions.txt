@@ -1,0 +1,73 @@
+Position (0,0) [main command] — 1 unit(s) affected:
+  Gargoyle (ugar):  Prioritize [1 unit]  ×  Move [683 units]
+Position (2,0) [main command] — 2 unit(s) affected:
+  Demon Hunter (Eevi):  Channel [2 units]  ×  Hold Pos [683 units]
+  Demon Hunter (Eevm):  Channel [2 units]  ×  Hold Pos [683 units]
+Position (3,0) [main command] — 2 unit(s) affected:
+  Black Citadel (unp2):  Attack [694 units]  ×  Backpack [3 units]
+  Halls of the Dead (unp1):  Attack [694 units]  ×  Backpack [3 units]
+Position (0,2) [main command] — 26 unit(s) affected:
+  Blue Dragon (nadr):  Devour [10 units]  ×  Frost Attack [4 units]
+  Centaur Sorcerer (ncks):  Bloodlust [8 units]  ×  Abolish Magic [11 units]
+  Chaplain (nchp):  Dispel Magic [5 units]  ×  Heal [4 units]
+  Dark Troll High Priest (ndth):  Abolish Magic [11 units]  ×  Heal [4 units]
+  Death Revenant (nrvd):  Death Coil [3 units]  ×  Raise Dead [7 units]
+  Draenei Seer (ndrs):  Healing Wave [2 units]  ×  Slow [10 units]
+  Faceless One Trickster (nfor):  Curse [6 units]  ×  Purge [7 units]
+  Forest Troll Shadow Priest (nfsp):  Abolish Magic [11 units]  ×  Heal [7 units]
+  Gnoll Warlord (ngow):  Bloodlust [8 units]  ×  Roar [6 units]
+  Heretic (nhhr):  Carrion Swarm [2 units]  ×  Raise Dead [7 units]
+  Kobold Geomancer (nkog):  Abolish Magic [11 units]  ×  Slow [10 units]
+  Lightning Revenant (nrvl):  Chain Lightning [4 units]  ×  Purge [7 units]
+  Mur'gul Snarecaster (nmsn):  Abolish Magic [11 units]  ×  Slow [10 units]
+  Nerubian Queen (nnwq):  Carrion Swarm [2 units]  ×  Raise Dead [7 units]
+  Nerubian Seer (nnwr):  Abolish Magic [11 units]  ×  Raise Dead [7 units]
+  Nerubian Webspinner (nnwl):  Raise Dead [7 units]  ×  Web [1 unit]
+  Polar Furbolg Elder Shaman (nfpe):  Frost Nova [4 units]  ×  Healing Wave [2 units]
+  Salamander Vizier (nslv):  Bloodlust [8 units]  ×  Abolish Magic [11 units]  ×  Mana Burn [2 units]
+  Satyr Soulstealer (nstl):  Raise Dead [7 units]  ×  Mana Burn [2 units]
+  Snarlmane the Bloodgorger (ngos):  Command Aura [8 units]  ×  Bloodlust [8 units]
+  Storm (npn2):  Wind Walk [2 units]  ×  Dispel Magic [5 units]
+  Storm (npn5):  Wind Walk [2 units]  ×  Dispel Magic [5 units]
+  Storm Wyrm (nstw):  Chain Lightning [4 units]  ×  Devour [10 units]
+  Stormreaver Necrolyte (nsrn):  Bloodlust [8 units]  ×  Chain Lightning [4 units]
+  Tuskarr Healer (ntkh):  Abolish Magic [11 units]  ×  Heal [7 units]
+  Watery Minion (nsns):  Abolish Magic [11 units]  ×  Slow [10 units]
+Position (0,2) [main command] — 1 unit(s) affected:
+  Naga Royal Guard (nnrg):  Frost Bolt [3 units]  ×  Crushing Wave [2 units]
+Position (0,2) [main command] — 2 unit(s) affected:
+  Elder Voidwalker (nvde):  Devour Magic [2 units]  ×  Forked Lightning [1 unit]
+  Fel Ravager (npfm):  Black Arrow [1 unit]  ×  Devour Magic [2 units]
+Position (0,2) [main command] — 7 unit(s) affected:
+  Brood Mother (nsbm):  Ensnare [13 units]  ×  Envenomed Weapons [9 units]
+  Earth (npn3):  Pulverize [5 units]  ×  Taunt [3 units]
+  Earth (npn6):  Pulverize [5 units]  ×  Taunt [3 units]
+  Giant Spider (nsgt):  Ensnare [13 units]  ×  Envenomed Weapons [9 units]
+  Poison Treant (nenp):  Envenomed Weapons [9 units]  ×  Entangling Roots [2 units]
+  Sea Giant Behemoth (nsgb):  Pulverize [5 units]  ×  Hurl Boulder [7 units]
+  Sea Giant Hunter (nsgh):  Ensnare [13 units]  ×  Pulverize [5 units]
+Position (0,2) [main command] — 1 unit(s) affected:
+  Forgotten One (nfgo):  Firebolt [3 units]  ×  Spawn Tentacle [1 unit]
+Position (1,2) [main command] — 1 unit(s) affected:
+  Ice Troll High Priest (nith):  Abolish Magic [2 units]  ×  Frost Armor [6 units]
+Position (1,2) [main command] — 1 unit(s) affected:
+  Ancient Sasquatch (nsqa):  Force of Nature [2 units]  ×  Slam [6 units]
+Position (1,2) [main command] — 1 unit(s) affected:
+  Faceless One Terror (nfot):  Mana Shield [2 units]  ×  Sleep [4 units]
+Position (1,2) [main command] — 1 unit(s) affected:
+  Dreadlord (Utic):  Rain of Chaos [2 units]  ×  Sleep [7 units]
+Position (1,2) [main command] — 1 unit(s) affected:
+  Ancient Hydra (nahy):  Slow Poison [5 units]  ×  War Stomp [1 unit]
+Position (2,2) [main command] — 1 unit(s) affected:
+  Blue Dragonspawn Overseer (nbdo):  Devotion Aura [4 units]  ×  Evasion [8 units]
+Position (2,2) [main command] — 1 unit(s) affected:
+  Dark Wizard (nwzd):  Brilliance Aura [2 units]  ×  Polymorph [2 units]
+Position (2,2) [main command] — 1 unit(s) affected:
+  Stonemaul Warchief (noga):  Bash [9 units]  ×  Endurance Aura [2 units]
+Position (2,2) [main command] — 2 unit(s) affected:
+  Nether Dragon (nndr):  Cripple [7 units]  ×  Spell Immunity [37 units]
+  Skeletal Orc Champion (nsoc):  Cripple [7 units]  ×  Vampiric Aura [3 units]
+Position (3,2) [main command] — 1 unit(s) affected:
+  Dreadlord (Utic):  Finger of Death [2 units]  ×  Inferno [3 units]
+Position (3,2) [main command] — 1 unit(s) affected:
+  Ancient of Wonders (eden):  Select User [6 units]  ×  Uproot [11 units]

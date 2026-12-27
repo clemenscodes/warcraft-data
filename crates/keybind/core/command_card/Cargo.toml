@@ -1,0 +1,32 @@
+[package]
+name = "keybind_core_command_card"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The slots and grids of a unit under the bindings of a file."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_core.workspace = true
+keybind_core_binding.workspace = true
+keybind_core_custom_keys.workspace = true
+keybind_core_hotkey.workspace = true
+keybind_core_slot.workspace = true
+warcraft_core_ability.workspace = true
+warcraft_core_catalog.workspace = true
+warcraft_core_command.workspace = true
+warcraft_core_grid.workspace = true
+warcraft_core_identity.workspace = true
+warcraft_core_object.workspace = true
+warcraft_core_text.workspace = true
+warcraft_core_unit.workspace = true
+
+[dev-dependencies]
+keybind_core_slot = { workspace = true, features = ["fixture"] }
+warcraft_core_catalog = { workspace = true, features = ["fixture"] }

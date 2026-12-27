@@ -1,0 +1,13 @@
+$schema: '../../../.moon/cache/schemas/project.json'
+
+id: 'extraction_application'
+language: 'rust'
+stack: 'systems'
+layer: 'library'
+tags: ['crate', 'extraction', 'application']
+
+dependsOn:
+  - 'extraction_core_aggregation'
+  - 'extraction_core_image'
+  - 'extraction_core_record'
+  - 'extraction_core_rule'

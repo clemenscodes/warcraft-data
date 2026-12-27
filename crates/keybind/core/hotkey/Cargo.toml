@@ -1,0 +1,18 @@
+[package]
+name = "keybind_core_hotkey"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The hotkey of a binding, its token and its target."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_core.workspace = true
+warcraft_core_identity.workspace = true
+warcraft_core_key.workspace = true

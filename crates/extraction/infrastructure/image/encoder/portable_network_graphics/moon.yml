@@ -1,0 +1,11 @@
+$schema: '../../../../../../.moon/cache/schemas/project.json'
+
+id: 'extraction_infrastructure_image_encoder_portable_network_graphics'
+language: 'rust'
+stack: 'systems'
+layer: 'library'
+tags: ['crate', 'extraction', 'infrastructure']
+
+dependsOn:
+  - 'extraction_application'
+  - 'extraction_core_image'

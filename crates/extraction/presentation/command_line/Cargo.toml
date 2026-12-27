@@ -1,0 +1,23 @@
+[package]
+name = "extraction_presentation_command_line"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "warcraft-extractor"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+domain_driven_design_core.workspace = true
+extraction_application.workspace = true
+extraction_infrastructure_archive_casc.workspace = true
+extraction_infrastructure_catalog_destination_json.workspace = true
+extraction_infrastructure_file_destination_directory.workspace = true
+extraction_infrastructure_image_decoder_direct_draw_surface.workspace = true
+extraction_infrastructure_image_encoder_portable_network_graphics.workspace = true

@@ -1,0 +1,37 @@
+[admissions]
+word = [
+  "crates/keybind/infrastructure/template_catalog/memory/assets",
+  "crates/keybind/infrastructure/template_catalog/memory/tests/assets/fixtures",
+  "crates/warcraft/infrastructure/catalog_source/json/assets/game",
+]
+
+[foreign_names]
+"crates/warcraft/core/catalog/src/lib.rs" = ["CmdHoldPos"]
+"crates/warcraft/core/catalog/src/blueprint/mod.rs" = ["CmdHoldPos"]
+"crates/warcraft/core/catalog/src/command_card/mod.rs" = ["CmdHoldPos"]
+"crates/keybind/core/conflict/src/graph/mod.rs" = ["CmdHoldPos"]
+"crates/keybind/core/conflict/src/queue/mod.rs" = ["CmdHoldPos"]
+
+[languages]
+bcdec_rs = ["bc1", "bc3", "bcdec_rs"]
+casclib = ["CascError", "FileEntry", "casclib", "extract", "files", "get_name"]
+ddsfile = [
+  "BC1_UNorm", "BC1_UNorm_sRGB", "BC3_UNorm", "BC3_UNorm_sRGB", "BC7_UNorm", "BadMagicNumber",
+  "D3D10ResourceDimension", "Dds", "DxgiFormat", "NewDxgiParams", "R8G8B8A8_UNorm", "Straight", "Texture2D",
+  "caps2", "data", "ddsfile", "depth", "get_data", "get_dxgi_format", "get_height", "get_width", "is_cubemap",
+  "mipmap_levels", "new_dxgi", "resource_dimension",
+]
+image = [
+  "ExtendedColorType", "PngEncoder", "Rgba8", "codecs", "dimensions", "into_rgba8", "load_from_memory", "png",
+  "write_image",
+]
+serde = ["remote"]
+serde_json = [
+  "begin_array",
+  "begin_array_value",
+  "begin_object",
+  "begin_object_key",
+  "end_array",
+  "end_object",
+  "with_formatter",
+]

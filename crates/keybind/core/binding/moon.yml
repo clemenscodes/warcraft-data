@@ -1,0 +1,13 @@
+$schema: '../../../../.moon/cache/schemas/project.json'
+
+id: 'keybind_core_binding'
+language: 'rust'
+stack: 'systems'
+layer: 'library'
+tags: ['crate', 'keybind', 'domain']
+
+dependsOn:
+  - 'keybind_core_hotkey'
+  - 'warcraft_core_grid'
+  - 'warcraft_core_hotkey'
+  - 'warcraft_core_identity'

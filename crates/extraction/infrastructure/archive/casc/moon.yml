@@ -1,0 +1,18 @@
+$schema: '../../../../../.moon/cache/schemas/project.json'
+
+id: 'extraction_infrastructure_archive_casc'
+language: 'rust'
+stack: 'systems'
+layer: 'library'
+tags: ['crate', 'extraction', 'infrastructure']
+
+dependsOn:
+  - 'extraction_application'
+
+tasks:
+  cargo/crate:
+    command: 'cargo test --release --locked --tests --package $project'
+    env:
+      CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUNNER: '${NATIVE_TEST_RUNNER}'
+    options:
+      mergeArgs: 'replace'

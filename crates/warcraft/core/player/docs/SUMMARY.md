@@ -1,0 +1,21 @@
+# Summary
+
+[warcraft_core_player](./README.md)
+
+- [The color](./color/README.md)
+  - [The channel](./color/channel/README.md)
+- [The difficulty](./difficulty/README.md)
+- [The game type](./game_type/README.md)
+  - [The campaign](./game_type/campaign/README.md)
+  - [The custom game](./game_type/custom_game/README.md)
+  - [The melee game](./game_type/melee/README.md)
+- [The name](./name/README.md)
+- [The occupant](./occupant/README.md)
+- [The race](./race/README.md)
+  - [The race preference](./race/preference/README.md)
+- [The result](./result/README.md)
+- [The slot](./slot/README.md)
+- [The team](./team/README.md)
+  - [The player of a team](./team/player/README.md)
+  - [The roster](./team/roster/README.md)
+- [The ubiquitous language](./UBIQUITOUS_LANGUAGE.md)

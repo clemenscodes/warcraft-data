@@ -1,0 +1,3 @@
+{
+  name = "keybind_application";
+}
