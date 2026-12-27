@@ -1,7 +1,6 @@
 [workspace]
 resolver = "3"
 members = [
-  "gates",
   "crates/warcraft/core/memory_value",
   "crates/warcraft/core/identity",
   "crates/warcraft/core/quantity",
@@ -68,7 +67,6 @@ unsafe_code = "forbid"
 name = "warcraft_data"
 
 [workspace.dependencies]
-rust_harness_gates = { git = "https://github.com/clemenscodes/rust-harness-gates" }
 domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
 bcdec_rs = "=0.2.0"
 casclib = { git = "https://github.com/clemenscodes/casclib-rs.git" }
