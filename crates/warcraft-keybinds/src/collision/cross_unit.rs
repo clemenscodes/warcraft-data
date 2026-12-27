@@ -4,6 +4,7 @@ use crate::identity::slot::GridSlotId;
 use crate::model::GridCoordinate;
 use crate::unit::grids::{GridRole, UnitGrids};
 use crate::unit::slots::UnitCommandSlots;
+use stack_domain_driven_design_core::read_model::ReadModel;
 use std::collections::{HashMap, HashSet};
 use std::fmt;
 use warcraft_api::WarcraftApi;
@@ -359,7 +360,7 @@ impl fmt::Display for CrossUnitPositionGroup {
     }
 }
 
-impl ddd::ReadModel for CrossUnitCollisionReport {}
+impl ReadModel for CrossUnitCollisionReport {}
 
 #[cfg(test)]
 mod cross_unit_collision_tests {

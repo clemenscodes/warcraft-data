@@ -1,5 +1,9 @@
 //! [`AttributeBase`]: a hero's level-1 strength / agility / intelligence.
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct AttributeBase {
     strength: u32,
@@ -30,7 +34,7 @@ impl AttributeBase {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for AttributeBase {
-    type Layer = ddd::DomainLayer;
+impl Layer for AttributeBase {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for AttributeBase {}
+impl ValueObject for AttributeBase {}

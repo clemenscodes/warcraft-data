@@ -10,6 +10,10 @@ pub(crate) mod level_markers;
 pub(crate) mod substitution_placeholders;
 pub(crate) mod tip;
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 pub use color_codes::WarcraftColorCodes;
 pub use description::Description;
 pub use tip::Tip;
@@ -69,10 +73,10 @@ impl WarcraftObjectText {
 }
 
 // DDD role: immutable tooltip text, equality-by-value → Value Object.
-impl ddd::Layered for WarcraftObjectText {
-    type Layer = ddd::DomainLayer;
+impl Layer for WarcraftObjectText {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for WarcraftObjectText {}
+impl ValueObject for WarcraftObjectText {}
 
 #[cfg(test)]
 mod tests {

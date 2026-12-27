@@ -1,5 +1,9 @@
 //! [`UpgradeMeta`]: how many research tiers an upgrade has.
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 /// Upgrade metadata: how many research tiers the upgrade has.
 #[derive(Default, Debug, Clone, PartialEq, Eq)]
 pub struct UpgradeMeta {
@@ -17,10 +21,10 @@ impl UpgradeMeta {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for UpgradeMeta {
-    type Layer = ddd::DomainLayer;
+impl Layer for UpgradeMeta {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for UpgradeMeta {}
+impl ValueObject for UpgradeMeta {}
 
 #[cfg(test)]
 mod tests {

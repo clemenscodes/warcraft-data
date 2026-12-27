@@ -2,6 +2,7 @@ use crate::custom_keys::CustomKeys;
 use crate::grid::layout::GridLayout;
 use crate::unit::grids::{HotkeyCollisionCard, PositionCollisionCard, UnitGrids};
 use crate::unit::slots::UnitCommandSlots;
+use stack_domain_driven_design_core::read_model::ReadModel;
 use std::fmt;
 use warcraft_api::WarcraftApi;
 use warcraft_api::WarcraftObjectId;
@@ -174,7 +175,7 @@ impl fmt::Display for UnitCollisionReport {
     }
 }
 
-impl ddd::ReadModel for UnitCollisionReport {}
+impl ReadModel for UnitCollisionReport {}
 
 #[cfg(test)]
 mod tests;

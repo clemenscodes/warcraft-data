@@ -1,6 +1,9 @@
 //! [`AttributeGrowth`]: a hero's per-level attribute gain.
 
 use crate::domain::quantity::StatGrowth;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
 pub struct AttributeGrowth {
@@ -36,7 +39,7 @@ impl AttributeGrowth {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for AttributeGrowth {
-    type Layer = ddd::DomainLayer;
+impl Layer for AttributeGrowth {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for AttributeGrowth {}
+impl ValueObject for AttributeGrowth {}

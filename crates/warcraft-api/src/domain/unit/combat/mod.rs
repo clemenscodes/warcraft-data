@@ -5,6 +5,9 @@ use crate::domain::quantity::{Armor, RegenRate};
 use crate::domain::unit::attack::UnitAttack;
 use crate::domain::unit::hero::ManaPool;
 use crate::domain::unit::regen::RegenType;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
 pub struct UnitCombat {
@@ -82,7 +85,7 @@ impl UnitCombat {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for UnitCombat {
-    type Layer = ddd::DomainLayer;
+impl Layer for UnitCombat {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for UnitCombat {}
+impl ValueObject for UnitCombat {}

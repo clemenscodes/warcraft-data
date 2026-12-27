@@ -3,6 +3,9 @@
 use crate::domain::balance::damage_effectiveness::DamageEffectiveness;
 use crate::domain::combat::AttackType;
 use crate::domain::quantity::Multiplier;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct DamageMatrix {
@@ -79,7 +82,7 @@ impl DamageMatrix {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for DamageMatrix {
-    type Layer = ddd::DomainLayer;
+impl Layer for DamageMatrix {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for DamageMatrix {}
+impl ValueObject for DamageMatrix {}

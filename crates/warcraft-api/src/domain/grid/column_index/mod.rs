@@ -1,5 +1,9 @@
 //! [`ColumnIndex`]: the column (0..=3) of a command-card grid slot.
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum ColumnIndex {
     #[default]
@@ -42,7 +46,7 @@ impl From<ColumnIndex> for usize {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for ColumnIndex {
-    type Layer = ddd::DomainLayer;
+impl Layer for ColumnIndex {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for ColumnIndex {}
+impl ValueObject for ColumnIndex {}

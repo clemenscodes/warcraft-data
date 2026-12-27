@@ -6,6 +6,9 @@ use crate::{
 };
 
 use crate::WARCRAFT_SYSTEM_KEYBINDS;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum SystemHotkeysCategory {
@@ -133,7 +136,7 @@ impl fmt::Display for SystemHotkeysCategory {
     }
 }
 
-impl ddd::Layered for SystemHotkeysCategory {
-    type Layer = ddd::DomainLayer;
+impl Layer for SystemHotkeysCategory {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for SystemHotkeysCategory {}
+impl ValueObject for SystemHotkeysCategory {}

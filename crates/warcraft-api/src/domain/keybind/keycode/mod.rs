@@ -3,8 +3,10 @@
 //! The only way in from a raw number is [`TryFrom<u32>`], which rejects anything
 //! that is not a real key, so `999` or `255` never become a `KeyCode`.
 //!
-//! Each key category is its own [`ddd::ValueObject`] in its own file; `KeyCode`
-//! is the umbrella that unifies them and owns the `u32` round-trip.
+//! Each key category is its own
+//! [`ValueObject`](stack_domain_driven_design_core::value_object::ValueObject)
+//! in its own file; `KeyCode` is the umbrella that unifies them and owns the
+//! `u32` round-trip.
 
 pub mod digit;
 pub mod function_key;

@@ -6,6 +6,9 @@
 //! ids from literals — so they live here and are consumed as typed statics.
 
 use crate::WarcraftObjectId;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 /// Pairs a `CmdBuild*` command with the build ability whose keybind the live
 /// game actually reads. The ability (e.g. `AHbu`) is what plays in game; the
@@ -97,11 +100,11 @@ pub static MORPH_ABILITY_MIRRORS: &[MorphAbilityMirror] = &[MorphAbilityMirror::
     WarcraftObjectId::new("ubsp"),
 )];
 
-impl ddd::Layered for BuildCommandMirror {
-    type Layer = ddd::DomainLayer;
+impl Layer for BuildCommandMirror {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for BuildCommandMirror {}
-impl ddd::Layered for MorphAbilityMirror {
-    type Layer = ddd::DomainLayer;
+impl ValueObject for BuildCommandMirror {}
+impl Layer for MorphAbilityMirror {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for MorphAbilityMirror {}
+impl ValueObject for MorphAbilityMirror {}

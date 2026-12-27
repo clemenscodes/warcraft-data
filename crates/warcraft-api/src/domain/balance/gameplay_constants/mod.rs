@@ -8,6 +8,9 @@ use crate::domain::balance::intelligence_bonuses::IntelligenceBonuses;
 use crate::domain::balance::strength_bonuses::StrengthBonuses;
 use crate::domain::combat::AttackType;
 use crate::domain::quantity::Multiplier;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct GameplayConstants {
@@ -134,10 +137,10 @@ impl Default for GameplayConstants {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for GameplayConstants {
-    type Layer = ddd::DomainLayer;
+impl Layer for GameplayConstants {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for GameplayConstants {}
+impl ValueObject for GameplayConstants {}
 
 #[cfg(test)]
 mod tests {

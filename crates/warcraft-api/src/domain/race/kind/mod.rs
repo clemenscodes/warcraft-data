@@ -1,5 +1,8 @@
 //! [`Race`]: the Warcraft III race an object belongs to.
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 use std::fmt;
 
 /// The Warcraft III race an object belongs to.
@@ -58,10 +61,10 @@ impl fmt::Display for Race {
 }
 
 // DDD role: a race is an immutable Value Object.
-impl ddd::Layered for Race {
-    type Layer = ddd::DomainLayer;
+impl Layer for Race {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for Race {}
+impl ValueObject for Race {}
 
 #[cfg(test)]
 mod tests {

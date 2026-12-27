@@ -1,6 +1,9 @@
 //! [`TalentVariant`]: a hero talent paired with the hero ability it replaces.
 
 use crate::domain::identity::WarcraftObjectId;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 /// A hero talent (patch 3.0.0): a variant of a hero ability that replaces its
 /// base on the same command card button once the talent is picked (e.g. Guiding
@@ -33,7 +36,7 @@ impl TalentVariant {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for TalentVariant {
-    type Layer = ddd::DomainLayer;
+impl Layer for TalentVariant {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for TalentVariant {}
+impl ValueObject for TalentVariant {}

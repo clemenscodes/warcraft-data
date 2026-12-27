@@ -1,5 +1,9 @@
 //! [`DefaultHotkeys`]: the hotkeys the game itself assigns to one section.
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 /// The hotkeys one section of a game text file assigns, read verbatim from
 /// the archive: either Blizzard's shipped `war3.w3mod:customkeys.txt` (the
 /// game's own default keybinds) or a localized `*strings.txt`. An empty value
@@ -46,7 +50,7 @@ impl DefaultHotkeys {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for DefaultHotkeys {
-    type Layer = ddd::DomainLayer;
+impl Layer for DefaultHotkeys {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for DefaultHotkeys {}
+impl ValueObject for DefaultHotkeys {}

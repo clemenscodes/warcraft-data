@@ -1,5 +1,9 @@
 //! [`RegenType`]: when a unit regenerates its hit points.
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 // Mirrors the `regenType` column in `unitbalance.slk`. Controls when HP
 // regeneration is active; the rate (`hit_points_regen`) is the per-second
 // value WHILE active, with no day/night multiplier on top of it.
@@ -31,10 +35,10 @@ impl RegenType {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for RegenType {
-    type Layer = ddd::DomainLayer;
+impl Layer for RegenType {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for RegenType {}
+impl ValueObject for RegenType {}
 
 #[cfg(test)]
 mod tests {

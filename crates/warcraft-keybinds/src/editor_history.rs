@@ -1,4 +1,8 @@
 use crate::identity::editor_history_identity::EditorHistoryIdentity;
+use stack_domain_driven_design_core::aggregate_root::AggregateRoot;
+use stack_domain_driven_design_core::entity::Entity;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
 use std::fmt;
 use std::str::FromStr;
 
@@ -160,11 +164,11 @@ impl EditorHistory {
     }
 }
 
-impl ddd::Layered for EditorHistory {
-    type Layer = ddd::DomainLayer;
+impl Layer for EditorHistory {
+    type Layer = DomainLayer;
 }
 
-impl ddd::Entity for EditorHistory {
+impl Entity for EditorHistory {
     type Identity = EditorHistoryIdentity;
 
     fn identity(&self) -> &Self::Identity {
@@ -172,7 +176,7 @@ impl ddd::Entity for EditorHistory {
     }
 }
 
-impl ddd::AggregateRoot for EditorHistory {}
+impl AggregateRoot for EditorHistory {}
 
 impl fmt::Display for EditorHistory {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -210,9 +214,9 @@ mod tests {
     use super::EditorHistory;
     use super::EditorSnapshot;
     use super::MAX_DEPTH;
-    use ddd::AggregateRoot;
-    use ddd::DomainLayer;
-    use ddd::Layered;
+    use stack_domain_driven_design_core::aggregate_root::AggregateRoot;
+    use stack_domain_driven_design_core::layer::DomainLayer;
+    use stack_domain_driven_design_core::layer::Layer;
     use std::str::FromStr;
 
     fn snapshot(marker: &str) -> EditorSnapshot {
@@ -221,7 +225,7 @@ mod tests {
 
     fn assert_domain_aggregate<Aggregate>()
     where
-        Aggregate: AggregateRoot + Layered<Layer = DomainLayer>,
+        Aggregate: AggregateRoot + Layer<Layer = DomainLayer>,
     {
     }
 

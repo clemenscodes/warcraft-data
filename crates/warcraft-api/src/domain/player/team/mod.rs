@@ -8,6 +8,9 @@ use serde::Serialize;
 use crate::domain::player::color::PlayerColor;
 use crate::domain::player::race_preference::RacePreference;
 use crate::domain::player::slot_state::PlayerSlotState;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 pub type Team = BTreeMap<u32, TeamPlayer>;
 pub type Teams = BTreeMap<u8, Team>;
@@ -54,10 +57,10 @@ impl TeamPlayer {
 
 // DDD role: player setup value object (equality-by-value). `Team`/`Teams` are
 // plain `BTreeMap` aliases and carry no role.
-impl ddd::Layered for TeamPlayer {
-    type Layer = ddd::DomainLayer;
+impl Layer for TeamPlayer {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for TeamPlayer {}
+impl ValueObject for TeamPlayer {}
 
 #[cfg(test)]
 mod tests {

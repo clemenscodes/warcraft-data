@@ -1,5 +1,8 @@
 use crate::identity::keycode::{KeyCode, Letter, MouseButton};
 use crate::model::Hotkey;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 use std::fmt;
 
 const ESCAPE_VK: u32 = 27;
@@ -151,11 +154,11 @@ impl TryFrom<&str> for HotkeyToken {
     }
 }
 
-impl ddd::Layered for HotkeyToken {
-    type Layer = ddd::DomainLayer;
+impl Layer for HotkeyToken {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for HotkeyToken {}
+impl ValueObject for HotkeyToken {}
 
 #[cfg(test)]
 mod ddd_marker_tests {

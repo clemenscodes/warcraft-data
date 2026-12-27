@@ -5,6 +5,7 @@ use crate::domain::command::CommandMeta;
 use crate::domain::grid::GridCoordinate;
 use crate::domain::identity::WarcraftObjectId;
 use crate::domain::object::{WarcraftObject, WarcraftObjectMeta};
+use stack_domain_driven_design_core::read_model::ReadModel;
 
 /// A single command, as returned by a command query. A `Copy` handle over the
 /// immutable stored object.
@@ -48,4 +49,4 @@ impl TryFrom<&'static WarcraftObject> for CommandView {
 }
 
 // DDD role: a read model returned by the command application service.
-impl ddd::ReadModel for CommandView {}
+impl ReadModel for CommandView {}

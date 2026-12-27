@@ -2,6 +2,9 @@
 
 use crate::domain::identity::WarcraftObjectId;
 use crate::domain::item::class::ItemClass;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 /// Item metadata: the item's class, its granted abilities, and the shared
 /// cooldown group id (if any).
@@ -39,7 +42,7 @@ impl ItemMeta {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for ItemMeta {
-    type Layer = ddd::DomainLayer;
+impl Layer for ItemMeta {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for ItemMeta {}
+impl ValueObject for ItemMeta {}

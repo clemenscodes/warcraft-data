@@ -1,6 +1,7 @@
 use crate::identity::ability_id::AbilityId;
 use crate::identity::hotkey_token::HotkeyToken;
 use crate::model::{AbilityBinding, CommandBinding, Hotkey};
+use stack_domain_driven_design_core::read_model::ReadModel;
 use warcraft_api::WarcraftApi;
 use warcraft_api::WarcraftObjectId;
 use warcraft_api::{CommandLabel, Tip};
@@ -151,4 +152,4 @@ impl AbilityCell {
     }
 }
 
-impl ddd::ReadModel for AbilityCell {}
+impl ReadModel for AbilityCell {}

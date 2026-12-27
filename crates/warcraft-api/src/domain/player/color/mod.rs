@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 use warcraft_primitives::Byte;
 
 #[repr(u8)]
@@ -115,10 +118,10 @@ impl From<Byte> for PlayerColor {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for PlayerColor {
-    type Layer = ddd::DomainLayer;
+impl Layer for PlayerColor {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for PlayerColor {}
+impl ValueObject for PlayerColor {}
 
 #[cfg(test)]
 mod tests {

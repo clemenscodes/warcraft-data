@@ -5,6 +5,9 @@
 //! than being fabricated from strings in the renderer/domain layer.
 
 use crate::WarcraftObjectId;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 /// Ability *codes* (the shared game-mechanic class, not the per-unit alias) that
 /// only make sense on a building's rooted form and must be dropped from an
@@ -57,7 +60,7 @@ pub static HIDDEN_UNIT_ABILITIES: &[HiddenUnitAbility] = &[
     HiddenUnitAbility::new(WarcraftObjectId::new("egol"), WarcraftObjectId::new("Aenc")),
 ];
 
-impl ddd::Layered for HiddenUnitAbility {
-    type Layer = ddd::DomainLayer;
+impl Layer for HiddenUnitAbility {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for HiddenUnitAbility {}
+impl ValueObject for HiddenUnitAbility {}

@@ -1,6 +1,10 @@
 use crate::display::ability_cell::AbilityCell;
 use crate::identity::ability_id::AbilityId;
 use crate::model::{AbilityBinding, CommandBinding, GridCoordinate};
+use stack_domain_driven_design_core::identifier::Identifier;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 use std::fmt;
 use warcraft_api::PINNED_ROOT_ABILITY_IDS;
 use warcraft_api::WarcraftObjectId;
@@ -158,19 +162,19 @@ impl CommandCard {
     }
 }
 
-impl ddd::Layered for GridSlotId {
-    type Layer = ddd::DomainLayer;
+impl Layer for GridSlotId {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for GridSlotId {}
+impl ValueObject for GridSlotId {}
 
-impl ddd::Identifier for GridSlotId {}
+impl Identifier for GridSlotId {}
 
-impl ddd::Layered for CommandCard {
-    type Layer = ddd::DomainLayer;
+impl Layer for CommandCard {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for CommandCard {}
+impl ValueObject for CommandCard {}
 
 #[cfg(test)]
 mod slot_tests {

@@ -2,6 +2,10 @@
 //! the damage `AttackType`; the two artillery variants grant the Attack Ground
 //! command in-game.
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WeaponType {
     Normal,
@@ -58,10 +62,10 @@ impl std::fmt::Display for WeaponType {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for WeaponType {
-    type Layer = ddd::DomainLayer;
+impl Layer for WeaponType {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for WeaponType {}
+impl ValueObject for WeaponType {}
 
 #[cfg(test)]
 mod tests {

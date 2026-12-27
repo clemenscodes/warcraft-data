@@ -4,6 +4,9 @@
 use std::fmt;
 
 use serde::{Deserialize, Serialize};
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 pub const SUPPORTED_VERSION_STRING: &str = "3.0.1.24371";
 
@@ -142,10 +145,10 @@ impl fmt::Display for WarcraftVersion {
 }
 
 // DDD role: a patch version is an immutable Value Object.
-impl ddd::Layered for WarcraftVersion {
-    type Layer = ddd::DomainLayer;
+impl Layer for WarcraftVersion {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for WarcraftVersion {}
+impl ValueObject for WarcraftVersion {}
 
 #[cfg(test)]
 mod tests {

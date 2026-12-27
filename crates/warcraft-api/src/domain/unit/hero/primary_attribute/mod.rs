@@ -1,5 +1,9 @@
 //! [`PrimaryAttribute`]: which attribute a hero's damage scales with.
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
 pub enum PrimaryAttribute {
     #[default]
@@ -32,10 +36,10 @@ impl std::fmt::Display for PrimaryAttribute {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for PrimaryAttribute {
-    type Layer = ddd::DomainLayer;
+impl Layer for PrimaryAttribute {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for PrimaryAttribute {}
+impl ValueObject for PrimaryAttribute {}
 
 #[cfg(test)]
 mod tests {

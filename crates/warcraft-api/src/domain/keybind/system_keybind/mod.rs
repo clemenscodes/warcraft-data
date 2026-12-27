@@ -1,6 +1,9 @@
 use std::fmt;
 
 use crate::domain::identity::WarcraftObjectId;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 /// Set of runtime contexts in which a system hotkey is active.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
@@ -177,22 +180,22 @@ impl SystemKeybind {
 }
 
 // DDD roles: keybind value objects.
-impl ddd::Layered for ContextSet {
-    type Layer = ddd::DomainLayer;
+impl Layer for ContextSet {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for ContextSet {}
-impl ddd::Layered for SystemKeybindClass {
-    type Layer = ddd::DomainLayer;
+impl ValueObject for ContextSet {}
+impl Layer for SystemKeybindClass {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for SystemKeybindClass {}
-impl ddd::Layered for SystemKeybindModifier {
-    type Layer = ddd::DomainLayer;
+impl ValueObject for SystemKeybindClass {}
+impl Layer for SystemKeybindModifier {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for SystemKeybindModifier {}
-impl ddd::Layered for SystemKeybind {
-    type Layer = ddd::DomainLayer;
+impl ValueObject for SystemKeybindModifier {}
+impl Layer for SystemKeybind {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for SystemKeybind {}
+impl ValueObject for SystemKeybind {}
 
 #[cfg(test)]
 mod tests {

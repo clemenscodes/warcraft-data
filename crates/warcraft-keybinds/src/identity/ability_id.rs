@@ -1,3 +1,7 @@
+use stack_domain_driven_design_core::identifier::Identifier;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Debug)]
@@ -27,13 +31,13 @@ impl From<AbilityId> for WarcraftObjectId {
     }
 }
 
-impl ddd::Layered for AbilityId {
-    type Layer = ddd::DomainLayer;
+impl Layer for AbilityId {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for AbilityId {}
+impl ValueObject for AbilityId {}
 
-impl ddd::Identifier for AbilityId {}
+impl Identifier for AbilityId {}
 
 #[cfg(test)]
 mod ddd_marker_tests {

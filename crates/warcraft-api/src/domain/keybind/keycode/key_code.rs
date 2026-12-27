@@ -5,9 +5,9 @@ use super::mouse_button::MouseButton;
 use super::numpad_key::NumpadKey;
 use super::out_of_range::KeyCodeOutOfRange;
 use super::punctuation::Punctuation;
-use ddd::DomainLayer;
-use ddd::Layered;
-use ddd::ValueObject;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 use std::fmt;
 
 /// A key Warcraft III accepts in `CustomKeys.txt`. Every value is valid; there is
@@ -168,7 +168,7 @@ impl fmt::Display for KeyCode {
     }
 }
 
-impl Layered for KeyCode {
+impl Layer for KeyCode {
     type Layer = DomainLayer;
 }
 
@@ -180,7 +180,7 @@ mod tests {
 
     fn assert_value_object<Type>()
     where
-        Type: ddd::ValueObject,
+        Type: ValueObject,
     {
     }
 

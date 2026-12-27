@@ -3,6 +3,10 @@
 //! primitive (`warcraft-primitives`): here an id is a static, already-known
 //! string that only the crate's own authoritative data may mint.
 
+use stack_domain_driven_design_core::identifier::Identifier;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 use std::cmp::Ordering;
 use std::fmt;
 use std::hash::{Hash, Hasher};
@@ -78,11 +82,11 @@ impl fmt::Display for WarcraftObjectId {
 }
 
 // DDD role: the identity of the object aggregate.
-impl ddd::Layered for WarcraftObjectId {
-    type Layer = ddd::DomainLayer;
+impl Layer for WarcraftObjectId {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for WarcraftObjectId {}
-impl ddd::Identifier for WarcraftObjectId {}
+impl ValueObject for WarcraftObjectId {}
+impl Identifier for WarcraftObjectId {}
 
 #[cfg(test)]
 mod tests {

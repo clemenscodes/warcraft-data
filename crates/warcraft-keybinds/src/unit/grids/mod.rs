@@ -4,6 +4,7 @@ use crate::identity::hotkey_token::HotkeyToken;
 use crate::identity::slot::{CommandCard, GridSlotId};
 use crate::model::GridCoordinate;
 use crate::unit::slots::UnitCommandSlots;
+use stack_domain_driven_design_core::read_model::ReadModel;
 use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 use warcraft_api::WarcraftApi;
@@ -476,7 +477,7 @@ impl HotkeyCollisionCardBuilder {
     }
 }
 
-impl ddd::ReadModel for UnitGrids {}
+impl ReadModel for UnitGrids {}
 
 #[cfg(test)]
 mod tests;

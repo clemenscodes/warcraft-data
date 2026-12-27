@@ -1,7 +1,7 @@
 use super::out_of_range::KeyCodeOutOfRange;
-use ddd::DomainLayer;
-use ddd::Layered;
-use ddd::ValueObject;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 /// A punctuation key (the OEM keys on a US layout).
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -76,7 +76,7 @@ impl From<Punctuation> for u32 {
     }
 }
 
-impl Layered for Punctuation {
+impl Layer for Punctuation {
     type Layer = DomainLayer;
 }
 

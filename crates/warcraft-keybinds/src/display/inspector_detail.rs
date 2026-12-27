@@ -3,6 +3,7 @@ use crate::display::ability_cell::{AbilityCell, AbilityIconPath};
 use crate::grid::layout::GridLayout;
 use crate::identity::hotkey_token::HotkeyToken;
 use crate::identity::slot::GridSlotId;
+use stack_domain_driven_design_core::read_model::ReadModel;
 use warcraft_api::WarcraftApi;
 use warcraft_api::WarcraftColorCodes;
 use warcraft_api::{GridCoordinate, WarcraftObjectId, WarcraftObjectMeta};
@@ -477,7 +478,7 @@ impl InspectorDetail {
     }
 }
 
-impl ddd::ReadModel for InspectorDetail {}
+impl ReadModel for InspectorDetail {}
 
 #[cfg(test)]
 mod tests {

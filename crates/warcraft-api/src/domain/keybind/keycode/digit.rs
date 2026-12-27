@@ -1,7 +1,7 @@
 use super::out_of_range::KeyCodeOutOfRange;
-use ddd::DomainLayer;
-use ddd::Layered;
-use ddd::ValueObject;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 /// A top-row digit key, 0 through 9.
 #[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
@@ -63,7 +63,7 @@ impl From<Digit> for u32 {
     }
 }
 
-impl Layered for Digit {
+impl Layer for Digit {
     type Layer = DomainLayer;
 }
 

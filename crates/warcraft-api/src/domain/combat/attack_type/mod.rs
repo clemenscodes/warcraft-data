@@ -1,5 +1,9 @@
 //! [`AttackType`]: the damage type of a unit's attack (`attackType` column).
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AttackType {
     Normal,
@@ -46,10 +50,10 @@ impl std::fmt::Display for AttackType {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for AttackType {
-    type Layer = ddd::DomainLayer;
+impl Layer for AttackType {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for AttackType {}
+impl ValueObject for AttackType {}
 
 #[cfg(test)]
 mod tests {

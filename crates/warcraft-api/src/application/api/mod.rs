@@ -9,6 +9,9 @@ use crate::domain::identity::WarcraftObjectId;
 use crate::domain::object::WarcraftObject;
 use crate::infrastructure::database::WarcraftDatabase;
 use crate::infrastructure::database::generated::WARCRAFT_DATABASE;
+use stack_domain_driven_design_core::application_service::ApplicationService;
+use stack_domain_driven_design_core::layer::ApplicationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 /// The single public entry point to the game data. Immutable and cheap to
 /// construct (`WarcraftApi::default()`); every method reads through the
@@ -118,10 +121,10 @@ impl WarcraftApi {
 }
 
 // DDD role: the application service that reads the domain from infrastructure.
-impl ddd::Layered for WarcraftApi {
-    type Layer = ddd::ApplicationLayer;
+impl Layer for WarcraftApi {
+    type Layer = ApplicationLayer;
 }
-impl ddd::ApplicationService for WarcraftApi {}
+impl ApplicationService for WarcraftApi {}
 
 #[cfg(test)]
 mod tests {

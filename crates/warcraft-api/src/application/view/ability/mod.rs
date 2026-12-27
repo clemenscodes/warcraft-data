@@ -5,6 +5,7 @@
 use crate::domain::ability::AbilityMeta;
 use crate::domain::identity::WarcraftObjectId;
 use crate::domain::object::{WarcraftObject, WarcraftObjectMeta};
+use stack_domain_driven_design_core::read_model::ReadModel;
 
 /// A single ability, as returned by an [`AbilityApi`](crate::AbilityApi) query.
 /// A `Copy` handle over the immutable stored object.
@@ -53,4 +54,4 @@ impl TryFrom<&'static WarcraftObject> for AbilityView {
 }
 
 // DDD role: a read model returned by the ability application service.
-impl ddd::ReadModel for AbilityView {}
+impl ReadModel for AbilityView {}

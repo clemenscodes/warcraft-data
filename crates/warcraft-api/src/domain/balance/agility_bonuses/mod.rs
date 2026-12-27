@@ -1,6 +1,9 @@
 //! [`AgilityBonuses`]: the per-point bonuses a hero's Agility attribute grants.
 
 use crate::domain::quantity::Multiplier;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct AgilityBonuses {
@@ -26,7 +29,7 @@ impl AgilityBonuses {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for AgilityBonuses {
-    type Layer = ddd::DomainLayer;
+impl Layer for AgilityBonuses {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for AgilityBonuses {}
+impl ValueObject for AgilityBonuses {}

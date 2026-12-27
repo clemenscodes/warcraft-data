@@ -2,6 +2,7 @@ use crate::collision::cross_unit::CrossUnitCollisionReport;
 use crate::collision::unit_report::UnitCollisionReport;
 use crate::custom_keys::CustomKeys;
 use crate::grid::layout::GridLayout;
+use stack_domain_driven_design_core::read_model::ReadModel;
 
 /// The headline collision counts, one per collision class, aggregated across the
 /// whole config. This is the number the toolbar badge shows and the figure e2e
@@ -69,7 +70,7 @@ impl CollisionSummary {
     }
 }
 
-impl ddd::ReadModel for CollisionSummary {}
+impl ReadModel for CollisionSummary {}
 
 #[cfg(test)]
 mod tests {

@@ -1,6 +1,10 @@
 //! [`MatchType`] and its sub-kinds: how a game was set up (melee / custom /
 //! campaign).
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MatchType {
     Melee(MeleeMatchType),
@@ -28,22 +32,22 @@ pub enum CustomMatchType {
 pub enum CampaignMatchType {}
 
 // DDD roles: match-setup value objects (equality-by-value).
-impl ddd::Layered for MatchType {
-    type Layer = ddd::DomainLayer;
+impl Layer for MatchType {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for MatchType {}
+impl ValueObject for MatchType {}
 
-impl ddd::Layered for MeleeMatchType {
-    type Layer = ddd::DomainLayer;
+impl Layer for MeleeMatchType {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for MeleeMatchType {}
+impl ValueObject for MeleeMatchType {}
 
-impl ddd::Layered for CustomMatchType {
-    type Layer = ddd::DomainLayer;
+impl Layer for CustomMatchType {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for CustomMatchType {}
+impl ValueObject for CustomMatchType {}
 
-impl ddd::Layered for CampaignMatchType {
-    type Layer = ddd::DomainLayer;
+impl Layer for CampaignMatchType {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for CampaignMatchType {}
+impl ValueObject for CampaignMatchType {}

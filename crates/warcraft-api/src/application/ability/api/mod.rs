@@ -8,6 +8,9 @@ use crate::application::view::unit::UnitView;
 use crate::domain::identity::WarcraftObjectId;
 use crate::domain::object::WarcraftObjectMeta;
 use crate::infrastructure::database::WarcraftDatabase;
+use stack_domain_driven_design_core::application_service::ApplicationService;
+use stack_domain_driven_design_core::layer::ApplicationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 /// Query surface for abilities. A cheap `Copy` handle over the process-wide
 /// database; reads through it and returns [`AbilityView`] read models.
@@ -73,10 +76,10 @@ impl AbilityApi {
 }
 
 // DDD role: the ability application service.
-impl ddd::Layered for AbilityApi {
-    type Layer = ddd::ApplicationLayer;
+impl Layer for AbilityApi {
+    type Layer = ApplicationLayer;
 }
-impl ddd::ApplicationService for AbilityApi {}
+impl ApplicationService for AbilityApi {}
 
 #[cfg(test)]
 mod tests {

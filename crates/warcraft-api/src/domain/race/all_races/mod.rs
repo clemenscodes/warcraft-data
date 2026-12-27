@@ -2,6 +2,9 @@
 //! giving each race its own distinct marker type.
 
 use crate::domain::race::kind::Race;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 // The five races, each as its own distinct type. Because the types differ, no
 // value of one can ever stand in for another.
@@ -69,7 +72,7 @@ impl AllRaces {
 }
 
 // DDD role: the exhaustive race set is an immutable Value Object.
-impl ddd::Layered for AllRaces {
-    type Layer = ddd::DomainLayer;
+impl Layer for AllRaces {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for AllRaces {}
+impl ValueObject for AllRaces {}

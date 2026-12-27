@@ -9,6 +9,7 @@ use crate::display::rendered_grid::{CommandGridRenderInput, RenderedTile};
 use crate::grid::layout::GridLayout;
 use crate::identity::slot::GridSlotId;
 use crate::unit::slots::UnitCommandSlots;
+use stack_domain_driven_design_core::read_model::ReadModel;
 use std::collections::HashMap;
 use std::sync::OnceLock;
 use warcraft_api::WarcraftApi;
@@ -177,7 +178,7 @@ impl ResolvedTemplate {
     }
 }
 
-impl ddd::ReadModel for ResolvedTemplate {}
+impl ReadModel for ResolvedTemplate {}
 
 #[cfg(test)]
 mod tests {

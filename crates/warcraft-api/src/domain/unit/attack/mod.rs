@@ -2,6 +2,9 @@
 
 use crate::domain::combat::{AttackType, WeaponType};
 use crate::domain::quantity::Cooldown;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
 pub struct UnitAttack {
@@ -62,10 +65,10 @@ impl UnitAttack {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for UnitAttack {
-    type Layer = ddd::DomainLayer;
+impl Layer for UnitAttack {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for UnitAttack {}
+impl ValueObject for UnitAttack {}
 
 #[cfg(test)]
 mod tests {

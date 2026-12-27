@@ -1,6 +1,9 @@
 //! [`UnitProduction`]: what a unit can research, build, train, or sell.
 
 use crate::domain::identity::WarcraftObjectId;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct UnitProduction {
@@ -58,7 +61,7 @@ impl UnitProduction {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for UnitProduction {
-    type Layer = ddd::DomainLayer;
+impl Layer for UnitProduction {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for UnitProduction {}
+impl ValueObject for UnitProduction {}

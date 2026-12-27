@@ -16,6 +16,9 @@ use crate::domain::object::WarcraftObjectMeta;
 use crate::domain::race::Race;
 use crate::domain::statistics::Evasion;
 use crate::infrastructure::database::WarcraftDatabase;
+use stack_domain_driven_design_core::application_service::ApplicationService;
+use stack_domain_driven_design_core::layer::ApplicationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 /// Root and Uproot are the two states of one ability; every uprootable Night Elf
 /// building carries a root ability object (`Aro1`/`Aro2`) sharing this base
@@ -185,10 +188,10 @@ impl UnitApi {
 }
 
 // DDD role: the unit application service.
-impl ddd::Layered for UnitApi {
-    type Layer = ddd::ApplicationLayer;
+impl Layer for UnitApi {
+    type Layer = ApplicationLayer;
 }
-impl ddd::ApplicationService for UnitApi {}
+impl ApplicationService for UnitApi {}
 
 #[cfg(test)]
 mod tests {

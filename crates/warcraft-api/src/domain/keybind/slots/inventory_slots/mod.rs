@@ -3,6 +3,9 @@
 
 use crate::WarcraftObjectId;
 use crate::domain::keybind::slots::system_hotkeys_slot::SystemHotkeysSlot;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 // The six inventory slots, each as its own distinct type. Because the types
 // differ, no value of one can ever stand in for another.
@@ -102,10 +105,10 @@ impl InventorySlots {
 }
 
 // DDD role: the exhaustive inventory slot set is an immutable Value Object.
-impl ddd::Layered for InventorySlots {
-    type Layer = ddd::DomainLayer;
+impl Layer for InventorySlots {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for InventorySlots {}
+impl ValueObject for InventorySlots {}
 
 #[cfg(test)]
 mod tests {
@@ -113,7 +116,7 @@ mod tests {
 
     fn assert_value_object<Type>()
     where
-        Type: ddd::ValueObject,
+        Type: ValueObject,
     {
     }
 

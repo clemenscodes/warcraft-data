@@ -1,4 +1,7 @@
 use crate::identity::ability_id::AbilityId;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 use warcraft_api::WarcraftObjectId;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -27,11 +30,11 @@ impl HotkeyTarget {
     }
 }
 
-impl ddd::Layered for HotkeyTarget {
-    type Layer = ddd::DomainLayer;
+impl Layer for HotkeyTarget {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for HotkeyTarget {}
+impl ValueObject for HotkeyTarget {}
 
 #[cfg(test)]
 mod ddd_marker_tests {

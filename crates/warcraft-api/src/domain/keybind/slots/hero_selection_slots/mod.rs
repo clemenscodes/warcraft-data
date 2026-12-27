@@ -3,6 +3,9 @@
 
 use crate::WarcraftObjectId;
 use crate::domain::keybind::slots::system_hotkeys_slot::SystemHotkeysSlot;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 // The three hero-selection slots, each as its own distinct type. Because the
 // types differ, no value of one can ever stand in for another.
@@ -56,10 +59,10 @@ impl HeroSelectionSlots {
 }
 
 // DDD role: the exhaustive hero-selection slot set is an immutable Value Object.
-impl ddd::Layered for HeroSelectionSlots {
-    type Layer = ddd::DomainLayer;
+impl Layer for HeroSelectionSlots {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for HeroSelectionSlots {}
+impl ValueObject for HeroSelectionSlots {}
 
 #[cfg(test)]
 mod tests {
@@ -67,7 +70,7 @@ mod tests {
 
     fn assert_value_object<Type>()
     where
-        Type: ddd::ValueObject,
+        Type: ValueObject,
     {
     }
 

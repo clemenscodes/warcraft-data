@@ -3,6 +3,9 @@
 //! shows for it.
 
 use crate::WarcraftObjectId;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 /// One slot in an ordered system-hotkeys group (an inventory slot, a hero
 /// selection index, a control group). It pairs the game section id the slot
@@ -32,10 +35,10 @@ impl SystemHotkeysSlot {
 }
 
 // DDD role: a slot descriptor is an immutable Value Object.
-impl ddd::Layered for SystemHotkeysSlot {
-    type Layer = ddd::DomainLayer;
+impl Layer for SystemHotkeysSlot {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for SystemHotkeysSlot {}
+impl ValueObject for SystemHotkeysSlot {}
 
 #[cfg(test)]
 mod tests {
@@ -43,7 +46,7 @@ mod tests {
 
     fn assert_value_object<Type>()
     where
-        Type: ddd::ValueObject,
+        Type: ValueObject,
     {
     }
 

@@ -1,5 +1,9 @@
 //! [`UnitMode`]: the game mode a unit list is filtered for (melee / campaign).
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 /// The game mode a unit list is filtered for: standard melee, or campaign.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum UnitMode {
@@ -29,7 +33,7 @@ impl std::fmt::Display for UnitMode {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for UnitMode {
-    type Layer = ddd::DomainLayer;
+impl Layer for UnitMode {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for UnitMode {}
+impl ValueObject for UnitMode {}

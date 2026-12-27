@@ -1,6 +1,10 @@
 use crate::custom_keys::CustomKeys;
 use crate::identity::grid_layout_identity::GridLayoutIdentity;
 use crate::model::{ColumnIndex, GridCoordinate, RowIndex};
+use stack_domain_driven_design_core::aggregate_root::AggregateRoot;
+use stack_domain_driven_design_core::entity::Entity;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
 use std::collections::HashMap;
 
 pub const COMMAND_GRID_COLUMNS: u8 = 4;
@@ -183,11 +187,11 @@ impl Default for GridLayout {
     }
 }
 
-impl ddd::Layered for GridLayout {
-    type Layer = ddd::DomainLayer;
+impl Layer for GridLayout {
+    type Layer = DomainLayer;
 }
 
-impl ddd::Entity for GridLayout {
+impl Entity for GridLayout {
     type Identity = GridLayoutIdentity;
 
     fn identity(&self) -> &Self::Identity {
@@ -195,7 +199,7 @@ impl ddd::Entity for GridLayout {
     }
 }
 
-impl ddd::AggregateRoot for GridLayout {}
+impl AggregateRoot for GridLayout {}
 
 impl TryFrom<&str> for GridLayout {
     type Error = ();
@@ -244,13 +248,13 @@ mod tests {
 #[cfg(test)]
 mod ddd_marker_tests {
     use super::GridLayout;
-    use ddd::AggregateRoot;
-    use ddd::DomainLayer;
-    use ddd::Layered;
+    use stack_domain_driven_design_core::aggregate_root::AggregateRoot;
+    use stack_domain_driven_design_core::layer::DomainLayer;
+    use stack_domain_driven_design_core::layer::Layer;
 
     fn assert_domain_aggregate<Aggregate>()
     where
-        Aggregate: AggregateRoot + Layered<Layer = DomainLayer>,
+        Aggregate: AggregateRoot + Layer<Layer = DomainLayer>,
     {
     }
 

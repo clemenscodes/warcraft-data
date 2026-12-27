@@ -10,5 +10,5 @@ description = "Parser and serializer for Warcraft III CustomKeys.txt files."
 path = "src/lib.rs"
 
 [dependencies]
-ddd.workspace = true
+stack_domain_driven_design_core.workspace = true
 warcraft-api = { path = "../warcraft-api" }

@@ -1,5 +1,9 @@
 //! [`DefenseType`]: a unit's armor class (`defenseType` column).
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DefenseType {
     Light,
@@ -59,10 +63,10 @@ impl std::fmt::Display for DefenseType {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for DefenseType {
-    type Layer = ddd::DomainLayer;
+impl Layer for DefenseType {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for DefenseType {}
+impl ValueObject for DefenseType {}
 
 #[cfg(test)]
 mod tests {

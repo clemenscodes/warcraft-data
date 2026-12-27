@@ -1,6 +1,7 @@
 //! Domain layer: the game's modeled vocabulary — Value Objects, Entities and
-//! Identifiers. Every type here lives in `ddd::DomainLayer` and is marked with
-//! its DDD role. Split by domain concern, one concern per module.
+//! Identifiers. Every type here lives in
+//! `stack_domain_driven_design_core::layer::DomainLayer` and is marked with its
+//! DDD role. Split by domain concern, one concern per module.
 
 pub(crate) mod ability;
 pub(crate) mod balance;

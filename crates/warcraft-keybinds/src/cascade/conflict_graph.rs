@@ -3,6 +3,9 @@ use crate::identity::slot::GridSlotId;
 use crate::model::GridCoordinate;
 use crate::unit::grids::{GridRole, UnitGrids};
 use crate::unit::slots::UnitCommandSlots;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 use std::collections::{HashMap, HashSet};
 use std::fmt;
 use warcraft_api::WarcraftApi;
@@ -368,23 +371,23 @@ impl fmt::Display for ConflictGraph {
     }
 }
 
-impl ddd::Layered for ConflictNode {
-    type Layer = ddd::DomainLayer;
+impl Layer for ConflictNode {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for ConflictNode {}
+impl ValueObject for ConflictNode {}
 
-impl ddd::Layered for CollidingPair {
-    type Layer = ddd::DomainLayer;
+impl Layer for CollidingPair {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for CollidingPair {}
+impl ValueObject for CollidingPair {}
 
-impl ddd::Layered for ConflictGraph {
-    type Layer = ddd::DomainLayer;
+impl Layer for ConflictGraph {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for ConflictGraph {}
+impl ValueObject for ConflictGraph {}
 
 #[cfg(test)]
 mod ddd_marker_tests {

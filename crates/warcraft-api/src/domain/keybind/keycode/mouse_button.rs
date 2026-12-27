@@ -1,6 +1,6 @@
-use ddd::DomainLayer;
-use ddd::Layered;
-use ddd::ValueObject;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 /// A mouse side button Warcraft III can bind.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -9,7 +9,7 @@ pub enum MouseButton {
     Forward,
 }
 
-impl Layered for MouseButton {
+impl Layer for MouseButton {
     type Layer = DomainLayer;
 }
 

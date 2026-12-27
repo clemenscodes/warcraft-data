@@ -3,6 +3,9 @@
 
 use crate::domain::combat::DefenseType;
 use crate::domain::quantity::Multiplier;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct DamageEffectiveness {
@@ -42,10 +45,10 @@ impl Default for DamageEffectiveness {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for DamageEffectiveness {
-    type Layer = ddd::DomainLayer;
+impl Layer for DamageEffectiveness {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for DamageEffectiveness {}
+impl ValueObject for DamageEffectiveness {}
 
 #[cfg(test)]
 mod tests {

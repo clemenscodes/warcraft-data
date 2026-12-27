@@ -4,6 +4,9 @@
 use crate::application::view::command::CommandView;
 use crate::domain::identity::WarcraftObjectId;
 use crate::infrastructure::database::WarcraftDatabase;
+use stack_domain_driven_design_core::application_service::ApplicationService;
+use stack_domain_driven_design_core::layer::ApplicationLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 /// Query surface for commands. A cheap `Copy` handle over the process-wide
 /// database; reads through it and returns [`CommandView`] read models.
@@ -32,7 +35,7 @@ impl CommandApi {
 }
 
 // DDD role: the command application service.
-impl ddd::Layered for CommandApi {
-    type Layer = ddd::ApplicationLayer;
+impl Layer for CommandApi {
+    type Layer = ApplicationLayer;
 }
-impl ddd::ApplicationService for CommandApi {}
+impl ApplicationService for CommandApi {}

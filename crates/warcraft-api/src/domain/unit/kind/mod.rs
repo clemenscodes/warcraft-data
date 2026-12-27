@@ -1,6 +1,10 @@
 //! [`UnitKind`]: the taxonomy a unit falls under (soldier / worker / hero /
 //! building).
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum UnitKind {
     #[default]
@@ -48,7 +52,7 @@ impl UnitKind {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for UnitKind {
-    type Layer = ddd::DomainLayer;
+impl Layer for UnitKind {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for UnitKind {}
+impl ValueObject for UnitKind {}

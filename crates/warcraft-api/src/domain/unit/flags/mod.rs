@@ -1,5 +1,9 @@
 //! [`UnitFlags`]: the editor/campaign/special boolean flags of a unit.
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct UnitFlags {
     is_campaign: bool,
@@ -48,7 +52,7 @@ impl UnitFlags {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for UnitFlags {
-    type Layer = ddd::DomainLayer;
+impl Layer for UnitFlags {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for UnitFlags {}
+impl ValueObject for UnitFlags {}

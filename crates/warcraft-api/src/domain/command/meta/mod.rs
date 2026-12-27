@@ -2,6 +2,9 @@
 //! tooltips.
 
 use crate::domain::grid::GridCoordinate;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
 pub struct CommandMeta {
@@ -45,7 +48,7 @@ impl CommandMeta {
 }
 
 // DDD role: immutable command metadata, equality-by-value → Value Object.
-impl ddd::Layered for CommandMeta {
-    type Layer = ddd::DomainLayer;
+impl Layer for CommandMeta {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for CommandMeta {}
+impl ValueObject for CommandMeta {}

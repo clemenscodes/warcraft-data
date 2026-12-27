@@ -1,4 +1,7 @@
 use crate::identity::hotkey_token::HotkeyToken;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 use std::fmt;
 use std::str::FromStr;
 
@@ -195,17 +198,17 @@ impl FromStr for AbilityModifier {
     }
 }
 
-impl ddd::Layered for Hotkey {
-    type Layer = ddd::DomainLayer;
+impl Layer for Hotkey {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for Hotkey {}
+impl ValueObject for Hotkey {}
 
-impl ddd::Layered for AbilityModifier {
-    type Layer = ddd::DomainLayer;
+impl Layer for AbilityModifier {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for AbilityModifier {}
+impl ValueObject for AbilityModifier {}
 
 #[cfg(test)]
 mod hotkey_marker_tests {

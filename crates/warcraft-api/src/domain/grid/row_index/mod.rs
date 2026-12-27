@@ -1,5 +1,9 @@
 //! [`RowIndex`]: the row (0..=2) of a command-card grid slot.
 
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
+
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum RowIndex {
     #[default]
@@ -39,7 +43,7 @@ impl From<RowIndex> for usize {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for RowIndex {
-    type Layer = ddd::DomainLayer;
+impl Layer for RowIndex {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for RowIndex {}
+impl ValueObject for RowIndex {}

@@ -5,6 +5,10 @@ use crate::cascade::conflict_graph::ConflictGraph;
 use crate::model::GridCoordinate;
 use crate::unit::grids::GridRole;
 use build_state::QueueBuildState;
+use stack_domain_driven_design_core::domain::DomainService;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 use std::fmt;
 
 /// What sort of event produced a `PositionAssignmentGroup`.
@@ -276,29 +280,29 @@ impl fmt::Display for AssignmentQueue {
     }
 }
 
-impl ddd::Layered for GroupKind {
-    type Layer = ddd::DomainLayer;
+impl Layer for GroupKind {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for GroupKind {}
+impl ValueObject for GroupKind {}
 
-impl ddd::Layered for PositionAssignmentGroup {
-    type Layer = ddd::DomainLayer;
+impl Layer for PositionAssignmentGroup {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for PositionAssignmentGroup {}
+impl ValueObject for PositionAssignmentGroup {}
 
-impl ddd::Layered for AssignmentScope {
-    type Layer = ddd::DomainLayer;
+impl Layer for AssignmentScope {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for AssignmentScope {}
+impl ValueObject for AssignmentScope {}
 
-impl ddd::Layered for AssignmentQueue {
-    type Layer = ddd::DomainLayer;
+impl Layer for AssignmentQueue {
+    type Layer = DomainLayer;
 }
 
-impl ddd::DomainService for AssignmentQueue {}
+impl DomainService for AssignmentQueue {}
 
 #[cfg(test)]
 mod ddd_marker_tests {

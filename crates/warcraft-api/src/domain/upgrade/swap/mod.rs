@@ -2,6 +2,9 @@
 //! another.
 
 use crate::domain::identity::WarcraftObjectId;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 /// An upgrade-swap: an upgrade whose effect replaces one trained unit with
 /// another (e.g. Berserker upgrading Headhunters `ohun` into Berserkers
@@ -33,7 +36,7 @@ impl UnitUpgradeSwap {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for UnitUpgradeSwap {
-    type Layer = ddd::DomainLayer;
+impl Layer for UnitUpgradeSwap {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for UnitUpgradeSwap {}
+impl ValueObject for UnitUpgradeSwap {}

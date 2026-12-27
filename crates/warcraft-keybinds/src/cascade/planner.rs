@@ -2,6 +2,9 @@ use crate::cascade::queue::{AssignmentQueue, GroupKind, PositionAssignmentGroup}
 use crate::identity::slot::GridSlotId;
 use crate::model::GridCoordinate;
 use crate::unit::grids::GridRole;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 use std::fmt;
 use warcraft_api::WarcraftObjectId;
 
@@ -393,29 +396,29 @@ impl fmt::Display for CascadePlan {
     }
 }
 
-impl ddd::Layered for MoveReason {
-    type Layer = ddd::DomainLayer;
+impl Layer for MoveReason {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for MoveReason {}
+impl ValueObject for MoveReason {}
 
-impl ddd::Layered for PlannedMove {
-    type Layer = ddd::DomainLayer;
+impl Layer for PlannedMove {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for PlannedMove {}
+impl ValueObject for PlannedMove {}
 
-impl ddd::Layered for UnresolvedMover {
-    type Layer = ddd::DomainLayer;
+impl Layer for UnresolvedMover {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for UnresolvedMover {}
+impl ValueObject for UnresolvedMover {}
 
-impl ddd::Layered for CascadePlan {
-    type Layer = ddd::DomainLayer;
+impl Layer for CascadePlan {
+    type Layer = DomainLayer;
 }
 
-impl ddd::ValueObject for CascadePlan {}
+impl ValueObject for CascadePlan {}
 
 #[cfg(test)]
 mod ddd_marker_tests {

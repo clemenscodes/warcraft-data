@@ -9,6 +9,7 @@ use crate::{
     AllRaces, CatalogVisibility, Scope, SearchField, UnitModeSelection, UnitQuery, WarcraftApi,
 };
 use crate::{Race, UnitKind, UnitMode, UnitView, WarcraftObjectId};
+use stack_domain_driven_design_core::read_model::ReadModel;
 use std::collections::HashSet;
 
 /// The inputs to a unit-list browse: the active race and mode, the current
@@ -488,11 +489,11 @@ impl UnitRoster {
     }
 }
 
-impl ddd::ReadModel for UnitListing {}
+impl ReadModel for UnitListing {}
 
-impl ddd::ReadModel for UnitCatalogListing {}
+impl ReadModel for UnitCatalogListing {}
 
-impl ddd::ReadModel for UnitRoster {}
+impl ReadModel for UnitRoster {}
 
 #[cfg(test)]
 mod tests {

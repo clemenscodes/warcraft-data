@@ -7,6 +7,10 @@ use crate::model::{
     SystemBinding, WarcraftKeybinding,
 };
 
+use stack_domain_driven_design_core::aggregate_root::AggregateRoot;
+use stack_domain_driven_design_core::entity::Entity;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
 use std::collections::BTreeMap;
 use std::fmt;
 use warcraft_api::WarcraftObjectId;
@@ -55,11 +59,11 @@ impl From<BTreeMap<WarcraftObjectId, WarcraftKeybinding>> for CustomKeys {
     }
 }
 
-impl ddd::Layered for CustomKeys {
-    type Layer = ddd::DomainLayer;
+impl Layer for CustomKeys {
+    type Layer = DomainLayer;
 }
 
-impl ddd::Entity for CustomKeys {
+impl Entity for CustomKeys {
     type Identity = CustomKeysIdentity;
 
     fn identity(&self) -> &Self::Identity {
@@ -67,18 +71,18 @@ impl ddd::Entity for CustomKeys {
     }
 }
 
-impl ddd::AggregateRoot for CustomKeys {}
+impl AggregateRoot for CustomKeys {}
 
 #[cfg(test)]
 mod ddd_marker_tests {
     use super::CustomKeys;
-    use ddd::AggregateRoot;
-    use ddd::DomainLayer;
-    use ddd::Layered;
+    use stack_domain_driven_design_core::aggregate_root::AggregateRoot;
+    use stack_domain_driven_design_core::layer::DomainLayer;
+    use stack_domain_driven_design_core::layer::Layer;
 
     fn assert_domain_aggregate<Aggregate>()
     where
-        Aggregate: AggregateRoot + Layered<Layer = DomainLayer>,
+        Aggregate: AggregateRoot + Layer<Layer = DomainLayer>,
     {
     }
 

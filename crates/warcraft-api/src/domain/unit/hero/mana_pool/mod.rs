@@ -2,6 +2,9 @@
 //! hero attributes and unit combat.
 
 use crate::domain::quantity::RegenRate;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq)]
 pub struct ManaPool {
@@ -24,7 +27,7 @@ impl ManaPool {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for ManaPool {
-    type Layer = ddd::DomainLayer;
+impl Layer for ManaPool {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for ManaPool {}
+impl ValueObject for ManaPool {}

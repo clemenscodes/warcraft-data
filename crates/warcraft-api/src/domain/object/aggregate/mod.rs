@@ -9,6 +9,10 @@ use crate::domain::identity::WarcraftObjectId;
 use crate::domain::object::kind::WarcraftObjectKind;
 use crate::domain::object::meta::WarcraftObjectMeta;
 use crate::domain::race::Race;
+use stack_domain_driven_design_core::aggregate_root::AggregateRoot;
+use stack_domain_driven_design_core::entity::Entity;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
 
 const ICON_PATH_BLACKLIST: &[&str] = &["commandbuttons/btnselectheroon.blp"];
 
@@ -250,14 +254,14 @@ impl WarcraftObject {
 }
 
 // DDD role: the object aggregate — identified by, and distinguished by, its id.
-impl ddd::Layered for WarcraftObject {
-    type Layer = ddd::DomainLayer;
+impl Layer for WarcraftObject {
+    type Layer = DomainLayer;
 }
-impl ddd::Entity for WarcraftObject {
+impl Entity for WarcraftObject {
     type Identity = WarcraftObjectId;
 
     fn identity(&self) -> &Self::Identity {
         &self.id
     }
 }
-impl ddd::AggregateRoot for WarcraftObject {}
+impl AggregateRoot for WarcraftObject {}

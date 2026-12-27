@@ -1,8 +1,8 @@
 use super::not_a_letter::NotALetter;
 use super::out_of_range::KeyCodeOutOfRange;
-use ddd::DomainLayer;
-use ddd::Layered;
-use ddd::ValueObject;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 use std::fmt;
 
 /// A letter key, A through Z.
@@ -116,7 +116,7 @@ impl fmt::Display for Letter {
     }
 }
 
-impl Layered for Letter {
+impl Layer for Letter {
     type Layer = DomainLayer;
 }
 

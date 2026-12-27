@@ -3,6 +3,9 @@
 
 use crate::WarcraftObjectId;
 use crate::domain::keybind::slots::system_hotkeys_slot::SystemHotkeysSlot;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 // The ten control-group slots, each as its own distinct type. Because the types
 // differ, no value of one can ever stand in for another.
@@ -142,10 +145,10 @@ impl ControlGroupSlots {
 }
 
 // DDD role: the exhaustive control-group slot set is an immutable Value Object.
-impl ddd::Layered for ControlGroupSlots {
-    type Layer = ddd::DomainLayer;
+impl Layer for ControlGroupSlots {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for ControlGroupSlots {}
+impl ValueObject for ControlGroupSlots {}
 
 #[cfg(test)]
 mod tests {
@@ -153,7 +156,7 @@ mod tests {
 
     fn assert_value_object<Type>()
     where
-        Type: ddd::ValueObject,
+        Type: ValueObject,
     {
     }
 

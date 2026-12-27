@@ -7,6 +7,9 @@ use crate::domain::unit::hero::HeroAttributes;
 use crate::domain::unit::kind::UnitKind;
 use crate::domain::unit::mode::UnitMode;
 use crate::domain::unit::production::UnitProduction;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Default, Debug, Clone, PartialEq, Eq)]
 pub struct UnitMeta {
@@ -268,10 +271,10 @@ impl UnitMeta {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for UnitMeta {
-    type Layer = ddd::DomainLayer;
+impl Layer for UnitMeta {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for UnitMeta {}
+impl ValueObject for UnitMeta {}
 
 #[cfg(test)]
 mod tests {

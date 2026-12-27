@@ -6,6 +6,9 @@ use crate::domain::command::CommandMeta;
 use crate::domain::item::ItemMeta;
 use crate::domain::unit::UnitMeta;
 use crate::domain::upgrade::UpgradeMeta;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum WarcraftObjectMeta {
@@ -24,10 +27,10 @@ impl Default for WarcraftObjectMeta {
 
 // DDD role: immutable, equality-by-value → Value Object (now that every variant
 // is `Eq` via the fixed-point quantity VOs).
-impl ddd::Layered for WarcraftObjectMeta {
-    type Layer = ddd::DomainLayer;
+impl Layer for WarcraftObjectMeta {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for WarcraftObjectMeta {}
+impl ValueObject for WarcraftObjectMeta {}
 
 #[cfg(test)]
 mod tests {

@@ -3,6 +3,9 @@
 use crate::domain::grid::GridCoordinate;
 use crate::domain::identity::WarcraftObjectId;
 use crate::domain::quantity::Chance;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 /// The most levels a Warcraft III ability can have. Patch 3.0.0 (Forsaken)
 /// introduced five-level hero abilities; every per-level ability array is
@@ -254,10 +257,10 @@ impl AbilityMeta {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for AbilityMeta {
-    type Layer = ddd::DomainLayer;
+impl Layer for AbilityMeta {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for AbilityMeta {}
+impl ValueObject for AbilityMeta {}
 
 #[cfg(test)]
 mod tests {

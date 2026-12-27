@@ -1,6 +1,9 @@
 //! [`ItemClass`]: the item classification (`class` column of `itemdata.slk`).
 
 use serde::{Deserialize, Serialize};
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Default, Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
 pub enum ItemClass {
@@ -76,10 +79,10 @@ impl<'de> Deserialize<'de> for ItemClass {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for ItemClass {
-    type Layer = ddd::DomainLayer;
+impl Layer for ItemClass {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for ItemClass {}
+impl ValueObject for ItemClass {}
 
 #[cfg(test)]
 mod tests {

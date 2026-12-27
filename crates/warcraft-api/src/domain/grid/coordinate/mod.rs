@@ -6,6 +6,9 @@ use std::str::FromStr;
 use crate::domain::grid::column_index::ColumnIndex;
 use crate::domain::grid::parse_error::ParseGridCoordinateError;
 use crate::domain::grid::row_index::RowIndex;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct GridCoordinate {
@@ -76,10 +79,10 @@ impl FromStr for GridCoordinate {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for GridCoordinate {
-    type Layer = ddd::DomainLayer;
+impl Layer for GridCoordinate {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for GridCoordinate {}
+impl ValueObject for GridCoordinate {}
 
 #[cfg(test)]
 mod tests {

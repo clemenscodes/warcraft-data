@@ -5,6 +5,9 @@ use crate::domain::unit::hero::attribute_base::AttributeBase;
 use crate::domain::unit::hero::attribute_growth::AttributeGrowth;
 use crate::domain::unit::hero::mana_pool::ManaPool;
 use crate::domain::unit::hero::primary_attribute::PrimaryAttribute;
+use stack_domain_driven_design_core::layer::DomainLayer;
+use stack_domain_driven_design_core::layer::Layer;
+use stack_domain_driven_design_core::value_object::ValueObject;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct HeroAttributes {
@@ -79,7 +82,7 @@ impl HeroAttributes {
 }
 
 // DDD role: immutable, equality-by-value → Value Object.
-impl ddd::Layered for HeroAttributes {
-    type Layer = ddd::DomainLayer;
+impl Layer for HeroAttributes {
+    type Layer = DomainLayer;
 }
-impl ddd::ValueObject for HeroAttributes {}
+impl ValueObject for HeroAttributes {}

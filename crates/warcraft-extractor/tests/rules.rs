@@ -1054,7 +1054,7 @@ mod rule_5_same_slot_dedup {
         let ExtractedMeta::Unit(unit_meta) = object.meta() else {
             panic!("{unit_id} is not a Unit");
         };
-        unit_meta.abilities().iter().cloned().collect()
+        unit_meta.abilities().to_vec()
     }
 
     fn unit_hero_ability_ids(database: &ExtractedDatabase, unit_id: &str) -> Vec<String> {
@@ -1064,7 +1064,7 @@ mod rule_5_same_slot_dedup {
         let ExtractedMeta::Unit(unit_meta) = object.meta() else {
             panic!("{unit_id} is not a Unit");
         };
-        unit_meta.hero_abilities().iter().cloned().collect()
+        unit_meta.hero_abilities().to_vec()
     }
 
     fn ability_default_button_position(
@@ -1483,7 +1483,7 @@ mod rule_2_transform_and_morph_suppression {
         let ExtractedMeta::Unit(unit_meta) = object.meta() else {
             panic!("{unit_id} is not a Unit");
         };
-        unit_meta.abilities().iter().cloned().collect()
+        unit_meta.abilities().to_vec()
     }
 
     fn unit_balance_two(first_id: &str, second_id: &str) -> String {

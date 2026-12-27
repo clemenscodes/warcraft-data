@@ -7,6 +7,7 @@ use crate::domain::object::{WarcraftObject, WarcraftObjectMeta};
 use crate::domain::race::Race;
 use crate::domain::unit::attacking_buildings::is_attacking_building;
 use crate::domain::unit::{UnitKind, UnitMeta};
+use stack_domain_driven_design_core::read_model::ReadModel;
 
 /// A single unit, as returned by a [`UnitApi`](crate::UnitApi) query. A `Copy`
 /// handle over the immutable stored object; it can read its own fields but has
@@ -98,4 +99,4 @@ impl TryFrom<&'static WarcraftObject> for UnitView {
 }
 
 // DDD role: a read model returned by the unit application service.
-impl ddd::ReadModel for UnitView {}
+impl ReadModel for UnitView {}
