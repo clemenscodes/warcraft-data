@@ -28,6 +28,7 @@ contains the rules by which an editor changes a file `CustomKeys.txt` without a 
 - Every collision of a position or a hotkey is reported, for a unit and across all units, and one plan
   resolves them.
 - The templates of this repository are free of conflicts.
+- One program generates the default template from the catalog, and the same catalog yields the same bytes.
 
 ### The extraction
 
@@ -47,6 +48,6 @@ contains the rules by which an editor changes a file `CustomKeys.txt` without a 
 - The family `warcraft` is the catalog: a crate for every concept of the game, the use cases that list
   and search it, and the adapter that contains its document in JSON.
 - The family `keybind` is the file `CustomKeys.txt`: its bindings, the command card of a unit under
-  them, the conflicts, the collisions and the templates.
+  them, the conflicts, the collisions, the templates and the program that generates the default template.
 - The family `extraction` is the way from the storage of the game to the document of the catalog: the
   formats of its files, the rules that parse them, the archive, the images and the program.

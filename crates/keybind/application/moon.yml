@@ -14,6 +14,7 @@ dependsOn:
   - 'keybind_core_layout'
   - 'keybind_core_modification'
   - 'keybind_core_slot'
+  - 'warcraft_application'
   - 'warcraft_core_ability'
   - 'warcraft_core_catalog'
   - 'warcraft_core_grid'

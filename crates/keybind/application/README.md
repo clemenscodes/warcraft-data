@@ -6,9 +6,10 @@ the templates.
 `editor::Editor` and `template::gallery::TemplateGallery` are the application services. Each contains a
 `Catalog`, and a clone of it costs as little as a clone of the catalog. The custom keys are an argument
 of every query, so the services have no state a person changes. Every read model is owned.
+`template::generator::TemplateGenerator` composes the default template from the catalog.
 
 It belongs to the layer of the application and has the tags `keybind` and `application`. It declares
-the driven port `template::catalog::TemplateCatalog`. Its tests use the fixtures of
+the driven ports `template::catalog::TemplateCatalog` and `template::default_text::destination::DefaultTextDestination`. Its tests use the fixtures of
 `warcraft_core_catalog` and `keybind_core_slot` and are run by
 `cargo nextest run --profile debug -p keybind_application`. The tests over the complete data of the
 game are in `keybind_infrastructure_template_catalog_memory`.
@@ -44,4 +45,9 @@ game are in `keybind_infrastructure_template_catalog_memory`.
 - [The templates](docs/template/collection/README.md)
 - [The preview of a template](docs/template/preview/README.md)
 - [The gallery of the templates](docs/template/gallery/README.md)
+- [The text of the default template](docs/template/default_text/README.md)
+- [The destination of the text](docs/template/default_text/destination/README.md)
+- [The generator of the template](docs/template/generator/README.md)
+- [The composition of the generator](docs/template/generator/composition/README.md)
+- [The error of the generator](docs/template/generator/error/README.md)
 - [The ubiquitous language](docs/UBIQUITOUS_LANGUAGE.md)

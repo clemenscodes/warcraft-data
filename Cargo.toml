@@ -36,6 +36,8 @@ members = [
   "crates/keybind/core/editor_history",
   "crates/keybind/application",
   "crates/keybind/infrastructure/template_catalog/memory",
+  "crates/keybind/infrastructure/default_text_destination/file_system",
+  "crates/keybind/presentation/command_line",
   "crates/extraction/core/table",
   "crates/extraction/core/section",
   "crates/extraction/core/record",
@@ -109,6 +111,8 @@ keybind_core_modification = { path = "crates/keybind/core/modification" }
 keybind_core_editor_history = { path = "crates/keybind/core/editor_history" }
 keybind_application = { path = "crates/keybind/application" }
 keybind_infrastructure_template_catalog_memory = { path = "crates/keybind/infrastructure/template_catalog/memory" }
+keybind_infrastructure_default_text_destination_file_system = { path = "crates/keybind/infrastructure/default_text_destination/file_system" }
+keybind_presentation_command_line = { path = "crates/keybind/presentation/command_line" }
 extraction_core_table = { path = "crates/extraction/core/table" }
 extraction_core_section = { path = "crates/extraction/core/section" }
 extraction_core_record = { path = "crates/extraction/core/record" }

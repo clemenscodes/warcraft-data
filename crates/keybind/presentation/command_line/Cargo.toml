@@ -1,0 +1,20 @@
+[package]
+name = "keybind_presentation_command_line"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "warcraft-keybind"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+domain_driven_design_core.workspace = true
+keybind_application.workspace = true
+keybind_infrastructure_default_text_destination_file_system.workspace = true
+warcraft_infrastructure_catalog_source_json.workspace = true

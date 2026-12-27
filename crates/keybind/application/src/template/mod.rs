@@ -1,6 +1,8 @@
 pub mod catalog;
 mod collection;
+pub mod default_text;
 pub mod gallery;
+pub mod generator;
 mod preview;
 
 pub use collection::Templates;

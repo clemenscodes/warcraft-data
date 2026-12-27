@@ -13,6 +13,9 @@ the cores of `keybind` against the complete data of the game: the command cards,
 conflicts and the resolution of the default template. The texts in `tests/assets/fixtures` are the
 expected results.
 
+`warcraft-keybind template` of `keybind_presentation_command_line` writes `assets/game/default.txt` anew
+after the catalog changed. A test fails as long as the asset differs from the text the catalog yields.
+
 ## The book
 
 - [The ubiquitous language](docs/UBIQUITOUS_LANGUAGE.md)

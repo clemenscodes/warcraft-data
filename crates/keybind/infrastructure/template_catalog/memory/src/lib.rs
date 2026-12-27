@@ -79,6 +79,7 @@ mod tests {
     use super::*;
     use crate::game_template::tests::fixture::game_factory;
     use keybind_application::template::catalog::TemplateCatalog as _;
+    use keybind_application::template::default_text::DefaultText;
     use keybind_application::template::gallery::TemplateGallery;
 
     #[test]
@@ -115,5 +116,14 @@ mod tests {
         let default_template = templates.default_template();
         assert_eq!(default_template.name(), "Default");
         assert_eq!(default_template.text(), DEFAULT_TEMPLATE.2);
+    }
+
+    #[test]
+    fn the_default_template_is_the_text_the_catalog_yields() {
+        let game = game_factory();
+
+        let default_text = DefaultText::from(&game.catalog);
+
+        assert!(default_text.text() == DEFAULT_TEMPLATE.2);
     }
 }

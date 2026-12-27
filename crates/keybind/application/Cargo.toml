@@ -21,6 +21,7 @@ keybind_core_hotkey.workspace = true
 keybind_core_layout.workspace = true
 keybind_core_modification.workspace = true
 keybind_core_slot.workspace = true
+warcraft_application.workspace = true
 warcraft_core_ability.workspace = true
 warcraft_core_catalog.workspace = true
 warcraft_core_grid.workspace = true

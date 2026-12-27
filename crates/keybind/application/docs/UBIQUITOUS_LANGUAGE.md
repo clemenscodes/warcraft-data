@@ -9,11 +9,18 @@
 | Collection | The templates a catalog contains. |
 | Complete Ability | To complete the detail of an ability with its texts and its off state. |
 | Complete Command | To complete the detail of a command with its tip. |
+| Compose Button Line | To compose the lines of the hotkey and the position of a button. |
 | Compose Catalog Icon | To compose the path of an icon of the catalog. |
+| Compose Command Card Line | To compose the lines of the button in the command card. |
 | Compose File Icon | To compose the path of an icon the file states. |
+| Compose Level Line | To compose the line of a text with a comma between its levels. |
+| Compose Off State Line | To compose the lines of the button of the off state. |
+| Compose Research Menu Line | To compose the lines of the button in the research menu. |
+| Composition | The list of the adapters a program composes for a service. |
 | Configure Move | To configure a move of a slot with the policies of a grid. |
 | Decision | The permission or the obstruction of a drop. |
 | Default Template | The template with the hotkeys of the game. |
+| Destination | The target the default template is written to. |
 | Detail | The read model of a slot with every text of it. |
 | Display Off State | To display the texts of the off state in a detail. |
 | Drag Handle | The mark of a tile a person can drag. |
@@ -24,6 +31,8 @@
 | File Icon | An icon the file states. |
 | File Tip | A tip the file states. |
 | Gallery | The application service of the previews of the templates. |
+| Generation | The command that generates the default template. |
+| Generator | The service that generates the default template from the catalog. |
 | Has Alternate Host | Whether the host unit starts in the alternate state. |
 | Has Command | Whether a slot is a command. |
 | Has Command Buttons | Whether a grid displays the buttons of the command card. |
@@ -46,8 +55,10 @@
 | Maybe Button | The button of a role, where the ability has it. |
 | Maybe Effective Research Token | The token of the research menu after the file and the layout. |
 | Maybe Effective Token | The token of the command card after the file and the layout. |
+| Maybe Grid Hotkey | The hotkey of the game or the letter of the cell, where a button has one. |
 | Maybe Host Unit | The unit whose command card displays a slot. |
 | Maybe Layout Token | The letter of the layout at a position. |
+| Maybe Localized Hotkey | The hotkey of a language of the game, where a section has one. |
 | Maybe Name | The name, where the catalog has one. |
 | Maybe Obstacle | The slot whose off state obstructs a drop. |
 | Maybe Off State | The detail of the off state, where the ability displays both states. |
@@ -90,3 +101,4 @@
 | Tile | The read model of one cell of a grid. |
 | Try Read Template | To read the templates or return the error of the adapter. |
 | Try Resolve Preview | To resolve the previews or return the error of the adapter. |
+| Try Write Text | To write the default template or return the error of the adapter. |

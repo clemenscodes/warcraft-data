@@ -738,6 +738,7 @@ dependencies = [
  "keybind_core_layout",
  "keybind_core_modification",
  "keybind_core_slot",
+ "warcraft_application",
  "warcraft_core_ability",
  "warcraft_core_catalog",
  "warcraft_core_grid",
@@ -888,6 +889,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "keybind_infrastructure_default_text_destination_file_system"
+version = "0.12.0"
+dependencies = [
+ "domain_driven_design_core",
+ "keybind_application",
+ "warcraft_core_catalog",
+]
+
+[[package]]
 name = "keybind_infrastructure_template_catalog_memory"
 version = "0.12.0"
 dependencies = [
@@ -905,6 +915,17 @@ dependencies = [
  "warcraft_core_catalog",
  "warcraft_core_grid",
  "warcraft_core_identity",
+ "warcraft_infrastructure_catalog_source_json",
+]
+
+[[package]]
+name = "keybind_presentation_command_line"
+version = "0.12.0"
+dependencies = [
+ "clap",
+ "domain_driven_design_core",
+ "keybind_application",
+ "keybind_infrastructure_default_text_destination_file_system",
  "warcraft_infrastructure_catalog_source_json",
 ]
 
