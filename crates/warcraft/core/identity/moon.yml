@@ -4,4 +4,4 @@ id: 'warcraft_core_identity'
 language: 'rust'
 stack: 'systems'
 layer: 'library'
-tags: ['crate', 'warcraft', 'domain']
+tags: ['crate', 'warcraft', 'domain', 'nostd']

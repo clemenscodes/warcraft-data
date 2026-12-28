@@ -4,4 +4,4 @@ id: 'extraction_core_section'
 language: 'rust'
 stack: 'systems'
 layer: 'library'
-tags: ['crate', 'extraction', 'domain']
+tags: ['crate', 'extraction', 'domain', 'nostd']

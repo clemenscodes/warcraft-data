@@ -4,4 +4,4 @@ id: 'keybind_core_key'
 language: 'rust'
 stack: 'systems'
 layer: 'library'
-tags: ['crate', 'keybind', 'domain']
+tags: ['crate', 'keybind', 'domain', 'nostd']
