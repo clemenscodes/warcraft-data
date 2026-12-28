@@ -1,8 +1,8 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::str::FromStr;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_rule::game_data::GameData;
 use extraction_core_rule::object::cells::ObjectCells;
-use std::str::FromStr;
 
 const ABSENT_VALUES: [&str; 3] = ["", "-", "_"];
 

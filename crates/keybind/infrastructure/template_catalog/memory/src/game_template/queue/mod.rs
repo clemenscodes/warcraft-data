@@ -1,12 +1,12 @@
 #[cfg(test)]
 mod tests {
     use crate::game_template::tests::fixture::{custom_keys_factory, game_factory};
-    use keybind_core_command_card::GridRole;
-    use keybind_core_conflict::graph::ConflictGraph;
-    use keybind_core_conflict::graph::node::ConflictNode;
-    use keybind_core_conflict::queue::AssignmentQueue;
-    use keybind_core_conflict::queue::group::GroupCause;
-    use keybind_core_slot::SlotIdentity;
+    use keybind_application::command_card::GridRole;
+    use keybind_application::conflict::graph::ConflictGraph;
+    use keybind_application::conflict::graph::node::ConflictNode;
+    use keybind_application::conflict::queue::AssignmentQueue;
+    use keybind_application::conflict::queue::group::GroupCause;
+    use keybind_application::slot::SlotIdentity;
 
     mod fixture {
         use super::*;

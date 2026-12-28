@@ -1,8 +1,9 @@
 mod card_slot;
 
+use alloc::vec::Vec;
 pub(crate) use card_slot::CardSlot;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use keybind_core_slot::{CommandCard, SlotIdentity};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -84,9 +85,9 @@ impl CardDraft {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use keybind_core_grid::{Column, Coordinate, Row};
     use keybind_core_hotkey::AbilityIdentity;
-    use warcraft_core_grid::{Column, Coordinate, Row};
-    use warcraft_core_identity::ObjectIdentity;
+    use keybind_core_identity::ObjectIdentity;
 
     mod fixture {
         use super::{AbilityIdentity, ObjectIdentity, SlotIdentity};

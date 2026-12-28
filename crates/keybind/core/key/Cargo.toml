@@ -1,0 +1,16 @@
+[package]
+name = "keybind_core_key"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The keys of a keyboard and a mouse as the game numbers them."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_application.workspace = true

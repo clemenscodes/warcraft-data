@@ -1,15 +1,17 @@
 use crate::unit_grids::card_draft::CardSlot;
 use crate::unit_grids::slot_source::SlotSource;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::vec;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_ability::AbilityClass;
+use keybind_core_catalog::{DEVOUR_ABILITY, UnitAbility};
+use keybind_core_grid::Coordinate;
 use keybind_core_hotkey::AbilityIdentity;
+use keybind_core_identity::ObjectIdentity;
+use keybind_core_object::Object;
 use keybind_core_slot::SlotIdentity;
-use warcraft_core_ability::AbilityClass;
-use warcraft_core_catalog::{DEVOUR_ABILITY, UnitAbility};
-use warcraft_core_grid::Coordinate;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_object::Object;
-use warcraft_core_unit::UnitKind;
+use keybind_core_unit::UnitKind;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub(crate) struct AbilitySlots {
@@ -42,7 +44,7 @@ impl From<SlotSource<'_>> for AbilitySlots {
 
 impl IntoIterator for AbilitySlots {
     type Item = CardSlot;
-    type IntoIter = std::vec::IntoIter<CardSlot>;
+    type IntoIter = alloc::vec::IntoIter<CardSlot>;
 
     fn into_iter(self) -> Self::IntoIter {
         self.card_slots.into_iter()
@@ -100,7 +102,7 @@ impl AbilitySlots {
         slot_source: SlotSource<'_>,
         ability: ObjectIdentity,
     ) -> Option<Coordinate> {
-        match slot_source.definition().resolve_effective_kind() {
+        match slot_source.definition().kind() {
             UnitKind::Structure => {
                 let definition = slot_source.catalog().maybe_ability(ability);
                 definition.and_then(|definition| definition.off_state().maybe_button_position())

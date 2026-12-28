@@ -11,3 +11,4 @@ dependsOn:
   - 'extraction_core_image'
   - 'extraction_core_record'
   - 'extraction_core_rule'
+  - 'extraction_core_table'

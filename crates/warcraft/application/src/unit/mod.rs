@@ -1,25 +1,42 @@
+mod combat;
 pub mod default_unit;
+mod definition;
+pub mod editor;
 pub mod filter;
+mod hero;
+mod kind;
 pub mod listing;
+mod mode;
+mod primary_attribute;
+mod regeneration_type;
 pub mod roster;
+mod specialty;
 pub mod statistics;
 mod view;
 
 use crate::ability::{Abilities, AbilityView};
+use crate::catalog::Catalog;
 use crate::command::{CommandView, Commands};
+use crate::identity::ObjectIdentity;
+use crate::object::Object;
+use crate::statistics::{Evasion, UnitStatistics, UnitStatisticsBlueprint};
+pub use combat::UnitCombat;
 use default_unit::{DefaultUnit, DefaultUnitQuery};
-use domain_driven_design_core::application_service::ApplicationService;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::query::SynchronousQueryHandler;
+pub use definition::UnitDefinition;
+use domain_driven_design_application::application_service::ApplicationService;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::query::SynchronousQueryHandler;
 use filter::UnitFilter;
+pub use hero::HeroAttributes;
+pub use kind::UnitKind;
 use listing::UnitListing;
+pub use mode::UnitMode;
+pub use primary_attribute::PrimaryAttribute;
+pub use regeneration_type::RegenerationType;
 use roster::{UnitRoster, UnitRosterQuery};
+pub use specialty::UnitSpecialty;
 use statistics::{UnitStatisticsError, UnitStatisticsQuery};
 pub use view::UnitView;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_object::Object;
-use warcraft_core_statistics::{Evasion, UnitStatistics, UnitStatisticsBlueprint};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct Units {
@@ -50,28 +67,28 @@ impl Units {
     }
 
     pub fn list_units(&self) -> impl Iterator<Item = UnitView<'_>> {
-        self.catalog.objects().iter().filter_map(Self::maybe_view)
+        self.catalog.objects().filter_map(Self::maybe_view)
     }
 
     pub fn list_variants(&self, unit: ObjectIdentity) -> impl Iterator<Item = UnitView<'_>> {
-        let variants = self.catalog.unit_variants(unit).iter();
-        variants.filter_map(|variant| self.maybe_unit(*variant))
+        let variants = self.catalog.unit_variants(unit);
+        variants.filter_map(|variant| self.maybe_unit(variant))
     }
 
     pub fn list_abilities(&self, unit: ObjectIdentity) -> impl Iterator<Item = AbilityView<'_>> {
         let views = self.maybe_unit(unit).into_iter();
-        let abilities = views.flat_map(|view| view.abilities().iter().chain(view.hero_abilities()));
-        let objects = abilities.filter_map(|ability| self.catalog.maybe_object(*ability));
+        let abilities = views.flat_map(|view| view.abilities().chain(view.hero_abilities()));
+        let objects = abilities.filter_map(|ability| self.catalog.maybe_object(ability));
         objects.filter_map(Abilities::maybe_view)
     }
 
     pub fn list_commands(&self, unit: ObjectIdentity) -> impl Iterator<Item = CommandView<'_>> {
-        let commands = self.catalog.command_card(unit).iter();
-        let objects = commands.filter_map(|command| self.catalog.maybe_object(*command));
+        let commands = self.catalog.command_card(unit);
+        let objects = commands.filter_map(|command| self.catalog.maybe_object(command));
         objects.filter_map(Commands::maybe_view)
     }
 
-    pub(crate) fn maybe_view(object: &Object) -> Option<UnitView<'_>> {
+    pub(crate) fn maybe_view(object: Object<'_>) -> Option<UnitView<'_>> {
         let definition = object.definition().maybe_unit();
         definition.map(|definition| UnitView::from((object, definition)))
     }
@@ -110,7 +127,7 @@ impl SynchronousQueryHandler<UnitStatisticsQuery> for Units {
                 hero_attributes: definition.maybe_hero_attributes(),
                 hero_level: query.hero_level(),
                 evasion: Evasion::from(f32::from(evasion_chance)),
-                gameplay_constants: *self.catalog.gameplay_constants(),
+                gameplay_constants: self.catalog.gameplay_constants(),
             })
         })
     }
@@ -119,10 +136,10 @@ impl SynchronousQueryHandler<UnitStatisticsQuery> for Units {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::catalog::tests::fixture::catalog_factory;
+    use crate::race::Race;
     use crate::unit::filter::UnitFilterBlueprint;
     use crate::unit::filter::mode_selection::ModeSelection;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
-    use warcraft_core_race::Race;
 
     mod helper {
         use super::*;
@@ -167,7 +184,9 @@ mod tests {
 
         let unit_count = units.list_units().count();
 
-        assert_eq!(unit_count, catalog.unit_identities().len());
+        let objects = catalog.objects();
+        let expectation = objects.filter(|object| object.definition().maybe_unit().is_some());
+        assert_eq!(unit_count, expectation.count());
     }
 
     #[test]
@@ -223,7 +242,7 @@ mod tests {
         let commands = units.list_commands(worker);
 
         let commands: Vec<ObjectIdentity> = commands.map(|command| command.identity()).collect();
-        assert_eq!(commands, catalog.command_card(worker));
+        assert!(catalog.command_card(worker).eq(commands.iter().copied()));
         assert!(commands.contains(&ObjectIdentity::new("CmdMove")));
     }
 

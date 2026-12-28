@@ -8,10 +8,8 @@ tags: ['crate', 'warcraft', 'domain']
 
 dependsOn:
   - 'warcraft_core_ability'
-  - 'warcraft_core_command'
   - 'warcraft_core_grid'
   - 'warcraft_core_identity'
-  - 'warcraft_core_item'
   - 'warcraft_core_race'
   - 'warcraft_core_unit'
   - 'warcraft_core_upgrade'

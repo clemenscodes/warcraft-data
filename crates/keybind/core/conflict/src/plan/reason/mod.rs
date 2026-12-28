@@ -1,10 +1,10 @@
 use crate::graph::{Carriers, ConflictGraph};
 use crate::queue::group::{AssignmentGroup, GroupCause};
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_grid::Coordinate;
 use keybind_core_slot::SlotIdentity;
-use std::fmt;
-use warcraft_core_grid::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum MoveReason {

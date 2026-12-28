@@ -8,5 +8,3 @@ tags: ['crate', 'keybind', 'infrastructure']
 
 dependsOn:
   - 'keybind_application'
-  - id: 'warcraft_core_catalog'
-    scope: 'development'

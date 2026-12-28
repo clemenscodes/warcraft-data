@@ -1,7 +1,9 @@
 use crate::definition::ObjectDefinition;
 use crate::text::ObjectText;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use warcraft_core_grid::Coordinate;
 use warcraft_core_identity::ObjectIdentity;
 use warcraft_core_race::Race;
@@ -15,7 +17,6 @@ pub struct ObjectBlueprint {
     pub definition: ObjectDefinition,
     pub text: ObjectText,
     pub default_button_position: Option<Coordinate>,
-    pub default_research_button_position: Option<Coordinate>,
 }
 
 impl Layer for ObjectBlueprint {

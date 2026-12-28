@@ -1,9 +1,9 @@
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
-use keybind_core_custom_keys::CustomKeys;
-use keybind_core_hotkey::{AbilityIdentity, ButtonRole, HotkeyToken};
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
+use crate::catalog::Catalog;
+use crate::custom_keys::CustomKeys;
+use crate::hotkey::{AbilityIdentity, ButtonRole, HotkeyToken};
+use crate::identity::ObjectIdentity;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ReplacementDetail {

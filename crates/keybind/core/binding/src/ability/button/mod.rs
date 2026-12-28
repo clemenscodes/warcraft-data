@@ -1,7 +1,8 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_grid::Coordinate;
 use keybind_core_hotkey::Hotkey;
-use warcraft_core_grid::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct ButtonBinding {
@@ -66,6 +67,7 @@ mod tests {
 
     mod fixture {
         use super::{ButtonBinding, Coordinate};
+        use alloc::string::String;
 
         pub fn button_factory() -> ButtonBinding {
             ButtonBinding::default()

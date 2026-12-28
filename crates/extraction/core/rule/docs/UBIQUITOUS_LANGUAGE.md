@@ -43,6 +43,7 @@
 | Game Data | What every rule has parsed from the files of the archive. |
 | Group Entries | The entries of every group of objects. |
 | Group Entry | An entry whose files belong to one group of objects each. |
+| Half | One half with the sign of a quantity. |
 | Has Campaign | Whether a unit belongs to the campaign alone. |
 | Has Concealment | Whether the editor conceals a unit. |
 | Has Constants | Whether a file has stated a constant. |
@@ -134,6 +135,7 @@
 | Swap | The replacement of a unit by an upgrade. |
 | Swap Effect | The effect of an upgrade that replaces a unit. |
 | Talent Tier Prefix | The start of the text that names the tier of a talent. |
+| Target Unit | The unit an ability turns another unit into. |
 | Thousandths | A decimal number as a whole count of thousandths. |
 | Tier | The rank of a talent or of a summoned unit. |
 | Trim Cell | Read a cell without the blanks around it. |

@@ -1,12 +1,12 @@
 use crate::hotkey::{HotkeyPolicy, UpgradeTiers};
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_catalog::Catalog;
 use keybind_core_custom_keys::CustomKeys;
+use keybind_core_grid::Coordinate;
 use keybind_core_hotkey::{ButtonRole, Hotkey};
 use keybind_core_layout::GridLayout;
 use keybind_core_slot::{CardContext, SlotIdentity};
-use warcraft_core_catalog::Catalog;
-use warcraft_core_grid::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct PositionAssignment {
@@ -97,14 +97,15 @@ impl From<(GridLayout, SlotIdentity, Coordinate)> for PositionAssignment {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+    use alloc::string::ToString;
     use fixture::{coordinate_factory, custom_keys_factory};
+    use keybind_core_catalog::tests::fixture::catalog_factory;
     use keybind_core_slot::tests::fixture::ability_factory;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
 
     pub(crate) mod fixture {
+        use keybind_core_catalog::tests::fixture::catalog_factory;
         use keybind_core_custom_keys::CustomKeys;
-        use warcraft_core_catalog::tests::fixture::catalog_factory;
-        use warcraft_core_grid::Coordinate;
+        use keybind_core_grid::Coordinate;
 
         pub(crate) fn custom_keys_factory(text: &str) -> CustomKeys {
             CustomKeys::from((&catalog_factory(), text))

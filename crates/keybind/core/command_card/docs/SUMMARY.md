@@ -16,6 +16,7 @@
 - [The role of a grid](./grid_role/README.md)
 - [The replacement units](./replacement_units/README.md)
 - [The name of a slot](./slot_name/README.md)
+  - [The label of a command](./slot_name/label/README.md)
 - [The overview of the bindings](./binding_overview/README.md)
   - [The group of a unit](./binding_overview/group/README.md)
   - [The binding of a slot](./binding_overview/slot_binding/README.md)

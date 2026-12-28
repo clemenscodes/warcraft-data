@@ -8,12 +8,14 @@ tags: ['crate', 'warcraft', 'application']
 
 dependsOn:
   - 'warcraft_core_ability'
+  - 'warcraft_core_balance'
   - 'warcraft_core_catalog'
   - 'warcraft_core_combat'
-  - 'warcraft_core_command'
   - 'warcraft_core_grid'
   - 'warcraft_core_identity'
   - 'warcraft_core_object'
+  - 'warcraft_core_quantity'
   - 'warcraft_core_race'
   - 'warcraft_core_statistics'
   - 'warcraft_core_unit'
+  - 'warcraft_core_upgrade'

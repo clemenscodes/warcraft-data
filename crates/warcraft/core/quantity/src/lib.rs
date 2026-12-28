@@ -1,3 +1,5 @@
+#![no_std]
+
 mod armor;
 mod chance;
 mod cooldown;

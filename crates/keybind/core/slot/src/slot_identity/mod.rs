@@ -1,9 +1,9 @@
-use domain_driven_design_core::identifier::Identifier;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::fmt;
+use domain_driven_design_application::identifier::Identifier;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use keybind_core_hotkey::AbilityIdentity;
-use std::fmt;
-use warcraft_core_identity::ObjectIdentity;
+use keybind_core_identity::ObjectIdentity;
 
 const ROOT_IDENTITIES: [ObjectIdentity; 2] = [
     ObjectIdentity::new("Aro1"),
@@ -59,11 +59,15 @@ impl fmt::Display for SlotIdentity {
 pub(crate) mod tests {
     #[cfg(test)]
     use super::*;
+    #[cfg(test)]
+    use alloc::string::ToString;
+    #[cfg(test)]
+    use alloc::vec::Vec;
 
     pub mod fixture {
         use crate::slot_identity::SlotIdentity;
         use keybind_core_hotkey::AbilityIdentity;
-        use warcraft_core_identity::ObjectIdentity;
+        use keybind_core_identity::ObjectIdentity;
 
         pub fn ability_factory(text: &'static str) -> SlotIdentity {
             let ability_identity = AbilityIdentity::from(ObjectIdentity::new(text));

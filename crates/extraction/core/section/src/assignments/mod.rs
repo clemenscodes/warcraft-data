@@ -1,11 +1,12 @@
 pub mod assignment;
 
+use alloc::vec::Vec;
 use assignment::Assignment;
 use assignment::value::Value;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::ops::Add;
-use std::slice;
+use core::ops::Add;
+use core::slice;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct Assignments {

@@ -1,14 +1,13 @@
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
-use warcraft_core_ability::AbilityDefinition;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_object::Object;
+use crate::ability::AbilityDefinition;
+use crate::identity::ObjectIdentity;
+use crate::object::Object;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct AbilityView<'catalog> {
-    object: &'catalog Object,
-    definition: &'catalog AbilityDefinition,
+    object: Object<'catalog>,
+    definition: AbilityDefinition<'catalog>,
 }
 
 impl Layer for AbilityView<'_> {
@@ -17,15 +16,15 @@ impl Layer for AbilityView<'_> {
 
 impl ReadModel for AbilityView<'_> {}
 
-impl<'catalog> From<(&'catalog Object, &'catalog AbilityDefinition)> for AbilityView<'catalog> {
-    fn from((object, definition): (&'catalog Object, &'catalog AbilityDefinition)) -> Self {
+impl<'catalog> From<(Object<'catalog>, AbilityDefinition<'catalog>)> for AbilityView<'catalog> {
+    fn from((object, definition): (Object<'catalog>, AbilityDefinition<'catalog>)) -> Self {
         Self { object, definition }
     }
 }
 
 impl<'catalog> AbilityView<'catalog> {
     pub fn identity(&self) -> ObjectIdentity {
-        *self.object.identity()
+        self.object.identity()
     }
 
     pub fn maybe_name(&self) -> Option<&'catalog str> {

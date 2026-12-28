@@ -1,9 +1,9 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use extraction_core_record::race::Race;
 use extraction_core_rule::ability::text::AbilityText;
 use extraction_core_rule::game_data::GameData;
 use extraction_core_rule::object::group::ObjectGroup;
-use warcraft_core_race::Race;
 
 const NAME_GROUPS: [ObjectGroup; 7] = [
     ObjectGroup::Race { race: Race::Human },

@@ -1,12 +1,14 @@
 mod error;
 
 use crate::token::HotkeyToken;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::ToString;
+use alloc::vec::Vec;
+use core::fmt;
+use core::iter;
+use core::str::FromStr;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use error::LevelTokensError;
-use std::fmt;
-use std::iter;
-use std::str::FromStr;
 
 const HIGHER_LEVEL_COUNT: usize = 3;
 

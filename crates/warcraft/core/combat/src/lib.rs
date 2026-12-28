@@ -1,3 +1,7 @@
+#![no_std]
+
+extern crate alloc;
+
 mod attack_type;
 mod defense_type;
 mod weapon_type;

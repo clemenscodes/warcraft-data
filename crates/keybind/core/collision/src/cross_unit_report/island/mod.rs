@@ -1,10 +1,11 @@
 use crate::cross_unit_report::affected_unit::AffectedUnit;
 use crate::cross_unit_report::colliding_slot::CollidingSlot;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::collections::BTreeSet;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_identity::ObjectIdentity;
 use keybind_core_slot::SlotIdentity;
-use std::collections::BTreeSet;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub(crate) struct Island {
@@ -79,6 +80,7 @@ impl Island {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::vec;
     use keybind_core_command_card::SlotName;
 
     mod fixture {

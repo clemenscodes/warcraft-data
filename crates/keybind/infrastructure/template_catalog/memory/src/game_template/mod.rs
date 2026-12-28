@@ -7,29 +7,35 @@ mod resolution;
 pub(crate) mod tests {
     pub(crate) mod fixture {
         use crate::TemplateCatalog;
+        use keybind_application::catalog::Catalog;
+        use keybind_application::command_card::CatalogGrids;
+        use keybind_application::custom_keys::CustomKeys;
+        use keybind_application::game::record::GameRecord;
+        use keybind_application::game::source::GameSource as _;
+        use keybind_application::modification::normal_form::NormalForm;
         use keybind_application::template::catalog::TemplateCatalog as _;
-        use keybind_core_command_card::CatalogGrids;
-        use keybind_core_custom_keys::CustomKeys;
-        use keybind_core_modification::normal_form::NormalForm;
-        use warcraft_application::catalog_source::CatalogSource as _;
-        use warcraft_core_catalog::Catalog;
+        use keybind_infrastructure_game_source_warcraft::GameSource;
         use warcraft_infrastructure_catalog_source_json::CatalogSource;
 
         #[derive(Clone, Debug)]
         pub(crate) struct Game {
+            pub(crate) game_record: GameRecord,
             pub(crate) catalog: Catalog,
             pub(crate) catalog_grids: CatalogGrids,
             pub(crate) normal_form: NormalForm,
         }
 
         pub(crate) fn game_factory() -> Game {
-            let catalog = CatalogSource::from(()).try_read_catalog().unwrap();
+            let game_source = GameSource::from(CatalogSource::from(()));
+            let game_record = game_source.try_read_game().unwrap();
+            let catalog = Catalog::from(game_record.clone());
             let catalog_grids = CatalogGrids::from(&catalog);
             let templates = TemplateCatalog::from(()).try_read_templates().unwrap();
             let default_text = templates.default_template().text();
             let default_keys = CustomKeys::from((&catalog, default_text));
             let normal_form = NormalForm::from((&catalog, &catalog_grids, default_keys));
             Game {
+                game_record,
                 catalog,
                 catalog_grids,
                 normal_form,

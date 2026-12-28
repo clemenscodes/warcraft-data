@@ -1,8 +1,9 @@
 use crate::object_index::ObjectIndex;
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::specification::{CandidateDecision, Specification};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::vec::Vec;
+use domain_driven_design_application::entity::Entity;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::specification::{CandidateDecision, Specification};
+use domain_driven_design_application::value_object::ValueObject;
 use warcraft_core_identity::ObjectIdentity;
 use warcraft_core_object::Object;
 use warcraft_core_race::Race;
@@ -111,6 +112,7 @@ impl CommandCard {
 mod tests {
     use super::*;
     use crate::object_index::tests::fixture::object_index_factory;
+    use alloc::vec;
     use warcraft_core_combat::WeaponType;
     use warcraft_core_object::ObjectBlueprint;
     use warcraft_core_unit::{UnitAttackBlueprint, UnitBlueprint, UnitCombat, UnitCombatBlueprint};

@@ -1,9 +1,9 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
-use std::collections::BTreeMap;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_grid::Coordinate;
-use warcraft_core_identity::ObjectIdentity;
+use alloc::collections::BTreeMap;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
+use keybind_core_catalog::Catalog;
+use keybind_core_grid::Coordinate;
+use keybind_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct ReplacementUnits {

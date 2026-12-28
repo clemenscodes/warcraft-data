@@ -1,9 +1,9 @@
 use super::scope::UnitScope;
+use crate::catalog::Catalog;
+use crate::identity::ObjectIdentity;
+use crate::unit::UnitKind;
 use crate::unit::view::UnitView;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_unit::UnitKind;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(super) struct UnitRank<'catalog> {

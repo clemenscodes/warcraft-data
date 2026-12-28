@@ -1,3 +1,7 @@
+#![no_std]
+
+extern crate alloc;
+
 mod attack;
 mod blueprint;
 mod combat;
@@ -14,14 +18,14 @@ mod structure_attack;
 pub use attack::{UnitAttack, UnitAttackBlueprint};
 pub use blueprint::UnitBlueprint;
 pub use combat::{UnitCombat, UnitCombatBlueprint};
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use editor::{EditorPresence, EditorVisibility};
 pub use hero::{AttributeBase, AttributeGrowth, HeroAttributes};
 pub use kind::UnitKind;
 pub use mana_pool::ManaPool;
 pub use mode::{UnitMode, UnitModeError};
-pub use primary_attribute::{PrimaryAttribute, PrimaryAttributeError};
+pub use primary_attribute::PrimaryAttribute;
 pub use regeneration_type::RegenerationType;
 pub use specialty::UnitSpecialty;
 pub use structure_attack::StructureAttack;
@@ -134,6 +138,7 @@ impl UnitDefinition {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::vec;
 
     #[test]
     fn a_unit_contains_every_value_of_its_blueprint() {

@@ -1,6 +1,6 @@
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use keybind_core_system_hotkey::SystemHotkey;
 use std::fmt;
-use warcraft_core_hotkey::SystemHotkey;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(super) struct SystemSection<'catalog> {

@@ -4,20 +4,21 @@ mod mirror;
 mod shop;
 
 use crate::hotkey::UpgradeTiers;
+use alloc::collections::BTreeSet;
+use alloc::vec::Vec;
 pub(crate) use baseline::AbilityPositions;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use import::KeysImport;
 use keybind_core_binding::Binding;
+use keybind_core_catalog::Catalog;
 use keybind_core_command_card::CatalogGrids;
 use keybind_core_custom_keys::CustomKeys;
 use keybind_core_hotkey::{AbilityIdentity, ButtonRole};
+use keybind_core_identity::ObjectIdentity;
 use keybind_core_slot::SlotIdentity;
 use mirror::BindingMirrors;
 pub(crate) use shop::ShopPositions;
-use std::collections::BTreeSet;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct NormalForm {
@@ -142,15 +143,15 @@ mod tests {
     use super::*;
     use crate::position::tests::fixture::{coordinate_factory, custom_keys_factory};
     use helper::section_text;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
     use keybind_core_slot::CardContext;
     use keybind_core_slot::tests::fixture::{ability_factory, off_state_factory};
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
 
     mod fixture {
         use crate::normal_form::NormalForm;
         use crate::position::tests::fixture::custom_keys_factory;
+        use keybind_core_catalog::tests::fixture::catalog_factory;
         use keybind_core_command_card::CatalogGrids;
-        use warcraft_core_catalog::tests::fixture::catalog_factory;
 
         pub(super) fn normal_form_factory(text: &str) -> NormalForm {
             let catalog = catalog_factory();
@@ -160,8 +161,10 @@ mod tests {
     }
 
     mod helper {
+        use alloc::string::String;
+        use alloc::string::ToString;
         use keybind_core_custom_keys::CustomKeys;
-        use warcraft_core_identity::ObjectIdentity;
+        use keybind_core_identity::ObjectIdentity;
 
         pub(super) fn section_text(custom_keys: &CustomKeys, text: &'static str) -> String {
             let binding = custom_keys.maybe_binding(ObjectIdentity::new(text));
@@ -227,12 +230,12 @@ mod tests {
 
         let custom_keys = normal_form.normalize_keys(&catalog_factory(), custom_keys);
 
-        let presences = ["Aall", "Aneu", "Anei"].map(|text| {
+        let bindings = ["Aall", "Aneu", "Anei"].map(|text| {
             custom_keys
                 .maybe_binding(ObjectIdentity::new(text))
                 .is_some()
         });
-        assert_eq!(presences, [false, false, true]);
+        assert_eq!(bindings, [false, false, true]);
     }
 
     #[test]

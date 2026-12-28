@@ -4,10 +4,11 @@ use crate::Rule;
 use crate::archive_path::ArchivePath;
 use crate::source_file::SourceFile;
 use ability::HeroAbility;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::collections::{BTreeMap, BTreeSet};
+use alloc::string::String;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_table::Table;
-use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct HeroAbilities {
@@ -63,10 +64,11 @@ mod tests {
     use super::*;
     use crate::row_cells::tests::fixture::table_text_factory;
     use crate::source_file::tests::fixture::source_file_factory;
+    use alloc::vec::Vec;
     use extraction_core_record::identity::RecordIdentity;
-    use warcraft_core_ability::AbilityClass;
-    use warcraft_core_quantity::Cooldown;
-    use warcraft_core_race::Race;
+    use extraction_core_record::objects::object::definition::ability::AbilityClass;
+    use extraction_core_record::quantity::Cooldown;
+    use extraction_core_record::race::Race;
 
     mod fixture {
         use super::*;

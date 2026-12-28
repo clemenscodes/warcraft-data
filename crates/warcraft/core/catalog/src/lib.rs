@@ -1,54 +1,31 @@
+#![no_std]
+
+extern crate alloc;
+
 mod ability;
 mod blueprint;
 mod command_card;
 mod content;
-mod element_index;
-mod mirror;
 mod name_text;
 mod object_index;
 mod structure_rank;
 mod tier;
-mod unit_ability;
 mod variant;
 
+use alloc::sync::Arc;
 pub use blueprint::CatalogBlueprint;
 use command_card::CommandCard;
 use content::CatalogContent;
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-pub use mirror::{CommandMirror, MorphMirror};
-use std::sync::Arc;
+use domain_driven_design_application::entity::Entity;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use tier::UnitTiers;
-pub use unit_ability::UnitAbility;
-use warcraft_core_ability::{AbilityDefinition, TalentVariant};
+use warcraft_core_ability::AbilityDefinition;
 use warcraft_core_balance::GameplayConstants;
-use warcraft_core_hotkey::{SectionHotkeys, SystemHotkey};
 use warcraft_core_identity::ObjectIdentity;
 use warcraft_core_object::Object;
 use warcraft_core_quantity::Chance;
-use warcraft_core_unit::{UnitDefinition, UnitKind};
-use warcraft_core_upgrade::UnitSwap;
-
-pub const DEVOUR_ABILITY: ObjectIdentity = ObjectIdentity::new("Aeat");
-pub const ROOT_ABILITIES: [ObjectIdentity; 2] = [
-    ObjectIdentity::new("Aro1"),
-    ObjectIdentity::new("Aro2"),
-];
-
-const ROOT_CODE: ObjectIdentity = ObjectIdentity::new("Aroo");
-const ROOTED_CODES: [ObjectIdentity; 2] = [
-    ObjectIdentity::new("Apit"),
-    ObjectIdentity::new("Aall"),
-];
-const ROOTED_ABILITIES: [ObjectIdentity; 2] = [
-    ObjectIdentity::new("Anei"),
-    ObjectIdentity::new("Aent"),
-];
-const CANCEL_COMMAND: ObjectIdentity = ObjectIdentity::new("CmdCancel");
-const SKILL_COMMAND: ObjectIdentity = ObjectIdentity::new("CmdSelectSkill");
-const MILITIA: &str = "hmil";
-const BURROW_PREFIX: &str = "burrowed ";
+use warcraft_core_unit::UnitDefinition;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Catalog {
@@ -82,30 +59,6 @@ impl Catalog {
         self.content.object_index().objects()
     }
 
-    pub fn default_hotkeys(&self) -> &[SectionHotkeys] {
-        self.content.default_hotkeys().elements()
-    }
-
-    pub fn localized_hotkeys(&self) -> &[SectionHotkeys] {
-        self.content.localized_hotkeys().elements()
-    }
-
-    pub fn system_hotkeys(&self) -> &[SystemHotkey] {
-        self.content.system_hotkeys().elements()
-    }
-
-    pub fn talent_variants(&self) -> &[TalentVariant] {
-        self.content.talent_variants().elements()
-    }
-
-    pub fn unit_tiers(&self) -> &[UnitTiers] {
-        self.content.unit_tiers()
-    }
-
-    pub fn unit_swaps(&self) -> &[UnitSwap] {
-        self.content.unit_swaps()
-    }
-
     pub fn gameplay_constants(&self) -> &GameplayConstants {
         self.content.gameplay_constants()
     }
@@ -123,28 +76,8 @@ impl Catalog {
         self.content.object_index().maybe_unit(identity)
     }
 
-    pub fn maybe_ability(&self, identity: ObjectIdentity) -> Option<&AbilityDefinition> {
+    fn maybe_ability(&self, identity: ObjectIdentity) -> Option<&AbilityDefinition> {
         self.content.object_index().maybe_ability(identity)
-    }
-
-    pub fn maybe_default_hotkeys(&self, section: &str) -> Option<&SectionHotkeys> {
-        self.content.default_hotkeys().maybe_element(section)
-    }
-
-    pub fn maybe_localized_hotkeys(&self, section: &str) -> Option<&SectionHotkeys> {
-        self.content.localized_hotkeys().maybe_element(section)
-    }
-
-    pub fn maybe_system_hotkey(&self, section: &str) -> Option<&SystemHotkey> {
-        self.content.system_hotkeys().maybe_element(section)
-    }
-
-    pub fn maybe_talent_variant(&self, talent: &str) -> Option<&TalentVariant> {
-        self.content.talent_variants().maybe_element(talent)
-    }
-
-    pub fn unit_identities(&self) -> &[ObjectIdentity] {
-        self.content.unit_identities()
     }
 
     pub fn unit_variants(&self, unit: ObjectIdentity) -> &[ObjectIdentity] {
@@ -153,10 +86,6 @@ impl Catalog {
 
     pub fn canonical_unit(&self, unit: ObjectIdentity) -> ObjectIdentity {
         self.unit_variants(unit).last().copied().unwrap_or(unit)
-    }
-
-    pub fn is_concealed_variant(&self, unit: ObjectIdentity) -> bool {
-        self.canonical_unit(unit) != unit
     }
 
     pub fn command_card(&self, unit: ObjectIdentity) -> &[ObjectIdentity] {
@@ -176,26 +105,6 @@ impl Catalog {
         evasion_chances.max().unwrap_or_default()
     }
 
-    pub fn has_root_ability(&self, unit: ObjectIdentity) -> bool {
-        let definition = self.maybe_unit(unit);
-        let abilities = definition.map_or(&[][..], UnitDefinition::abilities);
-        abilities
-            .iter()
-            .any(|ability| self.maybe_ability_code(*ability) == Some(ROOT_CODE))
-    }
-
-    pub fn is_burrowed_unit(&self, unit: ObjectIdentity) -> bool {
-        let object = self.maybe_object(unit);
-        let name = object.and_then(|object| object.names().first());
-        let prefix = name.and_then(|name| name.get(..BURROW_PREFIX.len()));
-        prefix.is_some_and(|prefix| prefix.eq_ignore_ascii_case(BURROW_PREFIX))
-    }
-
-    pub fn has_alternate_start(&self, unit: ObjectIdentity) -> bool {
-        let is_militia = self.maybe_identity(MILITIA) == Some(unit);
-        is_militia || self.has_root_ability(unit) || self.is_burrowed_unit(unit)
-    }
-
     pub fn is_sold_unit(&self, unit: ObjectIdentity) -> bool {
         self.content.sold_units().contains(&unit)
     }
@@ -212,13 +121,6 @@ impl Catalog {
         self.content.name_texts().maybe_text(unit)
     }
 
-    pub fn is_unit_swap(&self, unit: ObjectIdentity, counterpart: ObjectIdentity) -> bool {
-        let unit_swap = UnitSwap::from((unit, counterpart));
-        let reverse_swap = UnitSwap::from((counterpart, unit));
-        let unit_swaps = self.unit_swaps();
-        unit_swaps.contains(&unit_swap) || unit_swaps.contains(&reverse_swap)
-    }
-
     pub fn ability_counterparts(&self, ability: ObjectIdentity) -> &[ObjectIdentity] {
         self.content.counterpart_index().counterparts(ability)
     }
@@ -227,73 +129,8 @@ impl Catalog {
         self.content.ability_units().units(ability)
     }
 
-    pub fn maybe_ability_code(&self, ability: ObjectIdentity) -> Option<ObjectIdentity> {
-        let definition = self.maybe_ability(ability);
-        definition.and_then(AbilityDefinition::maybe_code)
-    }
-
-    pub fn maybe_morph_unit(&self, ability: ObjectIdentity) -> Option<ObjectIdentity> {
-        let definition = self.maybe_ability(ability);
-        definition.and_then(AbilityDefinition::maybe_morph_unit)
-    }
-
-    pub fn maybe_off_icon(&self, ability: ObjectIdentity) -> Option<&str> {
-        let definition = self.maybe_ability(ability);
-        definition.and_then(|definition| definition.off_state().maybe_icon())
-    }
-
-    pub fn has_visible_icon(&self, identity: ObjectIdentity) -> bool {
-        let object = self.maybe_object(identity);
-        object.is_some_and(Object::has_visible_icon)
-    }
-
-    pub fn has_passive_icon(&self, identity: ObjectIdentity) -> bool {
-        let object = self.maybe_object(identity);
-        object.is_some_and(Object::has_passive_icon)
-    }
-
-    pub fn is_rooted_ability(&self, ability: ObjectIdentity) -> bool {
-        let ability_code = self.maybe_ability_code(ability);
-        let has_rooted_code = ability_code.is_some_and(|code| ROOTED_CODES.contains(&code));
-        has_rooted_code || ROOTED_ABILITIES.contains(&ability)
-    }
-
-    pub fn has_alternate_state(&self, ability: ObjectIdentity) -> bool {
-        let text = self.maybe_object(ability).map(Object::text);
-        text.is_some_and(|text| text.maybe_off_tip().or(text.maybe_off_ubertip()).is_some())
-    }
-
-    pub fn has_alternate_unit(&self, ability: ObjectIdentity) -> bool {
-        self.ability_units(ability).iter().any(|unit| {
-            let definition = self.maybe_unit(*unit);
-            let abilities = definition.map_or(&[][..], UnitDefinition::abilities);
-            abilities.contains(&ability) && self.has_alternate_start(*unit)
-        })
-    }
-
-    pub fn is_host_morph(&self, ability: ObjectIdentity, host_unit: ObjectIdentity) -> bool {
-        let morph_unit = self.maybe_morph_unit(ability);
-        morph_unit == Some(host_unit) && !self.has_alternate_state(ability)
-    }
-
     pub fn mobile_commands(&self) -> &[ObjectIdentity] {
         self.content.mobile_commands()
-    }
-
-    pub fn maybe_cancel_command(&self) -> Option<ObjectIdentity> {
-        self.content.object_index().maybe_command(CANCEL_COMMAND)
-    }
-
-    pub fn maybe_skill_command(&self) -> Option<ObjectIdentity> {
-        self.content.object_index().maybe_command(SKILL_COMMAND)
-    }
-
-    pub fn maybe_structure_menu_command(&self, unit: ObjectIdentity) -> Option<ObjectIdentity> {
-        let worker = self.maybe_unit(unit).filter(|definition| {
-            let kind = definition.resolve_effective_kind();
-            kind == UnitKind::Worker && !definition.structures().is_empty()
-        });
-        worker.and_then(|_| self.maybe_cancel_command())
     }
 }
 
@@ -303,6 +140,8 @@ pub mod tests {
     use super::*;
     #[cfg(test)]
     use crate::blueprint::tests::fixture::catalog_blueprint_factory;
+    #[cfg(test)]
+    use alloc::vec::Vec;
 
     pub mod fixture {
         use crate::Catalog;
@@ -351,31 +190,13 @@ pub mod tests {
     }
 
     #[test]
-    fn a_catalog_returns_every_part_of_its_blueprint() {
+    fn a_catalog_contains_the_objects_and_the_constants_of_its_blueprint() {
         let blueprint = catalog_blueprint_factory();
 
         let catalog = Catalog::from(blueprint.clone());
 
-        let blueprint_counterpart = CatalogBlueprint {
-            objects: catalog.objects().to_vec(),
-            default_hotkeys: catalog.default_hotkeys().to_vec(),
-            localized_hotkeys: catalog.localized_hotkeys().to_vec(),
-            system_hotkeys: catalog.system_hotkeys().to_vec(),
-            talent_variants: catalog.talent_variants().to_vec(),
-            unit_tiers: catalog.unit_tiers().to_vec(),
-            unit_swaps: catalog.unit_swaps().to_vec(),
-            gameplay_constants: *catalog.gameplay_constants(),
-        };
         assert_eq!(catalog.objects().len(), blueprint.objects.len());
-        assert_eq!(
-            blueprint_counterpart.default_hotkeys,
-            blueprint.default_hotkeys
-        );
-        assert_eq!(
-            blueprint_counterpart.system_hotkeys,
-            blueprint.system_hotkeys
-        );
-        assert_eq!(Catalog::from(blueprint_counterpart), catalog);
+        assert_eq!(*catalog.gameplay_constants(), blueprint.gameplay_constants);
     }
 
     #[test]
@@ -387,22 +208,6 @@ pub mod tests {
         assert_eq!(clone, catalog);
         assert_ne!(clone, Catalog::default());
         assert!(Arc::ptr_eq(&clone.content, &catalog.content));
-    }
-
-    #[test]
-    fn a_section_reaches_its_hotkeys_in_every_case() {
-        let catalog = fixture::catalog_factory();
-
-        let default_hotkeys = catalog.maybe_default_hotkeys("ahHB");
-
-        assert_eq!(
-            default_hotkeys.and_then(SectionHotkeys::maybe_hotkey),
-            Some("T")
-        );
-        assert!(catalog.maybe_localized_hotkeys("AHHB").is_some());
-        assert!(catalog.maybe_system_hotkey("ITM1").is_some());
-        assert!(catalog.maybe_talent_variant("ahH1").is_some());
-        assert_eq!(catalog.maybe_default_hotkeys("itm1"), None);
     }
 
     #[test]
@@ -419,13 +224,6 @@ pub mod tests {
             "osw3", "nqb4", "osp4", "ucs3", "ucsC", "ncgb", "otbk", "hrtt",
         ];
         assert_eq!(canonical_units, expectation);
-        assert!(units.iter().all(|unit| catalog.is_concealed_variant(*unit)));
-        let canonical_units = ["osw3", "otbk"].map(ObjectIdentity::new);
-        assert!(
-            !canonical_units
-                .iter()
-                .any(|unit| catalog.is_concealed_variant(*unit))
-        );
     }
 
     #[test]
@@ -459,8 +257,6 @@ pub mod tests {
 
         let expectation = ["Nalc", "Nalc", "Nalc", "Ntin", "Hpal", "Nalc"];
         assert_eq!(canonical_units, expectation);
-        assert!(catalog.is_concealed_variant(units[0]));
-        assert!(!catalog.is_concealed_variant(units[5]));
     }
 
     #[test]
@@ -472,7 +268,6 @@ pub mod tests {
         let canonical_unit = catalog.canonical_unit(unit);
 
         assert_eq!(canonical_unit, unit);
-        assert!(!catalog.is_concealed_variant(unit));
         assert!(catalog.unit_variants(unit).is_empty());
         assert!(
             upgrades
@@ -487,9 +282,9 @@ pub mod tests {
         let command = ObjectIdentity::new("CmdAttackGround");
         let units = ["hmtm", "ocat", "hfoo", "hctw", "AHhb"].map(ObjectIdentity::new);
 
-        let unit_flags = units.map(|unit| catalog.command_card(unit).contains(&command));
+        let ground_attacks = units.map(|unit| catalog.command_card(unit).contains(&command));
 
-        assert_eq!(unit_flags, [true, true, false, false, false]);
+        assert_eq!(ground_attacks, [true, true, false, false, false]);
     }
 
     #[test]
@@ -504,137 +299,6 @@ pub mod tests {
     }
 
     #[test]
-    fn a_unit_with_a_root_ability_uproots() {
-        let catalog = fixture::catalog_factory();
-        let units = ["etol", "etrp", "hbar", "AHhb"].map(ObjectIdentity::new);
-
-        let unit_flags = units.map(|unit| catalog.has_root_ability(unit));
-
-        assert_eq!(unit_flags, [true, true, false, false]);
-        let structures = ["nctl", "ncta", "ncte", "ncaw", "ncap"].map(ObjectIdentity::new);
-        assert!(
-            structures
-                .iter()
-                .all(|unit| catalog.has_root_ability(*unit))
-        );
-    }
-
-    #[test]
-    fn a_unit_starts_in_its_alternate_state_when_it_is_rooted_burrowed_or_militia() {
-        let catalog = fixture::catalog_factory();
-        let units = ["etol", "ucrm", "hmil", "ucry", "zzzz"].map(ObjectIdentity::new);
-
-        let unit_flags = units.map(|unit| catalog.has_alternate_start(unit));
-
-        assert_eq!(unit_flags, [true, true, true, false, false]);
-        assert!(catalog.is_burrowed_unit(units[1]));
-        assert!(!Catalog::default().has_alternate_start(units[2]));
-    }
-
-    #[test]
-    fn an_ability_knows_whether_one_of_its_units_starts_in_the_alternate_state() {
-        let catalog = fixture::catalog_factory();
-        let abilities = ["Aro1", "Abur", "Amil", "Adef", "AHhb"].map(ObjectIdentity::new);
-
-        let ability_flags = abilities.map(|ability| catalog.has_alternate_unit(ability));
-
-        assert_eq!(ability_flags, [true, true, true, false, false]);
-    }
-
-    #[test]
-    fn an_ability_with_an_off_text_has_an_alternate_state() {
-        let catalog = fixture::catalog_factory();
-        let abilities = ["Adef", "AHhb", "zzzz"].map(ObjectIdentity::new);
-
-        let ability_flags = abilities.map(|ability| catalog.has_alternate_state(ability));
-
-        assert_eq!(ability_flags, [true, false, false]);
-    }
-
-    #[test]
-    fn an_ability_of_the_rooted_form_is_known_by_its_identity_or_its_code() {
-        let catalog = fixture::catalog_factory();
-        let abilities = ["Anei", "Aent", "Aall", "Apit", "AHbz"].map(ObjectIdentity::new);
-
-        let ability_flags = abilities.map(|ability| catalog.is_rooted_ability(ability));
-
-        assert_eq!(ability_flags, [true, true, true, true, false]);
-    }
-
-    #[test]
-    fn a_swap_applies_in_both_directions() {
-        let catalog = fixture::catalog_factory();
-        let [former_unit, replacement_unit, soldier] = ["ohun", "otbk", "hfoo"]
-            .map(ObjectIdentity::new);
-
-        let unit_swap = catalog.is_unit_swap(former_unit, replacement_unit);
-
-        assert!(unit_swap);
-        assert!(catalog.is_unit_swap(replacement_unit, former_unit));
-        assert!(!catalog.is_unit_swap(former_unit, soldier));
-    }
-
-    #[test]
-    fn a_morph_into_its_host_without_an_alternate_state_has_no_slot_of_its_own() {
-        let catalog = fixture::catalog_factory();
-        let [ability, host_unit, unit] = ["Aave", "ubsp", "uobs"].map(ObjectIdentity::new);
-        let [ability_counterpart, unit_counterpart] = ["Abur", "ucrm"].map(ObjectIdentity::new);
-
-        let unit_flag = catalog.is_host_morph(ability, host_unit);
-
-        assert!(unit_flag);
-        assert!(!catalog.is_host_morph(ability, unit));
-        assert!(!catalog.is_host_morph(ability_counterpart, unit_counterpart));
-        assert_eq!(
-            catalog.maybe_morph_unit(ability_counterpart),
-            Some(unit_counterpart)
-        );
-    }
-
-    #[test]
-    fn an_ability_reaches_its_code_and_the_icon_of_its_off_state() {
-        let catalog = fixture::catalog_factory();
-        let [ability, unit] = ["Abur", "hfoo"].map(ObjectIdentity::new);
-
-        let off_icon = catalog.maybe_off_icon(ability);
-
-        assert_eq!(off_icon, Some("commandbuttons/btncryptfiendunburrow.blp"));
-        assert_eq!(catalog.maybe_ability_code(ability), Some(ability));
-        assert_eq!(catalog.maybe_ability_code(unit), None);
-        assert_eq!(catalog.maybe_off_icon(unit), None);
-    }
-
-    #[test]
-    fn an_icon_is_visible_or_passive() {
-        let catalog = fixture::catalog_factory();
-        let identities = ["AHhb", "AHad", "Aall", "zzzz"].map(ObjectIdentity::new);
-
-        let icon_flags = identities.map(|identity| catalog.has_visible_icon(identity));
-
-        assert_eq!(icon_flags, [true, true, false, false]);
-        assert!(catalog.has_passive_icon(identities[1]));
-        assert!(
-            ![0, 2, 3]
-                .iter()
-                .any(|index| catalog.has_passive_icon(identities[*index]))
-        );
-    }
-
-    #[test]
-    fn a_worker_that_builds_has_the_cancel_command_in_its_menu() {
-        let catalog = fixture::catalog_factory();
-        let units = ["hpea", "hfoo", "hbar", "hmil"].map(ObjectIdentity::new);
-
-        let menu_commands = units.map(|unit| catalog.maybe_structure_menu_command(unit));
-
-        assert_eq!(
-            menu_commands,
-            [catalog.maybe_cancel_command(), None, None, None]
-        );
-        assert!(catalog.maybe_cancel_command().is_some());
-    }
-
-    #[test]
     fn the_commands_of_every_unit_are_known_to_the_catalog() {
         let catalog = fixture::catalog_factory();
         let commands = ["CmdAttack", "CmdMove", "CmdStop", "CmdHoldPos", "CmdPatrol"];
@@ -642,9 +306,7 @@ pub mod tests {
         let mobile_commands = catalog.mobile_commands();
 
         assert_eq!(mobile_commands, commands.map(ObjectIdentity::new));
-        assert!(catalog.maybe_skill_command().is_some());
         assert!(Catalog::default().mobile_commands().is_empty());
-        assert_eq!(Catalog::default().maybe_skill_command(), None);
     }
 
     #[test]
@@ -665,23 +327,9 @@ pub mod tests {
             catalog.ability_units(ability),
             ["ucs2", "ucsB"].map(ObjectIdentity::new)
         );
-        assert!(catalog.unit_identities().contains(&worker));
         assert!(catalog.maybe_ability_text(worker).is_some());
         assert_eq!(catalog.maybe_name_text(worker), Some("peasant"));
         assert!(catalog.is_sold_unit(sold_unit));
         assert!(!catalog.is_sold_unit(unit));
-    }
-
-    #[test]
-    fn the_root_abilities_and_devour_belong_to_an_ancient() {
-        let catalog = fixture::catalog_factory();
-        let structure = ObjectIdentity::new("etol");
-
-        let abilities = catalog.maybe_unit(structure).map(UnitDefinition::abilities);
-
-        let abilities = abilities.unwrap_or_default();
-        assert!(abilities.contains(&DEVOUR_ABILITY));
-        assert!(abilities.contains(&ROOT_ABILITIES[0]));
-        assert!(catalog.maybe_ability(ROOT_ABILITIES[1]).is_some());
     }
 }

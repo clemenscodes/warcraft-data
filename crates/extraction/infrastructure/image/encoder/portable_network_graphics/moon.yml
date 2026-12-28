@@ -8,4 +8,3 @@ tags: ['crate', 'extraction', 'infrastructure']
 
 dependsOn:
   - 'extraction_application'
-  - 'extraction_core_image'

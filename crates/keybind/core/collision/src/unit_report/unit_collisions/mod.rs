@@ -1,12 +1,16 @@
 use crate::unit_report::hotkey_collision::HotkeyCollision;
 use crate::unit_report::position_collision::PositionCollision;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use alloc::format;
+use alloc::string::String;
+use alloc::string::ToString;
+use alloc::vec::Vec;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 use keybind_core_command_card::UnitGrids;
 use keybind_core_custom_keys::CustomKeys;
+use keybind_core_identity::ObjectIdentity;
 use keybind_core_layout::GridLayout;
-use std::fmt;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct UnitCollisions {

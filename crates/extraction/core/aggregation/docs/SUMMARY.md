@@ -8,6 +8,7 @@
 - [The texts](./text/README.md)
 - [The text with resolved placeholders](./text/placeholder/README.md)
 - [The value of a placeholder](./text/placeholder/value/README.md)
+  - [The nearest integer](./text/placeholder/value/integer/README.md)
 - [The legible text](./text/legible_text/README.md)
 - [The path of an icon](./icon_path/README.md)
 - [The draft of an object](./object/README.md)

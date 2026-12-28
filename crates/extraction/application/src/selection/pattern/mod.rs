@@ -3,7 +3,7 @@ use super::targets::Targets;
 use super::targets::target::{Representation, Target};
 use crate::archive::paths::path::ArchivePath;
 use crate::file_destination::path::DestinationPath;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct PathPattern {

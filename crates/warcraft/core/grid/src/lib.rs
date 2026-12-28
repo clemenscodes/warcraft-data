@@ -1,14 +1,18 @@
+#![no_std]
+
+extern crate alloc;
+
 mod column;
 mod error;
 mod row;
 
 pub use column::{Column, ColumnError};
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::fmt;
+use core::str::FromStr;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use error::CoordinateError;
 pub use row::{Row, RowError};
-use std::fmt;
-use std::str::FromStr;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
 pub struct Coordinate {
@@ -62,6 +66,8 @@ impl fmt::Display for Coordinate {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::String;
+    use alloc::string::ToString;
 
     #[test]
     fn a_coordinate_contains_its_column_and_its_row() {

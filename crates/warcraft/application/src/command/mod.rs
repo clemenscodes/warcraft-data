@@ -1,11 +1,13 @@
+mod definition;
 mod view;
 
-use domain_driven_design_core::application_service::ApplicationService;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use crate::catalog::Catalog;
+use crate::identity::ObjectIdentity;
+use crate::object::Object;
+pub use definition::CommandDefinition;
+use domain_driven_design_application::application_service::ApplicationService;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 pub use view::CommandView;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_object::Object;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct Commands {
@@ -31,10 +33,10 @@ impl Commands {
     }
 
     pub fn list_commands(&self) -> impl Iterator<Item = CommandView<'_>> {
-        self.catalog.objects().iter().filter_map(Self::maybe_view)
+        self.catalog.objects().filter_map(Self::maybe_view)
     }
 
-    pub(crate) fn maybe_view(object: &Object) -> Option<CommandView<'_>> {
+    pub(crate) fn maybe_view(object: Object<'_>) -> Option<CommandView<'_>> {
         let definition = object.definition().maybe_command();
         definition.map(|definition| CommandView::from((object, definition)))
     }
@@ -43,7 +45,7 @@ impl Commands {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use crate::catalog::tests::fixture::catalog_factory;
 
     #[test]
     fn a_command_is_read_by_its_identity_and_a_unit_is_none() {
@@ -74,7 +76,7 @@ mod tests {
 
         let command_count = commands.list_commands().count();
 
-        let objects = catalog.objects().iter();
+        let objects = catalog.objects();
         let expectation = objects.filter(|object| object.definition().maybe_command().is_some());
         assert_eq!(command_count, expectation.count());
     }

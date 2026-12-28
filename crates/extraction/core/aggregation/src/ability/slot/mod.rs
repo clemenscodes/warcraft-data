@@ -1,7 +1,7 @@
 use crate::ability::text_search::AbilityTextSearch;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use warcraft_core_grid::Coordinate;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use extraction_core_record::coordinate::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(crate) struct AbilitySlot<'source> {

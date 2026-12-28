@@ -1,6 +1,6 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use std::fmt;
-use std::num::TryFromIntError;
+use core::fmt;
+use core::num::TryFromIntError;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum BlizzardPictureError {
@@ -64,6 +64,7 @@ impl core::error::Error for BlizzardPictureError {}
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
 
     #[test]
     fn every_error_reads_as_what_the_picture_lacks() {

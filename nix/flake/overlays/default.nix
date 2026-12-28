@@ -1,6 +1,4 @@
 final: _previous: {
-  test-processes = final.callPackage ../packages/test_processes { };
-
   casclib = final.fetchFromGitHub {
     owner = "ladislav-zezula";
     repo = "CascLib";

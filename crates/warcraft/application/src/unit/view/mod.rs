@@ -1,18 +1,18 @@
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
-use domain_driven_design_core::specification::{CandidateDecision, Specification};
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_object::Object;
-use warcraft_core_race::Race;
-use warcraft_core_unit::{StructureAttack, UnitDefinition, UnitKind, UnitMode};
+use crate::identity::ObjectIdentity;
+use crate::object::Object;
+use crate::race::Race;
+use crate::unit::{UnitDefinition, UnitKind, UnitMode};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
+use domain_driven_design_application::specification::{CandidateDecision, Specification};
+use warcraft_core_unit::StructureAttack;
 
 const DEFAULT_NAME: &str = "(unnamed)";
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct UnitView<'catalog> {
-    object: &'catalog Object,
-    definition: &'catalog UnitDefinition,
+    object: Object<'catalog>,
+    definition: UnitDefinition<'catalog>,
 }
 
 impl Layer for UnitView<'_> {
@@ -21,15 +21,15 @@ impl Layer for UnitView<'_> {
 
 impl ReadModel for UnitView<'_> {}
 
-impl<'catalog> From<(&'catalog Object, &'catalog UnitDefinition)> for UnitView<'catalog> {
-    fn from((object, definition): (&'catalog Object, &'catalog UnitDefinition)) -> Self {
+impl<'catalog> From<(Object<'catalog>, UnitDefinition<'catalog>)> for UnitView<'catalog> {
+    fn from((object, definition): (Object<'catalog>, UnitDefinition<'catalog>)) -> Self {
         Self { object, definition }
     }
 }
 
 impl<'catalog> UnitView<'catalog> {
     pub fn identity(&self) -> ObjectIdentity {
-        *self.object.identity()
+        self.object.identity()
     }
 
     pub fn maybe_name(&self) -> Option<&'catalog str> {
@@ -76,20 +76,21 @@ impl<'catalog> UnitView<'catalog> {
         self.object.maybe_ubertip()
     }
 
-    pub fn abilities(&self) -> &'catalog [ObjectIdentity] {
+    pub fn abilities(&self) -> impl Iterator<Item = ObjectIdentity> + use<'catalog> {
         self.definition.abilities()
     }
 
-    pub fn hero_abilities(&self) -> &'catalog [ObjectIdentity] {
+    pub fn hero_abilities(&self) -> impl Iterator<Item = ObjectIdentity> + use<'catalog> {
         self.definition.hero_abilities()
     }
 
     pub fn has_structure_attack(&self) -> bool {
-        let candidate_decision = StructureAttack.decide_acceptance(&self.identity());
+        let identity = warcraft_core_identity::ObjectIdentity::from(self.identity());
+        let candidate_decision = StructureAttack.decide_acceptance(&identity);
         candidate_decision == CandidateDecision::Acceptance
     }
 
-    pub(crate) fn definition(&self) -> &'catalog UnitDefinition {
+    pub(crate) fn definition(&self) -> UnitDefinition<'catalog> {
         self.definition
     }
 }
@@ -97,7 +98,7 @@ impl<'catalog> UnitView<'catalog> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use crate::catalog::tests::fixture::catalog_factory;
 
     #[test]
     fn a_view_reads_the_object_of_its_unit() {
@@ -120,16 +121,17 @@ mod tests {
         assert_eq!(view.maybe_icon(), Some("commandbuttons/btnpeasant.blp"));
         assert_eq!(view.icons(), ["commandbuttons/btnpeasant.blp"]);
         assert_eq!(view.maybe_ubertip(), object.maybe_ubertip());
-        assert_eq!(view.abilities(), definition.abilities());
-        assert_eq!(view.hero_abilities(), []);
+        assert!(view.abilities().eq(definition.abilities()));
+        assert_eq!(view.hero_abilities().count(), 0);
     }
 
     #[test]
     fn a_unit_without_a_name_has_the_default_name_as_its_display_name() {
-        let object = Object::default();
-        let definition = UnitDefinition::default();
+        let core_object = warcraft_core_object::Object::default();
+        let object = Object::from(&core_object);
+        let definition = object.definition().maybe_unit().unwrap();
 
-        let view = UnitView::from((&object, &definition));
+        let view = UnitView::from((object, definition));
 
         assert_eq!(view.maybe_name(), None);
         assert_eq!(view.display_name(), "(unnamed)");

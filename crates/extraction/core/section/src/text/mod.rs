@@ -6,11 +6,12 @@ mod source;
 use crate::Section;
 use crate::assignments::Assignments;
 use crate::assignments::assignment::Assignment;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::vec::Vec;
+use core::slice;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use line::Line;
 use outline::Outline;
-use std::slice;
 
 pub use header_syntax::HeaderSyntax;
 pub use source::SourceText;
@@ -86,6 +87,7 @@ impl<'text> IntoIterator for &'text SectionedText {
 mod tests {
     use super::*;
     use crate::assignments::assignment::value::Value;
+    use alloc::vec;
 
     mod fixture {
         use super::*;

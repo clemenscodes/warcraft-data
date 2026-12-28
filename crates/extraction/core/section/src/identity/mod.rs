@@ -1,7 +1,8 @@
-use domain_driven_design_core::identifier::Identifier;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::fmt;
+use alloc::string::String;
+use core::fmt;
+use domain_driven_design_application::identifier::Identifier;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct SectionIdentity {
@@ -42,6 +43,7 @@ impl fmt::Display for SectionIdentity {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
 
     #[test]
     fn an_identity_yields_its_text_with_and_without_the_blanks_around_it() {

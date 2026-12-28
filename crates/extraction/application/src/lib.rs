@@ -7,6 +7,7 @@ pub mod file_destination;
 pub mod image;
 pub mod index;
 pub mod selection;
+pub mod table;
 
 mod error;
 

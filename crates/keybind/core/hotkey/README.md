@@ -1,7 +1,7 @@
 # keybind_core_hotkey
 
 The hotkey of a binding, its token and its target. `Hotkey` in `lib.rs` is a `ValueObject` of
-`domain_driven_design_core`: a letter, a function key, a virtual key, or a token for each level of an
+`domain_driven_design_application`: a letter, a function key, a virtual key, or a token for each level of an
 upgrade. A `HotkeyToken` is a key an ability accepts, and a `HotkeyTarget` names the button a new
 hotkey is for.
 

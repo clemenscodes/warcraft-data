@@ -1,8 +1,8 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use crate::command::CommandDefinition;
+use crate::item::ItemDefinition;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use warcraft_core_ability::AbilityDefinition;
-use warcraft_core_command::CommandDefinition;
-use warcraft_core_item::ItemDefinition;
 use warcraft_core_unit::UnitDefinition;
 use warcraft_core_upgrade::UpgradeDefinition;
 
@@ -45,25 +45,6 @@ impl ObjectDefinition {
             Self::Unit { .. } | Self::Upgrade { .. } | Self::Item { .. } | Self::Command { .. } => {
                 None
             }
-        }
-    }
-
-    pub fn maybe_upgrade(&self) -> Option<&UpgradeDefinition> {
-        match self {
-            Self::Upgrade { upgrade } => Some(upgrade),
-            Self::Unit { .. } | Self::Ability { .. } | Self::Item { .. } | Self::Command { .. } => {
-                None
-            }
-        }
-    }
-
-    pub fn maybe_item(&self) -> Option<&ItemDefinition> {
-        match self {
-            Self::Item { item } => Some(item),
-            Self::Unit { .. }
-            | Self::Ability { .. }
-            | Self::Upgrade { .. }
-            | Self::Command { .. } => None,
         }
     }
 
@@ -112,10 +93,10 @@ pub(crate) mod tests {
     use super::*;
 
     pub(crate) mod fixture {
+        use crate::command::CommandDefinition;
         use crate::definition::ObjectDefinition;
+        use crate::item::ItemDefinition;
         use warcraft_core_ability::AbilityDefinition;
-        use warcraft_core_command::CommandDefinition;
-        use warcraft_core_item::ItemDefinition;
         use warcraft_core_unit::UnitDefinition;
         use warcraft_core_upgrade::UpgradeDefinition;
 
@@ -138,18 +119,16 @@ pub(crate) mod tests {
             [
                 definition.maybe_unit().is_some(),
                 definition.maybe_ability().is_some(),
-                definition.maybe_upgrade().is_some(),
-                definition.maybe_item().is_some(),
                 definition.maybe_command().is_some(),
             ]
         });
 
         let expectation = [
-            [true, false, false, false, false],
-            [false, true, false, false, false],
-            [false, false, true, false, false],
-            [false, false, false, true, false],
-            [false, false, false, false, true],
+            [true, false, false],
+            [false, true, false],
+            [false, false, false],
+            [false, false, false],
+            [false, false, true],
         ];
         assert_eq!(presences, expectation);
     }

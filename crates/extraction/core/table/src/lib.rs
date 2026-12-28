@@ -1,17 +1,23 @@
+#![no_std]
+
+extern crate alloc;
+
 pub mod column;
 pub mod row;
 
 mod record;
 
+use alloc::collections::BTreeMap;
+use alloc::string::String;
+use alloc::vec::Vec;
 use column::Columns;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use record::CellRecord;
 use row::Row;
 use row::key::RowKey;
 use row::view::RowView;
-use std::collections::BTreeMap;
-use std::fmt;
 
 const CELL_PREFIX: &str = "C;";
 const TABLE_END: &str = "E";
@@ -112,6 +118,7 @@ impl fmt::Display for Table {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
     use column::key::ColumnKey;
 
     const TABLE_TEXT: &str = r#"ID;P

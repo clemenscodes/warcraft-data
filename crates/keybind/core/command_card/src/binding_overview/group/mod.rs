@@ -1,13 +1,16 @@
 use crate::binding_overview::slot_binding::SlotBinding;
 use crate::grid_role::GridRole;
 use crate::unit_grids::UnitGrids;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use alloc::format;
+use alloc::string::String;
+use alloc::vec::Vec;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 use keybind_core_custom_keys::CustomKeys;
 use keybind_core_hotkey::AbilityIdentity;
+use keybind_core_identity::ObjectIdentity;
 use keybind_core_slot::CommandCard;
-use std::fmt;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct BindingGroup {

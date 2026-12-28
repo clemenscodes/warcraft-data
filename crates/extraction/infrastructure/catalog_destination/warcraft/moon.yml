@@ -1,0 +1,11 @@
+$schema: '../../../../../.moon/cache/schemas/project.json'
+
+id: 'extraction_infrastructure_catalog_destination_warcraft'
+language: 'rust'
+stack: 'systems'
+layer: 'library'
+tags: ['crate', 'extraction', 'infrastructure']
+
+dependsOn:
+  - 'extraction_application'
+  - 'warcraft_application'

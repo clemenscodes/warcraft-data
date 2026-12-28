@@ -1,6 +1,6 @@
 use crate::size::ImageSize;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use std::fmt;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum ImageError {
@@ -27,6 +27,7 @@ impl core::error::Error for ImageError {}
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
 
     #[test]
     fn an_error_of_the_pixels_names_the_size_and_the_count_of_the_bytes() {

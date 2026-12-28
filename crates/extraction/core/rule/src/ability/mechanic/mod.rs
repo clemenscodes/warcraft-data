@@ -4,13 +4,16 @@ use crate::entries::{Entries, Entry};
 use crate::row_cells::RowCells;
 use crate::source_file::SourceFile;
 use crate::thousandths::Thousandths;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::format;
+use alloc::string::String;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::identity::{IdentityList, RecordIdentity};
+use extraction_core_record::objects::object::definition::ability::MAXIMUM_ABILITY_LEVEL;
+use extraction_core_record::quantity::Chance;
 use extraction_core_table::Table;
 use extraction_core_table::row::view::RowView;
-use warcraft_core_ability::MAXIMUM_ABILITY_LEVEL;
-use warcraft_core_quantity::Chance;
 
 const HERO_MARK: &str = "1";
 const TALENT_MARK: &str = "talent";
@@ -41,7 +44,7 @@ impl AbilityMechanic {
             "ANdb" => "DataD",
             _ => return Default::default(),
         };
-        std::array::from_fn(|index| {
+        core::array::from_fn(|index| {
             let level = index + 1;
             if level > level_count {
                 return Chance::default();

@@ -2,11 +2,13 @@ use crate::Rule;
 use crate::archive_path::ArchivePath;
 use crate::entries::{Entries, Entry};
 use crate::source_file::SourceFile;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::collections::BTreeMap;
+use alloc::string::String;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_table::Table;
 use extraction_core_table::row::view::RowView;
-use std::collections::BTreeMap;
 
 const FILE_NAMES: [&str; 8] = [
     "abilitydata.slk",

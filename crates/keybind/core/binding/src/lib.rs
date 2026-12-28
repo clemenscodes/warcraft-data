@@ -1,3 +1,7 @@
+#![no_std]
+
+extern crate alloc;
+
 pub mod ability;
 pub mod command;
 mod entry;
@@ -5,12 +9,13 @@ pub mod section;
 mod system;
 
 use ability::AbilityBinding;
+use alloc::boxed::Box;
 use command::CommandBinding;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use entry::BindingEntry;
 use section::{Section, SectionKind};
-use std::fmt;
 pub use system::SystemBinding;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -122,8 +127,10 @@ impl fmt::Display for Binding {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
+    use alloc::vec::Vec;
     use keybind_core_hotkey::{ButtonRole, Hotkey};
-    use warcraft_core_hotkey::SystemHotkeyClass;
+    use keybind_core_system_hotkey::SystemHotkeyClass;
 
     mod fixture {
         use crate::ability::{AbilityBinding, ButtonBinding};
@@ -132,7 +139,7 @@ mod tests {
         use crate::section::{Section, SectionKind};
         use crate::{Binding, SystemBinding};
         use keybind_core_hotkey::{ButtonRole, Hotkey};
-        use warcraft_core_hotkey::SystemHotkeyClass;
+        use keybind_core_system_hotkey::SystemHotkeyClass;
 
         pub fn hotkey_factory(text: &str) -> Hotkey {
             text.parse().unwrap()

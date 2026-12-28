@@ -1,12 +1,12 @@
+use crate::custom_keys::CustomKeys;
 use crate::grid::Grid;
 use crate::grid::behavior::GridBehavior;
 use crate::grid::selection::SlotSelection;
 use crate::grid::tier::TierSelection;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::query::Query;
-use keybind_core_custom_keys::CustomKeys;
-use keybind_core_layout::GridLayout;
-use keybind_core_slot::SlotIdentity;
+use crate::layout::GridLayout;
+use crate::slot::SlotIdentity;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::query::Query;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct GridQuery<'keys> {
@@ -107,14 +107,14 @@ impl<'keys> GridQuery<'keys> {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
-    use keybind_core_slot::CardContext;
-    use keybind_core_slot::tests::fixture::ability_factory;
+    use crate::slot::CardContext;
+    use crate::slot::identity::tests::fixture::ability_factory;
 
     pub(crate) mod fixture {
-        use keybind_core_custom_keys::CustomKeys;
-        use keybind_core_hotkey::HotkeyToken;
-        use warcraft_core_catalog::tests::fixture::catalog_factory;
-        use warcraft_core_grid::Coordinate;
+        use crate::catalog::tests::fixture::catalog_factory;
+        use crate::coordinate::Coordinate;
+        use crate::custom_keys::CustomKeys;
+        use crate::hotkey::HotkeyToken;
 
         pub(crate) fn custom_keys_factory(text: &str) -> CustomKeys {
             let catalog = catalog_factory();

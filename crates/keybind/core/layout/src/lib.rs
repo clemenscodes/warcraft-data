@@ -1,15 +1,21 @@
+#![no_std]
+
+extern crate alloc;
+
 mod error;
 mod identity;
 
-use domain_driven_design_core::aggregate_root::AggregateRoot;
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
+use alloc::string::String;
+use alloc::vec::Vec;
+use core::fmt;
+use core::str::FromStr;
+use domain_driven_design_application::aggregate_root::AggregateRoot;
+use domain_driven_design_application::entity::Entity;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
 pub use error::GridLayoutError;
 pub use identity::GridLayoutIdentity;
-use std::fmt;
-use std::str::FromStr;
-use warcraft_core_grid::{Column, Coordinate, Row};
-use warcraft_core_key::letter::Letter;
+use keybind_core_grid::{Column, Coordinate, Row};
+use keybind_core_key::letter::Letter;
 
 const DEFAULT_TEXT: &str = "QWERASDFZXCV";
 
@@ -143,7 +149,8 @@ impl fmt::Display for GridLayout {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use warcraft_core_key::letter::error::LetterError;
+    use alloc::string::ToString;
+    use keybind_core_key::letter::error::LetterError;
 
     #[test]
     fn the_default_layout_is_the_left_block_of_a_keyboard_in_qwerty() {

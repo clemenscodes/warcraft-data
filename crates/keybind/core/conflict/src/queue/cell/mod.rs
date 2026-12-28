@@ -1,8 +1,8 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use keybind_core_command_card::GridRole;
+use keybind_core_grid::Coordinate;
 use keybind_core_layout::GridLayout;
-use warcraft_core_grid::Coordinate;
 
 const SWEEP_ROLES: [GridRole; 4] = [
     GridRole::MainCommand,

@@ -1,8 +1,8 @@
 use super::DefaultUnit;
+use crate::race::Race;
 use crate::unit::filter::mode_selection::ModeSelection;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::query::Query;
-use warcraft_core_race::Race;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::query::Query;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct DefaultUnitQuery {

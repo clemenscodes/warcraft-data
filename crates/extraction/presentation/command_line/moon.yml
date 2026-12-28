@@ -9,7 +9,8 @@ tags: ['crate', 'extraction', 'presentation']
 dependsOn:
   - 'extraction_application'
   - 'extraction_infrastructure_archive_casc'
-  - 'extraction_infrastructure_catalog_destination_json'
+  - 'extraction_infrastructure_catalog_destination_warcraft'
   - 'extraction_infrastructure_file_destination_directory'
   - 'extraction_infrastructure_image_decoder_direct_draw_surface'
   - 'extraction_infrastructure_image_encoder_portable_network_graphics'
+  - 'warcraft_infrastructure_catalog_destination_json'

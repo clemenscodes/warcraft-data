@@ -5,15 +5,3 @@ language: 'rust'
 stack: 'systems'
 layer: 'library'
 tags: ['crate', 'extraction', 'domain']
-
-dependsOn:
-  - 'warcraft_core_ability'
-  - 'warcraft_core_balance'
-  - 'warcraft_core_command'
-  - 'warcraft_core_grid'
-  - 'warcraft_core_hotkey'
-  - 'warcraft_core_item'
-  - 'warcraft_core_quantity'
-  - 'warcraft_core_race'
-  - 'warcraft_core_unit'
-  - 'warcraft_core_upgrade'

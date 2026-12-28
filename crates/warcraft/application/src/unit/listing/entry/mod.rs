@@ -1,8 +1,8 @@
+use crate::identity::ObjectIdentity;
+use crate::unit::UnitKind;
 use crate::unit::view::UnitView;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_unit::UnitKind;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct UnitEntry {

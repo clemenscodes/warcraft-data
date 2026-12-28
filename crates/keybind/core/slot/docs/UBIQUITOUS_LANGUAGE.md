@@ -22,4 +22,5 @@
 | Root Identity | The identity of an ability with which an ancient roots and uproots. |
 | Row Count | The count of the rows of a command card. |
 | Row Index | The index of a row of a command card. |
+| Slot | What a cell of a grid displays: an ability, an off state or a command. |
 | Slot Identity | The identity of what a slot of a command card shows. |

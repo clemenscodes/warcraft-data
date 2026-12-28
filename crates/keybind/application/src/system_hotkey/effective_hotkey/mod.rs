@@ -1,10 +1,11 @@
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use crate::custom_keys::CustomKeys;
+use crate::key::KeyCode;
+use crate::system_hotkey::hotkey::SystemHotkey;
+use crate::system_hotkey::modifier::HotkeyModifier;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use keybind_core_binding::SystemBinding;
-use keybind_core_custom_keys::CustomKeys;
 use keybind_core_hotkey::Hotkey;
 use std::fmt;
-use warcraft_core_hotkey::{HotkeyModifier, SystemHotkey};
-use warcraft_core_key::KeyCode;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct EffectiveHotkey {
@@ -24,7 +25,9 @@ impl From<(KeyCode, HotkeyModifier)> for EffectiveHotkey {
 
 impl From<(&SystemHotkey, &CustomKeys)> for EffectiveHotkey {
     fn from((system_hotkey, custom_keys): (&SystemHotkey, &CustomKeys)) -> Self {
-        let system_binding = custom_keys.maybe_system_binding(system_hotkey.section());
+        let system_binding = custom_keys
+            .content()
+            .maybe_system_binding(system_hotkey.section().into());
         let file_code = match system_binding.map(SystemBinding::hotkey) {
             Some(Hotkey::VirtualKey { virtual_key }) => Some(virtual_key.code()),
             Some(
@@ -61,8 +64,8 @@ impl fmt::Display for EffectiveHotkey {
 mod tests {
     use super::*;
     use keybind_core_binding::Binding;
-    use warcraft_core_hotkey::{SystemHotkeyBlueprint, SystemHotkeyClass};
-    use warcraft_core_identity::ObjectIdentity;
+    use keybind_core_identity::ObjectIdentity;
+    use keybind_core_system_hotkey::{SystemHotkeyBlueprint, SystemHotkeyClass};
 
     mod helper {
         use super::*;
@@ -70,17 +73,20 @@ mod tests {
         pub(super) fn text_factory(default_key_code: u32, hotkey_text: &str) -> String {
             let section = ObjectIdentity::new("itm1");
             let class = SystemHotkeyClass::Game;
-            let system_hotkey = SystemHotkey::from(SystemHotkeyBlueprint {
-                section,
-                comment: String::from("Item 1"),
-                default_key_code,
-                default_modifier: HotkeyModifier::Control,
-                class,
-            });
+            let system_hotkey = SystemHotkey::from(keybind_core_system_hotkey::SystemHotkey::from(
+                SystemHotkeyBlueprint {
+                    section,
+                    comment: String::from("Item 1"),
+                    default_key_code,
+                    default_modifier: keybind_core_system_hotkey::HotkeyModifier::Control,
+                    class,
+                },
+            ));
             let hotkey: Hotkey = hotkey_text.parse().unwrap();
             let system_binding = SystemBinding::from((hotkey, class, None));
-            let custom_keys = CustomKeys::default()
+            let custom_keys = keybind_core_custom_keys::CustomKeys::default()
                 .insert_binding(section, Binding::from(system_binding));
+            let custom_keys = CustomKeys::from(custom_keys);
             EffectiveHotkey::from((&system_hotkey, &custom_keys)).to_string()
         }
     }

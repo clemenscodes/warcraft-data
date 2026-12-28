@@ -3,12 +3,12 @@ use crate::graph::card::CarrierCard;
 use crate::graph::node::ConflictNode;
 use crate::queue::assignment::Assignment;
 use crate::queue::cell::GridCell;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::cmp::Reverse;
-use std::collections::BTreeSet;
-use warcraft_core_grid::Column;
-use warcraft_core_identity::ObjectIdentity;
+use alloc::collections::BTreeSet;
+use core::cmp::Reverse;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_grid::Column;
+use keybind_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(super) struct CellGap<'graph> {

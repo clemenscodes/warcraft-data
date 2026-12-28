@@ -1,8 +1,11 @@
 mod value;
 
 use crate::source::cells::SourceCells;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::format;
+use alloc::string::String;
+use alloc::string::ToString;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_rule::game_data::GameData;
 use value::PlaceholderValue;
 

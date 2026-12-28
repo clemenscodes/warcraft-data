@@ -8,8 +8,8 @@ object.
 tooltips and `definition` what only its kind has. `kind` follows from the definition.
 
 `maybe_tip` and `maybe_ubertip` return the tooltip of its first level, and where the object has no
-text of its own, the tooltip of its definition. `maybe_default_button_position` and
-`maybe_default_research_button_position` do the same for the positions of its buttons.
+text of its own, the tooltip of its definition. `maybe_default_button_position` does
+the same for the position of its button.
 
 `has_visible_icon` states whether an editor can show an icon of the object, and `has_passive_icon`
 whether its first icon is the one of a passive ability.

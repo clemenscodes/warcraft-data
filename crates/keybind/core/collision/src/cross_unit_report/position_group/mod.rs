@@ -5,14 +5,17 @@ use crate::cross_unit_report::cell_context::CellContext;
 use crate::cross_unit_report::colliding_slot::CollidingSlot;
 use crate::cross_unit_report::island::Island;
 use crate::cross_unit_report::shared_slot::SharedSlot;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use alloc::collections::{BTreeMap, BTreeSet};
+use alloc::format;
+use alloc::string::String;
+use alloc::vec::Vec;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 use keybind_core_command_card::GridRole;
+use keybind_core_grid::Coordinate;
+use keybind_core_identity::ObjectIdentity;
 use keybind_core_slot::SlotIdentity;
-use std::collections::{BTreeMap, BTreeSet};
-use std::fmt;
-use warcraft_core_grid::Coordinate;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct PositionGroup {

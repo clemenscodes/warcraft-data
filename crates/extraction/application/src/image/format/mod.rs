@@ -1,5 +1,5 @@
 use crate::archive::paths::path::ArchivePath;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use std::path::Path;
 
 const BLIZZARD_PICTURE_EXTENSION: &str = "blp";

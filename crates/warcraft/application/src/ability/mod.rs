@@ -1,12 +1,18 @@
+mod class;
+mod definition;
 mod view;
 
+use crate::catalog::Catalog;
+use crate::identity::ObjectIdentity;
+use crate::object::Object;
 use crate::unit::{UnitView, Units};
-use domain_driven_design_core::application_service::ApplicationService;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+pub use class::AbilityClass;
+pub use definition::AbilityDefinition;
+use domain_driven_design_application::application_service::ApplicationService;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 pub use view::AbilityView;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_object::Object;
+
+pub const MAXIMUM_ABILITY_LEVEL: usize = warcraft_core_ability::MAXIMUM_ABILITY_LEVEL;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct Abilities {
@@ -32,12 +38,12 @@ impl Abilities {
     }
 
     pub fn list_abilities(&self) -> impl Iterator<Item = AbilityView<'_>> {
-        self.catalog.objects().iter().filter_map(Self::maybe_view)
+        self.catalog.objects().filter_map(Self::maybe_view)
     }
 
     pub fn list_units(&self, ability: ObjectIdentity) -> impl Iterator<Item = UnitView<'_>> {
-        let units = self.catalog.ability_units(ability).iter();
-        let objects = units.filter_map(|unit| self.catalog.maybe_object(*unit));
+        let units = self.catalog.ability_units(ability);
+        let objects = units.filter_map(|unit| self.catalog.maybe_object(unit));
         objects.filter_map(Units::maybe_view)
     }
 
@@ -45,11 +51,11 @@ impl Abilities {
         &self,
         ability: ObjectIdentity,
     ) -> impl Iterator<Item = AbilityView<'_>> {
-        let counterparts = self.catalog.ability_counterparts(ability).iter();
-        counterparts.filter_map(|counterpart| self.maybe_ability(*counterpart))
+        let counterparts = self.catalog.ability_counterparts(ability);
+        counterparts.filter_map(|counterpart| self.maybe_ability(counterpart))
     }
 
-    pub(crate) fn maybe_view(object: &Object) -> Option<AbilityView<'_>> {
+    pub(crate) fn maybe_view(object: Object<'_>) -> Option<AbilityView<'_>> {
         let definition = object.definition().maybe_ability();
         definition.map(|definition| AbilityView::from((object, definition)))
     }
@@ -58,7 +64,7 @@ impl Abilities {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use crate::catalog::tests::fixture::catalog_factory;
 
     mod helper {
         use super::*;
@@ -97,7 +103,7 @@ mod tests {
 
         let ability_count = abilities.list_abilities().count();
 
-        let objects = catalog.objects().iter();
+        let objects = catalog.objects();
         let expectation = objects.filter(|object| object.definition().maybe_ability().is_some());
         assert_eq!(ability_count, expectation.count());
     }

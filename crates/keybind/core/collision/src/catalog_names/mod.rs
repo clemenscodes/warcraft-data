@@ -1,9 +1,10 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use alloc::string::String;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
+use keybind_core_catalog::Catalog;
 use keybind_core_command_card::SlotName;
+use keybind_core_identity::ObjectIdentity;
 use keybind_core_slot::SlotIdentity;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Copy)]
 pub(crate) struct CatalogNames<'catalog> {
@@ -39,11 +40,14 @@ impl<'catalog> CatalogNames<'catalog> {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
 
     pub(crate) mod fixture {
         use super::ObjectIdentity;
-        use warcraft_core_object::{Object, ObjectBlueprint, ObjectDefinition};
+        use alloc::format;
+        use alloc::string::String;
+        use alloc::vec;
+        use keybind_core_object::{Object, ObjectBlueprint, ObjectDefinition};
 
         pub(crate) fn object_factory(
             (text, object_name): (&'static str, &str),

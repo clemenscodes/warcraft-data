@@ -1,7 +1,7 @@
 use crate::column::key::ColumnKey;
 use crate::row::key::RowKey;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 const COLUMN_PREFIX: char = 'X';
 const ROW_PREFIX: char = 'Y';

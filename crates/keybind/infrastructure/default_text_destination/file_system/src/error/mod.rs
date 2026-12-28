@@ -1,4 +1,4 @@
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
 use std::fmt;
 use std::io;
 use std::path::{Path, PathBuf};
@@ -94,7 +94,7 @@ mod tests {
             "default.txt: entity not found, and the temporary file default.txt remains: permission denied",
         ];
         assert_eq!(texts, expectation);
-        let source_flags = errors.each_ref().map(|error| error.source().is_some());
-        assert_eq!(source_flags, [false, true, true]);
+        let outcomes = errors.each_ref().map(|error| error.source().is_some());
+        assert_eq!(outcomes, [false, true, true]);
     }
 }

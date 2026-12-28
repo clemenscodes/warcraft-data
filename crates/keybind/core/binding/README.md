@@ -1,7 +1,7 @@
 # keybind_core_binding
 
 The bindings of the objects in a file of hotkeys. `Binding` in `lib.rs` is a `ValueObject` of
-`domain_driven_design_core`: the `AbilityBinding` of an ability, the `CommandBinding` of a command or
+`domain_driven_design_application`: the `AbilityBinding` of an ability, the `CommandBinding` of a command or
 the `SystemBinding` of a system hotkey. A `Section` is what a file states about one object, and makes
 the binding of its kind. Every binding reads as the lines of its section.
 

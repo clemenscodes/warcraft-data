@@ -1,17 +1,18 @@
 use crate::arguments::ProgramError;
 use clap::Args;
-use domain_driven_design_core::command::SynchronousCommandHandler;
-use domain_driven_design_core::layer::{Layer, PresentationLayer};
+use domain_driven_design_application::command::SynchronousCommandHandler;
+use domain_driven_design_application::layer::{Layer, PresentationLayer};
 use keybind_application::template::generator::composition::GeneratorComposition;
 use keybind_application::template::generator::{TemplateGeneration, TemplateGenerator};
 use keybind_infrastructure_default_text_destination_file_system::DefaultTextDestination;
+use keybind_infrastructure_game_source_warcraft::GameSource;
 use std::path::PathBuf;
 use warcraft_infrastructure_catalog_source_json::CatalogSource;
 
 struct TemplateComposition;
 
 impl GeneratorComposition for TemplateComposition {
-    type CatalogSource = CatalogSource;
+    type GameSource = GameSource<CatalogSource>;
     type DefaultTextDestination = DefaultTextDestination;
 }
 
@@ -33,10 +34,10 @@ impl Layer for TemplateArguments {
 
 impl TemplateArguments {
     pub(crate) fn try_compose_report(&self) -> Result<String, ProgramError> {
-        let catalog_source = CatalogSource::from(());
+        let game_source = GameSource::from(CatalogSource::from(()));
         let default_text_destination = DefaultTextDestination::from(self.template_path.clone());
         let generator: TemplateGenerator<TemplateComposition> = TemplateGenerator::from((
-            catalog_source,
+            game_source,
             default_text_destination,
         ));
         generator.dispatch_command(TemplateGeneration)?;

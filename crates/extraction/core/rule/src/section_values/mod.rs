@@ -1,7 +1,8 @@
+use alloc::string::String;
+use extraction_core_record::coordinate::Coordinate;
 use extraction_core_section::Section;
 use extraction_core_section::assignments::assignment::Assignment;
 use extraction_core_section::assignments::assignment::value::Value;
-use warcraft_core_grid::Coordinate;
 
 pub(crate) trait SectionValues {
     fn filter_values(&self, key_texts: &[&str]) -> impl DoubleEndedIterator<Item = &Value>;

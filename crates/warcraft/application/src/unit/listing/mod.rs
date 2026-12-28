@@ -4,21 +4,21 @@ mod placeholder;
 mod rank;
 mod scope;
 
+use crate::catalog::Catalog;
+use crate::unit::UnitKind;
 use crate::unit::Units;
 use crate::unit::filter::UnitFilter;
 use crate::unit::filter::search::text::SearchResult;
 use crate::unit::filter::visibility::{PlaceholderVisibility, VariantVisibility};
 use crate::unit::view::UnitView;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 pub use entry::UnitEntry;
 pub use group::UnitGroup;
 use placeholder::PlaceholderRule;
 use rank::UnitRank;
 use scope::UnitScope;
 use std::collections::BTreeMap;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_unit::UnitKind;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct UnitListing {
@@ -87,7 +87,7 @@ impl UnitListing {
         let blueprint = filter.blueprint();
         let placeholder_visibility = blueprint.visibility.placeholder_visibility();
         let placeholder_rule = PlaceholderRule::from(catalog);
-        let views = catalog.objects().iter().filter_map(Units::maybe_view);
+        let views = catalog.objects().filter_map(Units::maybe_view);
         let views = views
             .filter(|view| unit_scope.has_unit(*view))
             .filter(|view| {
@@ -124,13 +124,13 @@ impl UnitListing {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::catalog::tests::fixture::catalog_factory;
+    use crate::race::Race;
+    use crate::unit::UnitMode;
     use crate::unit::filter::mode_selection::ModeSelection;
     use crate::unit::filter::search::SearchField;
     use crate::unit::filter::visibility::UnitVisibility;
     use crate::unit::filter::{RaceSelection, UnitFilterBlueprint};
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
-    use warcraft_core_race::Race;
-    use warcraft_core_unit::UnitMode;
 
     const MELEE: ModeSelection = ModeSelection::Mode {
         mode: UnitMode::Melee,

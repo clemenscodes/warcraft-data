@@ -1,13 +1,14 @@
 mod button;
 
+use alloc::collections::BTreeSet;
+use alloc::vec::Vec;
 use button::TalentButton;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::identity::RecordIdentity;
 use extraction_core_record::talent::TalentRecord;
 use extraction_core_rule::ability::mechanic::AbilityMechanic;
 use extraction_core_rule::game_data::GameData;
-use std::collections::BTreeSet;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub(crate) struct Talents {
@@ -104,6 +105,8 @@ impl From<&GameData> for Talents {
 mod tests {
     use super::*;
     use crate::source::tests::fixture::game_data_factory;
+    use alloc::format;
+    use alloc::string::String;
 
     #[test]
     fn a_talent_belongs_to_the_ability_with_its_button() {

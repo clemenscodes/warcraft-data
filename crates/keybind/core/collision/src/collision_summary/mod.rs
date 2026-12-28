@@ -1,7 +1,7 @@
 use crate::cross_unit_report::CrossUnitCollisionReport;
 use crate::unit_report::UnitCollisionReport;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
 pub struct CollisionSummary {
@@ -63,7 +63,7 @@ mod tests {
     use super::*;
     use crate::cross_unit_report::tests::fixture::cross_unit_report_factory;
     use crate::unit_report::tests::fixture::unit_report_factory;
-    use warcraft_core_identity::ObjectIdentity;
+    use keybind_core_identity::ObjectIdentity;
 
     #[test]
     fn a_summary_counts_the_collisions_of_both_reports() {

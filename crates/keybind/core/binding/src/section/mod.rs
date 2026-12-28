@@ -2,13 +2,14 @@ pub mod field;
 mod kind;
 mod line;
 
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::vec::Vec;
+use core::str::FromStr;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use field::SectionField;
 use field::key::FieldKey;
 pub use kind::SectionKind;
 pub use line::SectionLine;
-use std::str::FromStr;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Section<'text> {

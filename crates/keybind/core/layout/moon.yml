@@ -7,5 +7,5 @@ layer: 'library'
 tags: ['crate', 'keybind', 'domain']
 
 dependsOn:
-  - 'warcraft_core_grid'
-  - 'warcraft_core_key'
+  - 'keybind_core_grid'
+  - 'keybind_core_key'

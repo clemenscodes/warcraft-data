@@ -1,0 +1,21 @@
+[package]
+name = "keybind_core_object"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The object of the game: the aggregate of its texts, its icons and its definition."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_application.workspace = true
+keybind_core_ability.workspace = true
+keybind_core_grid.workspace = true
+keybind_core_identity.workspace = true
+keybind_core_unit.workspace = true
+keybind_core_upgrade.workspace = true

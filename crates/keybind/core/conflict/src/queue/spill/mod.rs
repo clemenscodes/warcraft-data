@@ -2,11 +2,12 @@ mod target;
 
 use crate::graph::ConflictGraph;
 use crate::queue::assignment::Assignment;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_grid::Coordinate;
 use keybind_core_layout::GridLayout;
 pub(super) use target::SpillTarget;
-use warcraft_core_grid::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(super) struct NodeSpill<'graph> {

@@ -1,18 +1,25 @@
+mod class;
 mod conflict;
+mod context;
 mod effective_hotkey;
+mod hotkey;
+mod modifier;
 mod query;
 mod view;
 
+use crate::catalog::Catalog;
+use crate::identity::ObjectIdentity;
+pub use class::SystemHotkeyClass;
 pub use conflict::KeyConflicts;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+pub use context::HotkeyContext;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 pub use effective_hotkey::EffectiveHotkey;
+pub use hotkey::SystemHotkey;
+pub use modifier::HotkeyModifier;
 pub use query::SystemHotkeyQuery;
 use std::collections::BTreeMap;
 pub use view::SystemHotkeyView;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_hotkey::HotkeyModifier;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct SystemHotkeyOverview {
@@ -78,10 +85,10 @@ impl SystemHotkeyOverview {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use keybind_core_custom_keys::CustomKeys;
-    use warcraft_core_catalog::CatalogBlueprint;
-    use warcraft_core_hotkey::{SystemHotkey, SystemHotkeyBlueprint, SystemHotkeyClass};
-    use warcraft_core_key::KeyCode;
+    use crate::custom_keys::CustomKeys;
+    use crate::game::record::GameRecord;
+    use crate::game::record::system_hotkey::SystemHotkeyRecord;
+    use crate::key::KeyCode;
 
     mod fixture {
         use super::*;
@@ -94,18 +101,16 @@ mod tests {
                 ("TMap", "Observer Map", HotkeyModifier::Absence),
                 ("Chat", "Chat", HotkeyModifier::Absence),
             ]
-            .map(|(section, comment, default_modifier)| {
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new(section),
-                    comment: String::from(comment),
-                    default_key_code: u32::from(KeyCode::EscapeKey),
-                    default_modifier,
-                    class: SystemHotkeyClass::Game,
-                })
+            .map(|(section, comment, default_modifier)| SystemHotkeyRecord {
+                section: ObjectIdentity::new(section),
+                comment: String::from(comment),
+                default_key_code: u32::from(KeyCode::EscapeKey),
+                default_modifier,
+                class: SystemHotkeyClass::Game,
             });
-            let catalog = Catalog::from(CatalogBlueprint {
+            let catalog = Catalog::from(GameRecord {
                 system_hotkeys: system_hotkeys.to_vec(),
-                ..CatalogBlueprint::default()
+                ..GameRecord::default()
             });
             let custom_keys = CustomKeys::default();
             SystemHotkeyOverview::from((&catalog, SystemHotkeyQuery::from(&custom_keys)))

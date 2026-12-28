@@ -6,8 +6,8 @@ pub mod visibility;
 
 use crate::unit::listing::UnitListing;
 pub use blueprint::UnitFilterBlueprint;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::query::Query;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::query::Query;
 pub use race_selection::RaceSelection;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]

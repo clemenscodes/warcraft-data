@@ -1,8 +1,8 @@
 mod error;
 
-use domain_driven_design_core::adapter::Adapter;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use domain_driven_design_core::port::{DrivenPort, Port};
+use domain_driven_design_application::adapter::Adapter;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::port::{DrivenPort, Port};
 pub use error::DefaultTextDestinationError;
 use keybind_application::template::default_text::DefaultText;
 use keybind_application::template::default_text::destination;
@@ -104,9 +104,9 @@ mod tests {
 
     mod fixture {
         use super::*;
+        use keybind_application::catalog::tests::fixture::catalog_factory;
         use std::env;
         use std::io::ErrorKind;
-        use warcraft_core_catalog::tests::fixture::catalog_factory;
 
         pub(super) fn default_text_factory() -> DefaultText {
             DefaultText::from(&catalog_factory())
@@ -161,12 +161,12 @@ mod tests {
     #[test]
     fn a_path_without_a_file_a_missing_directory_and_an_occupied_path_are_errors() {
         let directory_path = fixture::directory_factory("path");
-        let occupied_path = directory_path.join("occupied");
-        fs::create_dir_all(occupied_path.join("content")).unwrap();
+        let directory_with_content = directory_path.join("occupied");
+        fs::create_dir_all(directory_with_content.join("content")).unwrap();
         let file_path = directory_path.join("missing/default.txt");
         let default_text = fixture::default_text_factory();
 
-        let errors = [PathBuf::from("/"), file_path, occupied_path].map(|template_path| {
+        let errors = [PathBuf::from("/"), file_path, directory_with_content].map(|template_path| {
             DefaultTextDestination::from(template_path)
                 .try_write_text(&default_text)
                 .unwrap_err()

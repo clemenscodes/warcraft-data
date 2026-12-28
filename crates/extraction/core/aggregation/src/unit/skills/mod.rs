@@ -4,13 +4,14 @@ use crate::ability::slot::AbilitySlot;
 use crate::ability::text_search::AbilityTextSearch;
 use crate::ability::{PURCHASE_ABILITY, SELECTION_ABILITY};
 use crate::racial_ability::RacialAbilities;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::identity::{IdentityList, RecordIdentity};
+use extraction_core_record::objects::object::definition::unit::UnitKind;
+use extraction_core_record::race::Race;
 use extraction_core_rule::game_data::GameData;
 use transformation::Transformation;
-use warcraft_core_race::Race;
-use warcraft_core_unit::UnitKind;
 
 const PASSIVE_CODE: &str = "APai";
 const UPGRADE_CODE: &str = "Acha";

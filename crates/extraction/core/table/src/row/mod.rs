@@ -2,10 +2,11 @@ pub mod key;
 pub mod view;
 
 use crate::column::key::ColumnKey;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::collections::BTreeMap;
-use std::collections::btree_map;
+use alloc::collections::BTreeMap;
+use alloc::collections::btree_map;
+use alloc::string::String;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct Row {
@@ -43,6 +44,7 @@ impl<'cell> IntoIterator for &'cell Row {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::vec::Vec;
 
     #[test]
     fn a_row_contains_its_cells_in_the_order_of_the_columns() {

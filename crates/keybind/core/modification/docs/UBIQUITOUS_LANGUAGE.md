@@ -33,9 +33,11 @@
 | Escort | The policy that moves an off state with its ability. |
 | Export | The module of the export of a file. |
 | Former Move | The net move of a slot before its next move. |
+| Graph | The graph of the conflicts of a file. |
 | Grid | A grid of a unit. |
 | Grid Hotkey | The hotkey of a cell under a layout. |
 | Grid Letter | The policy that gives a slot the letter of its cell. |
+| Has Button | Whether an object has a button at all. |
 | Has Default Position | Whether the catalog contains a position of an ability. |
 | Has Obstruction | Whether a slot obstructs a move. |
 | Has Off Button | Whether an ability has a button for its off state. |
@@ -79,6 +81,7 @@
 | Replace On Button | To replace the position and the hotkey of an on button. |
 | Resolution | The resolution of the conflicts of a file, and the module of it. |
 | Restore Tiers | To restore a token for every tier of an upgrade. |
+| Role Rank | The rank of the role of a grid. |
 | Round Limit | The greatest count of the rounds of a phase. |
 | Select Hotkey | To select the hotkey a policy gives a slot. |
 | Set Card Context | To set the card of an assignment. |
@@ -94,5 +97,6 @@
 | Swap | The policy that moves the slot at the target to the source. |
 | Target Companion | The companion of the slot at the target. |
 | Target Move | A move from the target onto the source of a slot move. |
+| Tier | A level of an upgrade with a hotkey of its own. |
 | Tier Count | The count of the tiers of an upgrade. |
 | Upgrade Tiers | The tiers of an upgrade, each with a token of its own. |

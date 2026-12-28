@@ -1,9 +1,11 @@
 use crate::ability::candidate::origin::AbilityOrigin;
 use crate::source::cells::SourceCells;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use warcraft_core_ability::{AbilityClass, MAXIMUM_ABILITY_LEVEL};
-use warcraft_core_quantity::Cooldown;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use extraction_core_record::objects::object::definition::ability::{
+    AbilityClass, MAXIMUM_ABILITY_LEVEL,
+};
+use extraction_core_record::quantity::Cooldown;
 
 const ITEM_MARK: &str = "1";
 

@@ -1,8 +1,8 @@
-use domain_driven_design_core::identifier::Identifier;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::fmt;
-use warcraft_core_identity::ObjectIdentity;
+use core::fmt;
+use domain_driven_design_application::identifier::Identifier;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
 pub struct AbilityIdentity {
@@ -42,6 +42,7 @@ impl fmt::Display for AbilityIdentity {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
 
     #[test]
     fn the_identity_of_an_ability_contains_the_identity_of_its_object() {

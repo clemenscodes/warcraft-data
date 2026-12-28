@@ -1,13 +1,13 @@
 mod phase;
 
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_catalog::Catalog;
 use keybind_core_command_card::CatalogGrids;
 use keybind_core_conflict::plan::CascadePlan;
 use keybind_core_conflict::queue::QueueScope;
 use keybind_core_custom_keys::CustomKeys;
 use phase::{CascadePhase, relocate_slot};
-use warcraft_core_catalog::Catalog;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct ConflictResolution {
@@ -46,10 +46,14 @@ impl From<(&Catalog, &CatalogGrids, CustomKeys)> for ConflictResolution {
 mod tests {
     use super::*;
     use crate::position::tests::fixture::custom_keys_factory;
+    use alloc::string::ToString;
     use helper::move_texts;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
 
     mod helper {
+        use alloc::format;
+        use alloc::string::String;
+        use alloc::vec::Vec;
         use keybind_core_conflict::plan::CascadePlan;
 
         pub(super) fn move_texts(plan: &CascadePlan) -> Vec<String> {

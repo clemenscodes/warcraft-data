@@ -3,21 +3,25 @@ mod carriers;
 mod collision;
 pub mod node;
 
+use alloc::collections::{BTreeMap, BTreeSet};
+use alloc::format;
+use alloc::string::String;
+use alloc::vec;
+use alloc::vec::Vec;
 use card::{CardIdentity, CarrierCard, CarrierSlot};
 pub use carriers::Carriers;
 pub use collision::NodeCollision;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::cmp::Reverse;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_catalog::Catalog;
 use keybind_core_command_card::CatalogGrids;
 use keybind_core_custom_keys::CustomKeys;
+use keybind_core_identity::ObjectIdentity;
 use keybind_core_slot::CardContext;
+use keybind_core_unit::UnitDefinition;
 use node::{ConflictNode, NodeIdentity};
-use std::cmp::Reverse;
-use std::collections::{BTreeMap, BTreeSet};
-use std::fmt;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_unit::UnitDefinition;
 
 const REPORT_NODE_COUNT: usize = 5;
 
@@ -212,18 +216,20 @@ impl fmt::Display for ConflictGraph {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+    use alloc::string::ToString;
     use fixture::card_factory;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
     use keybind_core_command_card::GridRole;
+    use keybind_core_identity::ObjectIdentity;
     use keybind_core_slot::tests::fixture::{ability_factory, command_factory, off_state_factory};
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
-    use warcraft_core_identity::ObjectIdentity;
 
     pub(crate) mod fixture {
         use crate::graph::card::CarrierSlot;
         use crate::graph::node::NodeIdentity;
+        use alloc::vec::Vec;
         use keybind_core_command_card::GridRole;
+        use keybind_core_identity::ObjectIdentity;
         use keybind_core_slot::SlotIdentity;
-        use warcraft_core_identity::ObjectIdentity;
 
         pub(crate) fn card_factory<const COUNT: usize>(
             carrier: &'static str,

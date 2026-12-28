@@ -1,14 +1,16 @@
 use crate::icon_path::IconPath;
 use crate::object::ObjectDraft;
 use crate::source::ObjectSource;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::objects::ObjectRecords;
 use extraction_core_record::objects::object::definition::DefinitionRecord;
+use extraction_core_record::objects::object::definition::upgrade::UpgradeRecord;
+use extraction_core_record::race::Race;
 use extraction_core_rule::game_data::GameData;
 use extraction_core_rule::object::group::ObjectGroup;
-use warcraft_core_race::Race;
-use warcraft_core_upgrade::UpgradeDefinition;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub(crate) struct UpgradeObjects {
@@ -43,7 +45,7 @@ impl UpgradeObjects {
                     .map(|icon| String::from(IconPath::from(icon.as_str())))
                     .collect();
                 let maximum_level = icons.len().min(names.len());
-                let upgrade = UpgradeDefinition::from(maximum_level);
+                let upgrade = UpgradeRecord { maximum_level };
                 Some(ObjectDraft {
                     source: ObjectSource {
                         game_data,
@@ -85,7 +87,7 @@ mod tests {
 
         let records = UpgradeObjects::from(&game_data).records();
 
-        let upgrade = UpgradeDefinition::from(2);
+        let upgrade = UpgradeRecord { maximum_level: 2 };
         let expectation = ObjectRecord {
             names: ["Iron", "Steel"].map(String::from).to_vec(),
             icons: ["a.blp", "b.blp", "c.blp"].map(String::from).to_vec(),

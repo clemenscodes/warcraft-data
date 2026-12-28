@@ -1,9 +1,9 @@
 use crate::unit_grids::UnitGrids;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
-use std::sync::Arc;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
+use alloc::sync::Arc;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
+use keybind_core_catalog::Catalog;
+use keybind_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct CatalogGrids {
@@ -45,20 +45,25 @@ impl CatalogGrids {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use alloc::vec::Vec;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
 
     pub(crate) mod fixture {
-        use warcraft_core_ability::{
+        use alloc::format;
+        use alloc::string::String;
+        use alloc::vec;
+        use alloc::vec::Vec;
+        use keybind_core_ability::{
             AbilityBlueprint, AbilityDefinition, OffState, OffStateBlueprint,
         };
-        use warcraft_core_catalog::tests::fixture::catalog_factory;
-        use warcraft_core_catalog::{Catalog, CatalogBlueprint};
-        use warcraft_core_grid::{Column, Coordinate, Row};
-        use warcraft_core_identity::ObjectIdentity;
-        use warcraft_core_object::{
+        use keybind_core_catalog::tests::fixture::catalog_factory;
+        use keybind_core_catalog::{Catalog, CatalogBlueprint};
+        use keybind_core_grid::{Column, Coordinate, Row};
+        use keybind_core_identity::ObjectIdentity;
+        use keybind_core_object::{
             Object, ObjectBlueprint, ObjectDefinition, ObjectText, ObjectTextBlueprint,
         };
-        use warcraft_core_unit::{UnitBlueprint, UnitDefinition, UnitKind};
+        use keybind_core_unit::{UnitBlueprint, UnitDefinition, UnitKind};
 
         pub(crate) fn coordinate_factory(column_index: u8, row_index: u8) -> Coordinate {
             let column = Column::try_from(column_index).unwrap();

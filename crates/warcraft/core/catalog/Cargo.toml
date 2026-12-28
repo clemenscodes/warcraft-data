@@ -13,18 +13,15 @@ workspace = true
 path = "src/lib.rs"
 
 [features]
-fixture = ["dep:warcraft_core_combat", "dep:warcraft_core_command", "dep:warcraft_core_item"]
+fixture = ["dep:warcraft_core_combat"]
 
 [dependencies]
-domain_driven_design_core.workspace = true
+domain_driven_design_application.workspace = true
 warcraft_core_ability.workspace = true
 warcraft_core_balance.workspace = true
 warcraft_core_combat = { workspace = true, optional = true }
-warcraft_core_command = { workspace = true, optional = true }
 warcraft_core_grid.workspace = true
-warcraft_core_hotkey.workspace = true
 warcraft_core_identity.workspace = true
-warcraft_core_item = { workspace = true, optional = true }
 warcraft_core_object.workspace = true
 warcraft_core_quantity.workspace = true
 warcraft_core_race.workspace = true
@@ -33,5 +30,3 @@ warcraft_core_upgrade.workspace = true
 
 [dev-dependencies]
 warcraft_core_combat.workspace = true
-warcraft_core_command.workspace = true
-warcraft_core_item.workspace = true

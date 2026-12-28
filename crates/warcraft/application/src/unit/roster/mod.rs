@@ -1,17 +1,16 @@
 mod query;
 
+use crate::catalog::Catalog;
+use crate::identity::ObjectIdentity;
+use crate::race::Race;
+use crate::unit::UnitMode;
 use crate::unit::filter::mode_selection::ModeSelection;
 use crate::unit::filter::{UnitFilter, UnitFilterBlueprint};
 use crate::unit::listing::{UnitEntry, UnitListing};
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 pub use query::UnitRosterQuery;
 use std::collections::BTreeSet;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_object::Object;
-use warcraft_core_race::Race;
-use warcraft_core_unit::UnitMode;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct UnitRoster {
@@ -38,7 +37,7 @@ impl From<(&Catalog, UnitRosterQuery)> for UnitRoster {
                 let listing = UnitListing::from((catalog, &filter));
                 let race_entries = listing.entries().iter().copied().filter(|entry| {
                     let object = catalog.maybe_object(entry.identity());
-                    object.and_then(Object::maybe_race) == Some(race)
+                    object.and_then(|object| object.maybe_race()) == Some(race)
                 });
                 entries.extend(race_entries.filter(|entry| units.insert(entry.identity())));
             }
@@ -56,10 +55,10 @@ impl UnitRoster {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::catalog::tests::fixture::catalog_factory;
     use crate::unit::filter::visibility::{
         PlaceholderVisibility, UnitVisibility, VariantVisibility,
     };
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
 
     mod fixture {
         use super::*;

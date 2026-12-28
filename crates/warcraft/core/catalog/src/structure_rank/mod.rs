@@ -1,9 +1,9 @@
 use crate::object_index::ObjectIndex;
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::collections::BTreeMap;
-use std::iter;
+use alloc::collections::BTreeMap;
+use core::iter;
+use domain_driven_design_application::entity::Entity;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use warcraft_core_identity::ObjectIdentity;
 use warcraft_core_unit::{UnitDefinition, UnitKind};
 
@@ -66,6 +66,7 @@ impl StructureRanks {
 mod tests {
     use super::*;
     use crate::object_index::tests::fixture::object_index_factory;
+    use alloc::vec;
     use warcraft_core_object::{Object, ObjectBlueprint, ObjectDefinition};
     use warcraft_core_unit::UnitBlueprint;
 

@@ -1,14 +1,15 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::collections::BTreeMap;
+use alloc::vec::Vec;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use keybind_core_command_card::{CommandGrid, GridRole};
 use keybind_core_custom_keys::CustomKeys;
+use keybind_core_grid::{Column, Coordinate, Row};
 use keybind_core_hotkey::HotkeyToken;
+use keybind_core_key::letter::Letter;
 use keybind_core_layout::GridLayout;
 use keybind_core_slot::{CardContext, SlotIdentity};
-use std::collections::BTreeMap;
-use std::fmt;
-use warcraft_core_grid::{Column, Coordinate, Row};
-use warcraft_core_key::letter::Letter;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct HotkeyCollision {

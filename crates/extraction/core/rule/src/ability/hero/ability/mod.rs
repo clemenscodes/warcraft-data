@@ -1,12 +1,16 @@
 use crate::row_cells::RowCells;
 use crate::thousandths::Thousandths;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::format;
+use alloc::string::String;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::identity::RecordIdentity;
+use extraction_core_record::objects::object::definition::ability::{
+    AbilityClass, MAXIMUM_ABILITY_LEVEL,
+};
+use extraction_core_record::quantity::Cooldown;
+use extraction_core_record::race::Race;
 use extraction_core_table::row::view::RowView;
-use warcraft_core_ability::{AbilityClass, MAXIMUM_ABILITY_LEVEL};
-use warcraft_core_quantity::Cooldown;
-use warcraft_core_race::Race;
 
 const STANDARD_LEVEL_TEXT: &str = "3";
 const HERO_MARK: &str = "1";
@@ -60,7 +64,7 @@ impl HeroAbility {
     }
 
     fn parse_cooldowns(row_view: &RowView<'_>) -> [Cooldown; MAXIMUM_ABILITY_LEVEL] {
-        std::array::from_fn(|index| {
+        core::array::from_fn(|index| {
             let level = index + 1;
             let seconds = row_view.parse_quantity(&format!("Cool{level}"));
             let milliseconds = u32::from(Thousandths::from(seconds));

@@ -1,10 +1,10 @@
 mod error;
 
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::fmt;
+use core::str::FromStr;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use error::AbilityModifierError;
-use std::fmt;
-use std::str::FromStr;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub enum AbilityModifier {
@@ -53,6 +53,7 @@ impl fmt::Display for AbilityModifier {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
 
     #[test]
     fn a_modifier_is_made_of_the_text_it_reads_as_in_any_case() {

@@ -1,0 +1,29 @@
+[package]
+name = "keybind_core_catalog"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The objects of the game a command card shows, and what a command card asks of them."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[features]
+fixture = ["dep:keybind_core_grid"]
+
+[dependencies]
+domain_driven_design_application.workspace = true
+keybind_core_ability.workspace = true
+keybind_core_grid = { workspace = true, optional = true }
+keybind_core_identity.workspace = true
+keybind_core_object.workspace = true
+keybind_core_system_hotkey.workspace = true
+keybind_core_unit.workspace = true
+keybind_core_upgrade.workspace = true
+
+[dev-dependencies]
+keybind_core_grid.workspace = true

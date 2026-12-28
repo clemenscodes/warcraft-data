@@ -207,9 +207,9 @@ dependencies = [
 ]
 
 [[package]]
-name = "domain_driven_design_core"
-version = "0.4.0"
-source = "git+https://github.com/clemenscodes/ddd#41c0aa2c884363eff33aede405b8322a3dd67767"
+name = "domain_driven_design_application"
+version = "0.5.0"
+source = "git+https://github.com/clemenscodes/ddd#1a4b6417288a24ff3619f5c4e35027a26b27c392"
 
 [[package]]
 name = "enum-primitive-derive"
@@ -224,159 +224,122 @@ dependencies = [
 
 [[package]]
 name = "extraction_application"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "extraction_core_aggregation",
  "extraction_core_image",
  "extraction_core_record",
  "extraction_core_rule",
+ "extraction_core_table",
 ]
 
 [[package]]
 name = "extraction_core_aggregation"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "extraction_core_record",
  "extraction_core_rule",
  "extraction_core_section",
- "warcraft_core_ability",
- "warcraft_core_combat",
- "warcraft_core_command",
- "warcraft_core_grid",
- "warcraft_core_hotkey",
- "warcraft_core_item",
- "warcraft_core_quantity",
- "warcraft_core_race",
- "warcraft_core_unit",
- "warcraft_core_upgrade",
 ]
 
 [[package]]
 name = "extraction_core_image"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "extraction_core_record"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
- "warcraft_core_ability",
- "warcraft_core_balance",
- "warcraft_core_command",
- "warcraft_core_grid",
- "warcraft_core_hotkey",
- "warcraft_core_item",
- "warcraft_core_quantity",
- "warcraft_core_race",
- "warcraft_core_unit",
- "warcraft_core_upgrade",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "extraction_core_rule"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "extraction_core_record",
  "extraction_core_section",
  "extraction_core_table",
- "warcraft_core_ability",
- "warcraft_core_balance",
- "warcraft_core_grid",
- "warcraft_core_hotkey",
- "warcraft_core_item",
- "warcraft_core_quantity",
- "warcraft_core_race",
- "warcraft_core_unit",
 ]
 
 [[package]]
 name = "extraction_core_section"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "extraction_core_table"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "extraction_infrastructure_archive_casc"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "casclib",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "extraction_application",
 ]
 
 [[package]]
-name = "extraction_infrastructure_catalog_destination_json"
-version = "0.12.0"
+name = "extraction_infrastructure_catalog_destination_warcraft"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "extraction_application",
- "extraction_core_record",
- "warcraft_core_ability",
- "warcraft_core_command",
- "warcraft_core_hotkey",
- "warcraft_core_item",
- "warcraft_core_quantity",
- "warcraft_core_race",
- "warcraft_core_unit",
- "warcraft_core_upgrade",
- "warcraft_infrastructure_catalog_source_json",
+ "warcraft_application",
 ]
 
 [[package]]
 name = "extraction_infrastructure_file_destination_directory"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "extraction_application",
 ]
 
 [[package]]
 name = "extraction_infrastructure_image_decoder_direct_draw_surface"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "bcdec_rs",
  "ddsfile",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "extraction_application",
- "extraction_core_image",
 ]
 
 [[package]]
 name = "extraction_infrastructure_image_encoder_portable_network_graphics"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "extraction_application",
- "extraction_core_image",
  "image",
 ]
 
 [[package]]
 name = "extraction_presentation_command_line"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "clap",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "extraction_application",
  "extraction_infrastructure_archive_casc",
- "extraction_infrastructure_catalog_destination_json",
+ "extraction_infrastructure_catalog_destination_warcraft",
  "extraction_infrastructure_file_destination_directory",
  "extraction_infrastructure_image_decoder_direct_draw_surface",
  "extraction_infrastructure_image_encoder_portable_network_graphics",
+ "warcraft_infrastructure_catalog_destination_json",
 ]
 
 [[package]]
@@ -438,204 +401,284 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 
 [[package]]
 name = "keybind_application"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
+ "keybind_core_ability",
  "keybind_core_binding",
- "keybind_core_command_card",
- "keybind_core_custom_keys",
- "keybind_core_hotkey",
- "keybind_core_layout",
- "keybind_core_modification",
- "keybind_core_slot",
- "warcraft_application",
- "warcraft_core_ability",
- "warcraft_core_catalog",
- "warcraft_core_grid",
- "warcraft_core_hotkey",
- "warcraft_core_identity",
- "warcraft_core_key",
- "warcraft_core_object",
- "warcraft_core_text",
-]
-
-[[package]]
-name = "keybind_core_binding"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "keybind_core_hotkey",
- "warcraft_core_grid",
- "warcraft_core_hotkey",
- "warcraft_core_identity",
-]
-
-[[package]]
-name = "keybind_core_collision"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "keybind_core_command_card",
- "keybind_core_custom_keys",
- "keybind_core_hotkey",
- "keybind_core_layout",
- "keybind_core_slot",
- "warcraft_core_ability",
- "warcraft_core_catalog",
- "warcraft_core_grid",
- "warcraft_core_identity",
- "warcraft_core_key",
- "warcraft_core_object",
- "warcraft_core_unit",
-]
-
-[[package]]
-name = "keybind_core_command_card"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "keybind_core_binding",
- "keybind_core_custom_keys",
- "keybind_core_hotkey",
- "keybind_core_slot",
- "warcraft_core_ability",
- "warcraft_core_catalog",
- "warcraft_core_command",
- "warcraft_core_grid",
- "warcraft_core_identity",
- "warcraft_core_object",
- "warcraft_core_text",
- "warcraft_core_unit",
-]
-
-[[package]]
-name = "keybind_core_conflict"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "keybind_core_command_card",
- "keybind_core_custom_keys",
- "keybind_core_layout",
- "keybind_core_slot",
- "warcraft_core_catalog",
- "warcraft_core_grid",
- "warcraft_core_identity",
- "warcraft_core_unit",
-]
-
-[[package]]
-name = "keybind_core_custom_keys"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "keybind_core_binding",
- "keybind_core_hotkey",
- "keybind_core_layout",
- "keybind_core_slot",
- "warcraft_core_catalog",
- "warcraft_core_grid",
- "warcraft_core_hotkey",
- "warcraft_core_identity",
- "warcraft_core_key",
- "warcraft_core_object",
-]
-
-[[package]]
-name = "keybind_core_editor_history"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "keybind_core_hotkey"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "warcraft_core_identity",
- "warcraft_core_key",
-]
-
-[[package]]
-name = "keybind_core_layout"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "warcraft_core_grid",
- "warcraft_core_key",
-]
-
-[[package]]
-name = "keybind_core_modification"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "keybind_core_binding",
- "keybind_core_command_card",
- "keybind_core_conflict",
- "keybind_core_custom_keys",
- "keybind_core_hotkey",
- "keybind_core_layout",
- "keybind_core_slot",
- "warcraft_core_ability",
- "warcraft_core_catalog",
- "warcraft_core_grid",
- "warcraft_core_hotkey",
- "warcraft_core_identity",
- "warcraft_core_key",
- "warcraft_core_object",
- "warcraft_core_unit",
- "warcraft_core_upgrade",
-]
-
-[[package]]
-name = "keybind_core_slot"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "keybind_core_hotkey",
- "warcraft_core_grid",
- "warcraft_core_identity",
-]
-
-[[package]]
-name = "keybind_infrastructure_default_text_destination_file_system"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "keybind_application",
- "warcraft_core_catalog",
-]
-
-[[package]]
-name = "keybind_infrastructure_template_catalog_memory"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "keybind_application",
+ "keybind_core_catalog",
  "keybind_core_collision",
  "keybind_core_command_card",
  "keybind_core_conflict",
  "keybind_core_custom_keys",
+ "keybind_core_grid",
  "keybind_core_hotkey",
+ "keybind_core_identity",
+ "keybind_core_key",
  "keybind_core_layout",
  "keybind_core_modification",
+ "keybind_core_object",
  "keybind_core_slot",
+ "keybind_core_system_hotkey",
+ "keybind_core_text",
+ "keybind_core_unit",
+ "keybind_core_upgrade",
+]
+
+[[package]]
+name = "keybind_core_ability"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_grid",
+ "keybind_core_identity",
+]
+
+[[package]]
+name = "keybind_core_binding"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_grid",
+ "keybind_core_hotkey",
+ "keybind_core_identity",
+ "keybind_core_system_hotkey",
+]
+
+[[package]]
+name = "keybind_core_catalog"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_ability",
+ "keybind_core_grid",
+ "keybind_core_identity",
+ "keybind_core_object",
+ "keybind_core_system_hotkey",
+ "keybind_core_unit",
+ "keybind_core_upgrade",
+]
+
+[[package]]
+name = "keybind_core_collision"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_ability",
+ "keybind_core_catalog",
+ "keybind_core_command_card",
+ "keybind_core_custom_keys",
+ "keybind_core_grid",
+ "keybind_core_hotkey",
+ "keybind_core_identity",
+ "keybind_core_key",
+ "keybind_core_layout",
+ "keybind_core_object",
+ "keybind_core_slot",
+ "keybind_core_unit",
+]
+
+[[package]]
+name = "keybind_core_command_card"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_ability",
+ "keybind_core_binding",
+ "keybind_core_catalog",
+ "keybind_core_custom_keys",
+ "keybind_core_grid",
+ "keybind_core_hotkey",
+ "keybind_core_identity",
+ "keybind_core_object",
+ "keybind_core_slot",
+ "keybind_core_text",
+ "keybind_core_unit",
+]
+
+[[package]]
+name = "keybind_core_conflict"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_catalog",
+ "keybind_core_command_card",
+ "keybind_core_custom_keys",
+ "keybind_core_grid",
+ "keybind_core_identity",
+ "keybind_core_layout",
+ "keybind_core_slot",
+ "keybind_core_unit",
+]
+
+[[package]]
+name = "keybind_core_custom_keys"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_binding",
+ "keybind_core_catalog",
+ "keybind_core_grid",
+ "keybind_core_hotkey",
+ "keybind_core_identity",
+ "keybind_core_key",
+ "keybind_core_layout",
+ "keybind_core_object",
+ "keybind_core_slot",
+ "keybind_core_system_hotkey",
+]
+
+[[package]]
+name = "keybind_core_grid"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+]
+
+[[package]]
+name = "keybind_core_hotkey"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_identity",
+ "keybind_core_key",
+]
+
+[[package]]
+name = "keybind_core_identity"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+]
+
+[[package]]
+name = "keybind_core_key"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+]
+
+[[package]]
+name = "keybind_core_layout"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_grid",
+ "keybind_core_key",
+]
+
+[[package]]
+name = "keybind_core_modification"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_ability",
+ "keybind_core_binding",
+ "keybind_core_catalog",
+ "keybind_core_command_card",
+ "keybind_core_conflict",
+ "keybind_core_custom_keys",
+ "keybind_core_grid",
+ "keybind_core_hotkey",
+ "keybind_core_identity",
+ "keybind_core_key",
+ "keybind_core_layout",
+ "keybind_core_object",
+ "keybind_core_slot",
+ "keybind_core_system_hotkey",
+ "keybind_core_unit",
+ "keybind_core_upgrade",
+]
+
+[[package]]
+name = "keybind_core_object"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_ability",
+ "keybind_core_grid",
+ "keybind_core_identity",
+ "keybind_core_unit",
+ "keybind_core_upgrade",
+]
+
+[[package]]
+name = "keybind_core_slot"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_grid",
+ "keybind_core_hotkey",
+ "keybind_core_identity",
+]
+
+[[package]]
+name = "keybind_core_system_hotkey"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_identity",
+]
+
+[[package]]
+name = "keybind_core_text"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+]
+
+[[package]]
+name = "keybind_core_unit"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_identity",
+]
+
+[[package]]
+name = "keybind_core_upgrade"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_core_identity",
+]
+
+[[package]]
+name = "keybind_infrastructure_default_text_destination_file_system"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_application",
+]
+
+[[package]]
+name = "keybind_infrastructure_game_source_warcraft"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_application",
  "warcraft_application",
- "warcraft_core_catalog",
- "warcraft_core_grid",
- "warcraft_core_identity",
+]
+
+[[package]]
+name = "keybind_infrastructure_template_catalog_memory"
+version = "0.13.0"
+dependencies = [
+ "domain_driven_design_application",
+ "keybind_application",
+ "keybind_infrastructure_game_source_warcraft",
  "warcraft_infrastructure_catalog_source_json",
 ]
 
 [[package]]
 name = "keybind_presentation_command_line"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
  "clap",
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "keybind_application",
  "keybind_infrastructure_default_text_destination_file_system",
+ "keybind_infrastructure_game_source_warcraft",
  "warcraft_infrastructure_catalog_source_json",
 ]
 
@@ -836,26 +879,28 @@ checksum = "06abde3611657adf66d383f00b093d7faecc7fa57071cce2578660c9f1010821"
 
 [[package]]
 name = "warcraft_application"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_ability",
+ "warcraft_core_balance",
  "warcraft_core_catalog",
  "warcraft_core_combat",
- "warcraft_core_command",
  "warcraft_core_grid",
  "warcraft_core_identity",
  "warcraft_core_object",
+ "warcraft_core_quantity",
  "warcraft_core_race",
  "warcraft_core_statistics",
  "warcraft_core_unit",
+ "warcraft_core_upgrade",
 ]
 
 [[package]]
 name = "warcraft_core_ability"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_grid",
  "warcraft_core_identity",
  "warcraft_core_quantity",
@@ -863,26 +908,23 @@ dependencies = [
 
 [[package]]
 name = "warcraft_core_balance"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_combat",
  "warcraft_core_quantity",
 ]
 
 [[package]]
 name = "warcraft_core_catalog"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_ability",
  "warcraft_core_balance",
  "warcraft_core_combat",
- "warcraft_core_command",
  "warcraft_core_grid",
- "warcraft_core_hotkey",
  "warcraft_core_identity",
- "warcraft_core_item",
  "warcraft_core_object",
  "warcraft_core_quantity",
  "warcraft_core_race",
@@ -892,110 +934,57 @@ dependencies = [
 
 [[package]]
 name = "warcraft_core_combat"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "warcraft_core_command"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "warcraft_core_grid",
- "warcraft_core_identity",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "warcraft_core_grid"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "warcraft_core_hotkey"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "warcraft_core_identity",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "warcraft_core_identity"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "warcraft_core_item"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "warcraft_core_identity",
-]
-
-[[package]]
-name = "warcraft_core_key"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
-name = "warcraft_core_memory_value"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "serde",
- "serde_json",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "warcraft_core_object"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_ability",
- "warcraft_core_command",
  "warcraft_core_grid",
  "warcraft_core_identity",
- "warcraft_core_item",
  "warcraft_core_race",
  "warcraft_core_unit",
  "warcraft_core_upgrade",
 ]
 
 [[package]]
-name = "warcraft_core_player"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
- "serde",
- "serde_json",
- "warcraft_core_memory_value",
-]
-
-[[package]]
 name = "warcraft_core_quantity"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "warcraft_core_race"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
 ]
 
 [[package]]
 name = "warcraft_core_statistics"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_balance",
  "warcraft_core_combat",
  "warcraft_core_quantity",
@@ -1003,17 +992,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "warcraft_core_text"
-version = "0.12.0"
-dependencies = [
- "domain_driven_design_core",
-]
-
-[[package]]
 name = "warcraft_core_unit"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_combat",
  "warcraft_core_identity",
  "warcraft_core_quantity",
@@ -1021,43 +1003,29 @@ dependencies = [
 
 [[package]]
 name = "warcraft_core_upgrade"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "warcraft_core_identity",
 ]
 
 [[package]]
-name = "warcraft_core_version"
-version = "0.12.0"
+name = "warcraft_infrastructure_catalog_destination_json"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
- "serde",
- "serde_json",
+ "domain_driven_design_application",
+ "warcraft_application",
+ "warcraft_infrastructure_catalog_source_json",
 ]
 
 [[package]]
 name = "warcraft_infrastructure_catalog_source_json"
-version = "0.12.0"
+version = "0.13.0"
 dependencies = [
- "domain_driven_design_core",
+ "domain_driven_design_application",
  "serde",
  "serde_json",
  "warcraft_application",
- "warcraft_core_ability",
- "warcraft_core_balance",
- "warcraft_core_catalog",
- "warcraft_core_combat",
- "warcraft_core_command",
- "warcraft_core_grid",
- "warcraft_core_hotkey",
- "warcraft_core_identity",
- "warcraft_core_item",
- "warcraft_core_object",
- "warcraft_core_quantity",
- "warcraft_core_race",
- "warcraft_core_unit",
- "warcraft_core_upgrade",
 ]
 
 [[package]]

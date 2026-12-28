@@ -1,5 +1,8 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::collections::BTreeMap;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_catalog::Catalog;
 use keybind_core_command_card::{CatalogGrids, GridRole};
 use keybind_core_conflict::graph::ConflictGraph;
 use keybind_core_conflict::graph::node::NodeIdentity;
@@ -8,8 +11,6 @@ use keybind_core_conflict::queue::{AssignmentQueue, QueueScope};
 use keybind_core_custom_keys::CustomKeys;
 use keybind_core_hotkey::ButtonRole;
 use keybind_core_slot::SlotIdentity;
-use std::collections::BTreeMap;
-use warcraft_core_catalog::Catalog;
 
 const ROUND_LIMIT: usize = 32;
 
@@ -148,6 +149,7 @@ pub(crate) fn relocate_slot(custom_keys: CustomKeys, planned_move: &PlannedMove)
 mod tests {
     use super::*;
     use crate::position::tests::fixture::custom_keys_factory;
+    use alloc::string::ToString;
     use fixture::planned_move_factory;
     use keybind_core_slot::tests::fixture::{ability_factory, command_factory, off_state_factory};
 
@@ -158,8 +160,8 @@ mod tests {
         use keybind_core_conflict::graph::card::CarrierSlot;
         use keybind_core_conflict::graph::node::NodeIdentity;
         use keybind_core_conflict::plan::{MoveReason, PlannedMove};
+        use keybind_core_identity::ObjectIdentity;
         use keybind_core_slot::SlotIdentity;
-        use warcraft_core_identity::ObjectIdentity;
 
         pub(super) fn planned_move_factory(
             slot_identity: SlotIdentity,

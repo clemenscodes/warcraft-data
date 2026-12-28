@@ -1,10 +1,12 @@
 mod error;
 
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::format;
+use alloc::string::String;
+use core::fmt;
+use core::str::FromStr;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use error::FieldKeyError;
-use std::fmt;
-use std::str::FromStr;
 
 const ICON_ALIAS: &str = "Art";
 
@@ -103,6 +105,7 @@ impl fmt::Display for FieldKey {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
 
     #[test]
     fn every_key_is_made_of_the_text_it_reads_as_in_any_case() {

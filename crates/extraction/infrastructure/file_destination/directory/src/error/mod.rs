@@ -1,5 +1,5 @@
 use crate::relative_path::RelativePathError;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
 use std::fmt;
 use std::io;
 use std::path::{Path, PathBuf};

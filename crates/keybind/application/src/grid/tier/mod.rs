@@ -1,6 +1,6 @@
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use crate::identity::ObjectIdentity;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use std::collections::BTreeMap;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct TierSelection {

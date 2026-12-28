@@ -1,7 +1,7 @@
+use crate::custom_keys::CustomKeys;
 use crate::system_hotkey::SystemHotkeyOverview;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::query::Query;
-use keybind_core_custom_keys::CustomKeys;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::query::Query;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct SystemHotkeyQuery<'keys> {

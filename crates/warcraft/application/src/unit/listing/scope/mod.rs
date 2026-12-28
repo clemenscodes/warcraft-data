@@ -1,12 +1,12 @@
+use crate::catalog::Catalog;
+use crate::race::Race;
 use crate::unit::filter::mode_selection::ModeSelection;
 use crate::unit::filter::search::SearchField;
 use crate::unit::filter::search::text::{SearchResult, SearchText};
 use crate::unit::filter::{RaceSelection, UnitFilter};
 use crate::unit::view::UnitView;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use warcraft_core_catalog::Catalog;
-use warcraft_core_race::Race;
-use warcraft_core_unit::{UnitKind, UnitMode};
+use crate::unit::{UnitKind, UnitMode};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub(super) enum UnitScope<'filter> {

@@ -1,14 +1,14 @@
 mod error;
 
 use crate::virtual_key::VirtualKey;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::fmt;
+use core::str::FromStr;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use error::HotkeyTokenError;
-use std::fmt;
-use std::str::FromStr;
-use warcraft_core_key::KeyCode;
-use warcraft_core_key::letter::Letter;
-use warcraft_core_key::mouse::MouseButton;
+use keybind_core_key::KeyCode;
+use keybind_core_key::letter::Letter;
+use keybind_core_key::mouse::MouseButton;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub enum HotkeyToken {
@@ -97,11 +97,12 @@ impl fmt::Display for HotkeyToken {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+    use alloc::string::ToString;
 
     pub(crate) mod fixture {
         use crate::token::HotkeyToken;
-        use warcraft_core_key::letter::Letter;
-        use warcraft_core_key::mouse::MouseButton;
+        use keybind_core_key::letter::Letter;
+        use keybind_core_key::mouse::MouseButton;
 
         pub(crate) fn token_factory() -> [HotkeyToken; 4] {
             let letter = Letter::try_from('Q').unwrap();

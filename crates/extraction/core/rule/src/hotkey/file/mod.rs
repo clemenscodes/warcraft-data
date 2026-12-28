@@ -1,11 +1,12 @@
 use crate::entries::{Entries, Entry};
 use crate::section_values::SectionValues;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use extraction_core_record::section_hotkeys::SectionHotkeys;
 use extraction_core_section::Section;
 use extraction_core_section::assignments::assignment::value::Value;
 use extraction_core_section::text::{HeaderSyntax, SectionedText, SourceText};
-use warcraft_core_hotkey::{SectionHotkeys, SectionHotkeysBlueprint};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct FileHotkeys {
@@ -33,30 +34,23 @@ impl FileHotkeys {
             .map(|key_text| section.filter_values(&[key_text]).next_back())
             .map(|value| value.map(Value::strip_remark).map(String::from));
         let has_hotkey = hotkey.is_some() || off_hotkey.is_some() || research_hotkey.is_some();
-        has_hotkey.then(|| {
-            SectionHotkeys::from(SectionHotkeysBlueprint {
-                section: String::from(section.identity().trimmed_text()),
-                hotkey,
-                off_hotkey,
-                research_hotkey,
-            })
+        has_hotkey.then(|| SectionHotkeys {
+            section: String::from(section.identity().trimmed_text()),
+            hotkey,
+            off_hotkey,
+            research_hotkey,
         })
     }
 }
 
 impl Entry for SectionHotkeys {
     fn merge_entry(self, supplement: Self) -> Self {
-        let hotkey = supplement.maybe_hotkey().or(self.maybe_hotkey());
-        let off_hotkey = supplement.maybe_off_hotkey().or(self.maybe_off_hotkey());
-        let research_hotkey = supplement
-            .maybe_research_hotkey()
-            .or(self.maybe_research_hotkey());
-        Self::from(SectionHotkeysBlueprint {
-            section: String::from(self.section()),
-            hotkey: hotkey.map(String::from),
-            off_hotkey: off_hotkey.map(String::from),
-            research_hotkey: research_hotkey.map(String::from),
-        })
+        Self {
+            section: self.section,
+            hotkey: supplement.hotkey.or(self.hotkey),
+            off_hotkey: supplement.off_hotkey.or(self.off_hotkey),
+            research_hotkey: supplement.research_hotkey.or(self.research_hotkey),
+        }
     }
 }
 
@@ -66,7 +60,7 @@ impl From<&SourceText> for FileHotkeys {
             .sections()
             .flat_map(Self::maybe_section_hotkeys)
             .fold(Entries::default(), |entries, hotkeys| {
-                entries.merge_entry(String::from(hotkeys.section()), hotkeys)
+                entries.merge_entry(hotkeys.section.clone(), hotkeys)
             });
         Self { hotkeys }
     }
@@ -85,12 +79,12 @@ mod tests {
             off_hotkey: Option<&str>,
             research_hotkey: Option<&str>,
         ) -> SectionHotkeys {
-            SectionHotkeys::from(SectionHotkeysBlueprint {
+            SectionHotkeys {
                 section: String::from(section),
                 hotkey: hotkey.map(String::from),
                 off_hotkey: off_hotkey.map(String::from),
                 research_hotkey: research_hotkey.map(String::from),
-            })
+            }
         }
 
         pub(super) fn file_hotkeys_factory(text: &str) -> FileHotkeys {

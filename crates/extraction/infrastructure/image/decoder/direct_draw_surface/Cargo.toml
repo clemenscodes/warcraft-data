@@ -15,6 +15,5 @@ path = "src/lib.rs"
 [dependencies]
 bcdec_rs.workspace = true
 ddsfile.workspace = true
-domain_driven_design_core.workspace = true
+domain_driven_design_application.workspace = true
 extraction_application.workspace = true
-extraction_core_image.workspace = true

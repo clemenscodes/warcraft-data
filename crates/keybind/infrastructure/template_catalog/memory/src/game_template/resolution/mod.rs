@@ -1,19 +1,19 @@
 #[cfg(test)]
 mod tests {
     use crate::game_template::tests::fixture::{custom_keys_factory, game_factory};
-    use keybind_core_command_card::GridRole;
-    use keybind_core_conflict::graph::ConflictGraph;
-    use keybind_core_conflict::plan::PlanReport;
-    use keybind_core_conflict::queue::{AssignmentQueue, QueueScope};
-    use keybind_core_custom_keys::CustomKeys;
-    use keybind_core_hotkey::{AbilityIdentity, ButtonRole};
-    use keybind_core_layout::GridLayout;
-    use keybind_core_modification::export::KeysExport;
-    use keybind_core_modification::layout::LayoutAssignment;
-    use keybind_core_modification::resolution::ConflictResolution;
-    use keybind_core_slot::CardContext;
-    use warcraft_core_grid::Coordinate;
-    use warcraft_core_identity::ObjectIdentity;
+    use keybind_application::command_card::GridRole;
+    use keybind_application::conflict::graph::ConflictGraph;
+    use keybind_application::conflict::plan::PlanReport;
+    use keybind_application::conflict::queue::{AssignmentQueue, QueueScope};
+    use keybind_application::coordinate::Coordinate;
+    use keybind_application::custom_keys::CustomKeys;
+    use keybind_application::hotkey::{AbilityIdentity, ButtonRole};
+    use keybind_application::identity::ObjectIdentity;
+    use keybind_application::layout::GridLayout;
+    use keybind_application::modification::export::KeysExport;
+    use keybind_application::modification::layout::LayoutAssignment;
+    use keybind_application::modification::resolution::ConflictResolution;
+    use keybind_application::slot::CardContext;
 
     const PLAN: &str = include_str!("../../../tests/assets/fixtures/default/plan.txt");
     const RESOLUTION_TEXT: &str = include_str!(
@@ -27,6 +27,23 @@ mod tests {
     mod helper {
         use super::*;
         use crate::game_template::tests::fixture::Game;
+        use keybind_application::game::record::object::definition::DefinitionRecord;
+        use keybind_application::game::record::object::definition::upgrade::UpgradeRecord;
+
+        pub(super) fn maybe_upgrade_record(
+            game: &Game,
+            object_identity: ObjectIdentity,
+        ) -> Option<UpgradeRecord> {
+            let mut objects = game.game_record.objects.iter();
+            let object = objects.find(|object| object.identity == object_identity);
+            object.and_then(|object| match &object.definition {
+                DefinitionRecord::Upgrade { upgrade } => Some(*upgrade),
+                DefinitionRecord::Unit { .. }
+                | DefinitionRecord::Ability { .. }
+                | DefinitionRecord::Item
+                | DefinitionRecord::Command { .. } => None,
+            })
+        }
 
         pub(super) fn resolve_conflicts(
             game: &Game,
@@ -187,15 +204,14 @@ mod tests {
         let level_counts: Vec<_> = ability_entries
             .filter_map(|ability_entry| {
                 let object_identity = ability_entry.ability_identity().object_identity();
-                let object = game.catalog.maybe_object(object_identity);
-                let upgrade = object.and_then(|object| object.definition().maybe_upgrade());
+                let upgrade_record = helper::maybe_upgrade_record(&game, object_identity);
                 let button = ability_entry
                     .ability_binding()
                     .select_button(ButtonRole::OnButton);
                 let hotkey = button.maybe_hotkey();
                 let token_count = hotkey.map(|hotkey| hotkey.to_string().split(',').count());
-                upgrade
-                    .map(|upgrade| upgrade.maximum_level())
+                upgrade_record
+                    .map(|upgrade| upgrade.maximum_level)
                     .zip(token_count)
             })
             .filter(|(maximum_level, _)| *maximum_level > 1)

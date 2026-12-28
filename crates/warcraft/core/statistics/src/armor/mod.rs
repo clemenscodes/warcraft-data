@@ -1,7 +1,9 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
+mod falloff;
+
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use falloff::ArmorFalloff;
 
 const ARMOR_STEP: f32 = 0.06;
-const ARMOR_FALLOFF: f32 = 0.94;
 
 #[derive(Clone, Debug, PartialEq, PartialOrd, Copy, Default)]
 pub struct ArmorFigure {
@@ -21,7 +23,7 @@ impl ArmorFigure {
         if self.figure >= 0.0 {
             1.0 + ARMOR_STEP * self.figure
         } else {
-            let damage_factor = 2.0 - ARMOR_FALLOFF.powf(-self.figure);
+            let damage_factor = 2.0 - ArmorFalloff::from(-self.figure).factor();
             1.0 / damage_factor
         }
     }

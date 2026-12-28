@@ -1,3 +1,7 @@
+#![no_std]
+
+extern crate alloc;
+
 mod card_context;
 mod command_card;
 mod slot_identity;

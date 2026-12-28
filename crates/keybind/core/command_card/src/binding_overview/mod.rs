@@ -2,16 +2,17 @@ mod group;
 mod slot_binding;
 
 use crate::catalog_grids::CatalogGrids;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use alloc::vec::Vec;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 pub use group::BindingGroup;
 use keybind_core_binding::Binding;
 use keybind_core_binding::ability::AbilityBinding;
+use keybind_core_catalog::Catalog;
 use keybind_core_custom_keys::CustomKeys;
+use keybind_core_identity::ObjectIdentity;
 pub use slot_binding::SlotBinding;
-use std::fmt;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct BindingOverview {
@@ -92,9 +93,10 @@ impl fmt::Display for BindingOverview {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
     use keybind_core_binding::ability::ButtonBinding;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
     use keybind_core_hotkey::{AbilityIdentity, ButtonRole};
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
 
     mod fixture {
         use super::{

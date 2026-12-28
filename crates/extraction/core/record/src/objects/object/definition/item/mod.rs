@@ -1,7 +1,9 @@
+pub mod class;
+
 use crate::identity::{IdentityList, RecordIdentity};
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use warcraft_core_item::ItemClass;
+use class::ItemClass;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct ItemRecord {

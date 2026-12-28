@@ -1,10 +1,10 @@
+use crate::coordinate::Coordinate;
+use crate::custom_keys::CustomKeys;
 use crate::grid::GridBehavior;
 use crate::grid::drop::DropDecision;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::query::Query;
-use keybind_core_custom_keys::CustomKeys;
-use keybind_core_slot::SlotIdentity;
-use warcraft_core_grid::Coordinate;
+use crate::slot::SlotIdentity;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::query::Query;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct DropQuery<'keys> {

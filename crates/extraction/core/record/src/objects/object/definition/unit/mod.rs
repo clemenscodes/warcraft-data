@@ -1,9 +1,22 @@
+pub mod combat;
+pub mod editor;
+pub mod hero;
+
+mod kind;
+mod mana_pool;
+mod mode;
+mod specialty;
+
 use crate::identity::IdentityList;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use warcraft_core_unit::{
-    EditorPresence, EditorVisibility, HeroAttributes, UnitCombat, UnitKind, UnitMode, UnitSpecialty,
-};
+use combat::UnitCombat;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use editor::{EditorPresence, EditorVisibility};
+use hero::HeroAttributes;
+pub use kind::UnitKind;
+pub use mana_pool::ManaPool;
+pub use mode::UnitMode;
+pub use specialty::UnitSpecialty;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct UnitRecord {

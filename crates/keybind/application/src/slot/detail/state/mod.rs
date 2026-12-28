@@ -1,8 +1,8 @@
+use crate::catalog::Catalog;
+use crate::command_card::GridRole;
+use crate::hotkey::AbilityIdentity;
 use crate::slot::detail::query::SlotDetailQuery;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use keybind_core_command_card::GridRole;
-use keybind_core_hotkey::AbilityIdentity;
-use warcraft_core_catalog::Catalog;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(super) enum StateDisplay {
@@ -45,10 +45,10 @@ impl From<(&Catalog, &SlotDetailQuery<'_>, AbilityIdentity)> for StateDisplay {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use keybind_core_custom_keys::CustomKeys;
-    use keybind_core_slot::SlotIdentity;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
-    use warcraft_core_identity::ObjectIdentity;
+    use crate::catalog::tests::fixture::catalog_factory;
+    use crate::custom_keys::CustomKeys;
+    use crate::identity::ObjectIdentity;
+    use crate::slot::SlotIdentity;
 
     mod helper {
         use super::*;

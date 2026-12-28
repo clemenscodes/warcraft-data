@@ -1,6 +1,6 @@
 use ddsfile::DxgiFormat;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use extraction_core_image::ImageError;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use extraction_application::image::ImageError;
 use std::fmt;
 
 #[derive(Debug)]
@@ -46,7 +46,7 @@ impl core::error::Error for ImageDecoderError {}
 #[cfg(test)]
 mod tests {
     use super::*;
-    use extraction_core_image::size::ImageSize;
+    use extraction_application::image::size::ImageSize;
 
     #[test]
     fn every_error_reads_as_its_cause() {

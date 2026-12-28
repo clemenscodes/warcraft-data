@@ -1,7 +1,7 @@
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
-use warcraft_core_object::Object;
-use warcraft_core_text::color_code::ColorlessText;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
+use keybind_core_object::Object;
+use keybind_core_text::color_code::ColorlessText;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct LevelDetail {

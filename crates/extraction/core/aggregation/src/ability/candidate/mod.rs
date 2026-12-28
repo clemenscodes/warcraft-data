@@ -7,15 +7,17 @@ use crate::ability::worker::WorkerAbility;
 use crate::icon_path::IconPath;
 use crate::object::ObjectDraft;
 use crate::source::ObjectSource;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::objects::object::definition::DefinitionRecord;
 use extraction_core_record::objects::object::definition::ability::AbilityRecord;
+use extraction_core_record::objects::object::definition::ability::OffState;
+use extraction_core_record::race::Race;
 use extraction_core_rule::ability::button::AbilityButton;
 use origin::AbilityOrigin;
 use rank::AbilityRank;
-use warcraft_core_ability::{OffState, OffStateBlueprint};
-use warcraft_core_race::Race;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(crate) struct AbilityCandidate<'source> {
@@ -120,12 +122,12 @@ impl From<&AbilityCandidate<'_>> for AbilityRecord {
         let button = candidate.resolve_button();
         let rank = AbilityRank::from((candidate.origin, source.cells()));
         let off_icon = button.off_icon.as_deref().map(IconPath::from);
-        let off_state = OffState::from(OffStateBlueprint {
+        let off_state = OffState {
             button_position: button.off_position,
             tip: candidate.maybe_resolved_text(button.off_tip),
             ubertip: candidate.maybe_resolved_text(button.off_ubertip),
             icon: off_icon.map(String::from),
-        });
+        };
         Self {
             maximum_level: rank.maximum_level,
             class: rank.class,
@@ -202,7 +204,7 @@ mod tests {
         });
         let off_icons = abilities
             .each_ref()
-            .map(|ability| ability.off_state.maybe_icon());
+            .map(|ability| ability.off_state.icon.as_deref());
         let [ability, _] = &abilities;
         assert_eq!(
             texts,
@@ -212,8 +214,8 @@ mod tests {
             ]
         );
         assert_eq!(off_icons, [Some("off.blp"), Some("own.blp")]);
-        assert_eq!(ability.off_state.maybe_tip(), Some("Stop"));
-        assert_eq!(ability.off_state.maybe_ubertip(), Some("\"Ends 7.\""));
+        assert_eq!(ability.off_state.tip.as_deref(), Some("Stop"));
+        assert_eq!(ability.off_state.ubertip.as_deref(), Some("\"Ends 7.\""));
         assert_eq!(ability.code.as_ref().map(|code| code.text()), Some("Adfn"));
         assert_eq!(
             ability.morph_unit.as_ref().map(|unit| unit.text()),

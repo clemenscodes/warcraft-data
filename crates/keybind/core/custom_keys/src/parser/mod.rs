@@ -1,10 +1,10 @@
 use crate::CustomKeys;
+use alloc::collections::BTreeMap;
 use keybind_core_binding::Binding;
 use keybind_core_binding::section::{Section, SectionKind, SectionLine};
-use std::collections::BTreeMap;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_object::ObjectKind;
+use keybind_core_catalog::Catalog;
+use keybind_core_identity::ObjectIdentity;
+use keybind_core_object::ObjectKind;
 
 impl From<(&Catalog, &str)> for CustomKeys {
     fn from((catalog, text): (&Catalog, &str)) -> Self {
@@ -76,7 +76,9 @@ mod tests {
 
     mod fixture {
         use super::CustomKeys;
-        use warcraft_core_catalog::tests::fixture::catalog_factory;
+        use alloc::string::String;
+        use alloc::string::ToString;
+        use keybind_core_catalog::tests::fixture::catalog_factory;
 
         pub fn text_factory(text: &str) -> String {
             let catalog = catalog_factory();

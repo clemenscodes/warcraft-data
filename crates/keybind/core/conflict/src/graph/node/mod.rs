@@ -2,13 +2,13 @@ mod identity;
 
 use crate::graph::card::CarrierSlot;
 use crate::graph::carriers::Carriers;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::cmp::Ordering;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use identity::NodeIdentity;
 use keybind_core_command_card::GridRole;
+use keybind_core_grid::Coordinate;
 use keybind_core_slot::SlotIdentity;
-use std::cmp::Ordering;
-use warcraft_core_grid::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ConflictNode {

@@ -1,27 +1,27 @@
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use std::fmt;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
-pub enum TemplateGeneratorError<CatalogSourceError, DefaultTextDestinationError> {
-    CatalogSource { error: CatalogSourceError },
+pub enum TemplateGeneratorError<GameSourceError, DefaultTextDestinationError> {
+    GameSource { error: GameSourceError },
     DefaultTextDestination { error: DefaultTextDestinationError },
 }
 
-impl<CatalogSourceError, DefaultTextDestinationError> Layer
-    for TemplateGeneratorError<CatalogSourceError, DefaultTextDestinationError>
+impl<GameSourceError, DefaultTextDestinationError> Layer
+    for TemplateGeneratorError<GameSourceError, DefaultTextDestinationError>
 {
     type Layer = ApplicationLayer;
 }
 
-impl<CatalogSourceError, DefaultTextDestinationError> fmt::Display
-    for TemplateGeneratorError<CatalogSourceError, DefaultTextDestinationError>
+impl<GameSourceError, DefaultTextDestinationError> fmt::Display
+    for TemplateGeneratorError<GameSourceError, DefaultTextDestinationError>
 where
-    CatalogSourceError: fmt::Display,
+    GameSourceError: fmt::Display,
     DefaultTextDestinationError: fmt::Display,
 {
     fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::CatalogSource { error } => {
+            Self::GameSource { error } => {
                 write!(formatter, "the catalog cannot be read: {error}")
             }
             Self::DefaultTextDestination { error } => {
@@ -31,10 +31,10 @@ where
     }
 }
 
-impl<CatalogSourceError, DefaultTextDestinationError> core::error::Error
-    for TemplateGeneratorError<CatalogSourceError, DefaultTextDestinationError>
+impl<GameSourceError, DefaultTextDestinationError> core::error::Error
+    for TemplateGeneratorError<GameSourceError, DefaultTextDestinationError>
 where
-    CatalogSourceError: fmt::Debug + fmt::Display,
+    GameSourceError: fmt::Debug + fmt::Display,
     DefaultTextDestinationError: fmt::Debug + fmt::Display,
 {
 }

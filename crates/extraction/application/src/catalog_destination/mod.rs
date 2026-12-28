@@ -1,5 +1,7 @@
-use domain_driven_design_core::port::DrivenPort;
-use extraction_core_record::CatalogRecord;
+pub mod record;
+
+use domain_driven_design_application::port::DrivenPort;
+use record::CatalogRecord;
 
 pub trait CatalogDestination: DrivenPort {
     type CatalogDestinationError;
@@ -13,10 +15,10 @@ pub trait CatalogDestination: DrivenPort {
 #[cfg(test)]
 pub(crate) mod tests {
     pub(crate) mod fixture {
-        use domain_driven_design_core::adapter::Adapter;
-        use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-        use domain_driven_design_core::port::{DrivenPort, Port};
-        use extraction_core_record::CatalogRecord;
+        use crate::catalog_destination::record::CatalogRecord;
+        use domain_driven_design_application::adapter::Adapter;
+        use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+        use domain_driven_design_application::port::{DrivenPort, Port};
         use std::cell::RefCell;
 
         #[derive(Default)]

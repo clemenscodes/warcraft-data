@@ -1,11 +1,11 @@
 mod error;
 
-use domain_driven_design_core::adapter::Adapter;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use domain_driven_design_core::port::{DrivenPort, Port};
+use domain_driven_design_application::adapter::Adapter;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::port::{DrivenPort, Port};
 use extraction_application::content::FileContent;
+use extraction_application::image::Image;
 use extraction_application::image::encoder;
-use extraction_core_image::Image;
 use image::codecs::png::PngEncoder;
 use image::{ExtendedColorType, ImageEncoder as _};
 
@@ -49,10 +49,10 @@ impl encoder::ImageEncoder for ImageEncoder {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use extraction_application::image::color_space::ColorSpace;
     use extraction_application::image::encoder::ImageEncoder as _;
-    use extraction_core_image::color_space::ColorSpace;
-    use extraction_core_image::size::ImageSize;
-    use extraction_core_image::tests::fixture::image_factory;
+    use extraction_application::image::size::ImageSize;
+    use extraction_application::image::tests::fixture::image_factory;
 
     #[test]
     fn an_encoded_image_decodes_into_its_pixels() {

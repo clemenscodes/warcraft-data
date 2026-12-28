@@ -1,8 +1,8 @@
 mod result;
 
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use crate::identity::ObjectIdentity;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 pub(crate) use result::SearchResult;
-use warcraft_core_identity::ObjectIdentity;
 
 const MINIMUM_WORD_LENGTH: usize = 3;
 

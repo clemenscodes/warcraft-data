@@ -7,19 +7,20 @@ mod shared_slot;
 
 use crate::catalog_names::CatalogNames;
 pub use affected_unit::AffectedUnit;
+use alloc::collections::{BTreeMap, BTreeSet};
+use alloc::vec::Vec;
 use cell_context::CellContext;
 pub use colliding_slot::CollidingSlot;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
+use keybind_core_catalog::Catalog;
 use keybind_core_command_card::CatalogGrids;
 use keybind_core_custom_keys::CustomKeys;
+use keybind_core_identity::ObjectIdentity;
 use keybind_core_slot::{CardContext, SlotIdentity};
 pub use position_group::PositionGroup;
 pub use shared_slot::SharedSlot;
-use std::collections::{BTreeMap, BTreeSet};
-use std::fmt;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
 
 type SlotUnits = BTreeMap<SlotIdentity, BTreeSet<ObjectIdentity>>;
 
@@ -104,17 +105,22 @@ impl fmt::Display for CrossUnitCollisionReport {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+    use alloc::format;
+    use alloc::string::String;
+    use alloc::string::ToString;
     use keybind_core_command_card::GridRole;
 
     pub(crate) mod fixture {
         use crate::catalog_names::tests::fixture::object_factory;
         use crate::cross_unit_report::CrossUnitCollisionReport;
+        use alloc::format;
+        use alloc::vec;
+        use keybind_core_catalog::{Catalog, CatalogBlueprint};
         use keybind_core_command_card::CatalogGrids;
         use keybind_core_custom_keys::CustomKeys;
-        use warcraft_core_catalog::{Catalog, CatalogBlueprint};
-        use warcraft_core_identity::ObjectIdentity;
-        use warcraft_core_object::{Object, ObjectDefinition};
-        use warcraft_core_unit::{UnitBlueprint, UnitDefinition};
+        use keybind_core_identity::ObjectIdentity;
+        use keybind_core_object::{Object, ObjectDefinition};
+        use keybind_core_unit::{UnitBlueprint, UnitDefinition};
 
         pub(crate) fn cross_unit_report_factory(text: &str) -> CrossUnitCollisionReport {
             let catalog = group_catalog_factory();

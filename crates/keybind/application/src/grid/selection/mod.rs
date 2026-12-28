@@ -1,5 +1,5 @@
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use keybind_core_slot::{CardContext, SlotIdentity};
+use crate::slot::{CardContext, SlotIdentity};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct SlotSelection {
@@ -23,7 +23,7 @@ impl From<(SlotIdentity, CardContext)> for SlotSelection {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use keybind_core_slot::tests::fixture::ability_factory;
+    use crate::slot::identity::tests::fixture::ability_factory;
 
     #[test]
     fn a_selection_in_the_research_menu_is_none_in_the_command_card() {

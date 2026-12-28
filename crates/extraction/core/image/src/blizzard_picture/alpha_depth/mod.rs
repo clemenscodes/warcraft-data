@@ -1,6 +1,8 @@
 use super::BlizzardPictureError;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::vec;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 const FOUR_BIT_MASK: u8 = 0x0F;
 const FOUR_BIT_SCALE: u8 = 17;

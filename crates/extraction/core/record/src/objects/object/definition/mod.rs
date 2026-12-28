@@ -1,21 +1,24 @@
 pub mod ability;
+pub mod command;
 pub mod item;
 pub mod unit;
+pub mod upgrade;
 
 use ability::AbilityRecord;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::boxed::Box;
+use command::CommandRecord;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use item::ItemRecord;
 use unit::UnitRecord;
-use warcraft_core_command::CommandDefinition;
-use warcraft_core_upgrade::UpgradeDefinition;
+use upgrade::UpgradeRecord;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum DefinitionRecord {
     Unit { unit: Box<UnitRecord> },
     Ability { ability: Box<AbilityRecord> },
-    Upgrade { upgrade: UpgradeDefinition },
-    Command { command: CommandDefinition },
+    Upgrade { upgrade: UpgradeRecord },
+    Command { command: CommandRecord },
     Item { item: ItemRecord },
 }
 
@@ -39,14 +42,14 @@ impl From<AbilityRecord> for DefinitionRecord {
     }
 }
 
-impl From<UpgradeDefinition> for DefinitionRecord {
-    fn from(upgrade: UpgradeDefinition) -> Self {
+impl From<UpgradeRecord> for DefinitionRecord {
+    fn from(upgrade: UpgradeRecord) -> Self {
         Self::Upgrade { upgrade }
     }
 }
 
-impl From<CommandDefinition> for DefinitionRecord {
-    fn from(command: CommandDefinition) -> Self {
+impl From<CommandRecord> for DefinitionRecord {
+    fn from(command: CommandRecord) -> Self {
         Self::Command { command }
     }
 }
@@ -83,7 +86,7 @@ mod tests {
 
     #[test]
     fn an_upgrade_is_a_definition() {
-        let upgrade = UpgradeDefinition::from(3);
+        let upgrade = UpgradeRecord { maximum_level: 3 };
 
         let definition = DefinitionRecord::from(upgrade);
 
@@ -92,7 +95,7 @@ mod tests {
 
     #[test]
     fn a_command_is_a_definition() {
-        let command = CommandDefinition::default();
+        let command = CommandRecord::default();
 
         let definition = DefinitionRecord::from(command.clone());
 

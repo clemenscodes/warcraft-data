@@ -1,8 +1,8 @@
+use crate::identity::ObjectIdentity;
+use crate::statistics::UnitStatistics;
 use crate::unit::statistics::error::UnitStatisticsError;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::query::Query;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_statistics::UnitStatistics;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::query::Query;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
 pub struct UnitStatisticsQuery {

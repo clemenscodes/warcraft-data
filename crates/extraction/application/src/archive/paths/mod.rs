@@ -1,6 +1,6 @@
 pub mod path;
 
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use path::ArchivePath;
 use std::vec;
 

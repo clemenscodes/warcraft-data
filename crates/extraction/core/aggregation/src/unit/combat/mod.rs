@@ -1,13 +1,13 @@
 use crate::source::ObjectSource;
 use crate::source::cells::SourceCells;
 use crate::unit::hero::HeroRow;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use extraction_core_record::objects::object::definition::unit::ManaPool;
+use extraction_core_record::objects::object::definition::unit::combat::UnitCombat;
+use extraction_core_record::objects::object::definition::unit::combat::attack::UnitAttack;
+use extraction_core_record::quantity::{Armor, Cooldown, RegenerationRate};
 use extraction_core_rule::thousandths::Thousandths;
-use warcraft_core_quantity::{Armor, Cooldown, RegenerationRate};
-use warcraft_core_unit::{
-    ManaPool, UnitAttack, UnitAttackBlueprint, UnitCombat, UnitCombatBlueprint,
-};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(crate) struct CombatRow<'source> {
@@ -30,7 +30,10 @@ impl CombatRow<'_> {
     fn maybe_mana_pool(&self) -> Option<ManaPool> {
         let mana: u32 = self.cells.parse_quantity(&["realM", "Mana"]);
         let regeneration = u32::from(self.parse_thousandths(&["regenMana"]));
-        let mana_pool = ManaPool::from((mana, RegenerationRate::from(regeneration)));
+        let mana_pool = ManaPool {
+            mana,
+            regeneration: RegenerationRate::from(regeneration),
+        };
         (mana > 0).then_some(mana_pool)
     }
 
@@ -48,7 +51,7 @@ impl CombatRow<'_> {
             .unwrap_or(damage_bonus + dice_count * side_count);
         let has_attack = weapon_count > 0 && (minimum_damage > 0 || maximum_damage > 0);
         let cooldown = u32::from(self.parse_thousandths(&["cool1"]));
-        let blueprint = UnitAttackBlueprint {
+        let attack = UnitAttack {
             minimum_damage: minimum_damage + self.primary_bonus,
             maximum_damage: maximum_damage + self.primary_bonus,
             range: cells.parse_quantity(&["rangeN1"]),
@@ -56,7 +59,7 @@ impl CombatRow<'_> {
             attack_type: cells.parse_kind("atkType1"),
             weapon_type: cells.parse_kind("weapTp1"),
         };
-        has_attack.then(|| UnitAttack::from(blueprint))
+        has_attack.then_some(attack)
     }
 }
 
@@ -75,7 +78,7 @@ impl From<CombatRow<'_>> for UnitCombat {
         let cells = row.cells;
         let regeneration = u32::from(row.parse_thousandths(&["regenHP"]));
         let armor = i32::from(row.parse_thousandths(&["realdef", "def"]));
-        Self::from(UnitCombatBlueprint {
+        Self {
             hit_points: cells.parse_quantity(&["realHP", "HP"]),
             hit_point_regeneration: RegenerationRate::from(regeneration),
             regeneration_type: cells.parse_kind("regenType"),
@@ -83,7 +86,7 @@ impl From<CombatRow<'_>> for UnitCombat {
             defense_type: cells.parse_kind("defType"),
             attack: row.maybe_attack(),
             mana_pool: row.maybe_mana_pool(),
-        })
+        }
     }
 }
 
@@ -91,9 +94,12 @@ impl From<CombatRow<'_>> for UnitCombat {
 mod tests {
     use super::*;
     use crate::source::tests::fixture::game_data_factory;
+    use extraction_core_record::objects::object::definition::unit::combat::DefenseType;
+    use extraction_core_record::objects::object::definition::unit::combat::RegenerationType;
+    use extraction_core_record::objects::object::definition::unit::combat::attack::{
+        AttackType, WeaponType,
+    };
     use extraction_core_rule::game_data::GameData;
-    use warcraft_core_combat::{AttackType, DefenseType, WeaponType};
-    use warcraft_core_unit::RegenerationType;
 
     mod fixture {
         use super::*;
@@ -121,16 +127,19 @@ mod tests {
 
         let combat = fixture::combat_factory(table_text);
 
-        let attack = UnitAttack::from(UnitAttackBlueprint {
+        let attack = UnitAttack {
             minimum_damage: 12,
             maximum_damage: 13,
             range: 90,
             cooldown: Cooldown::from(1350),
             attack_type: AttackType::from("normal"),
             weapon_type: WeaponType::from("normal"),
-        });
-        let mana_pool = ManaPool::from((200, RegenerationRate::from(667)));
-        let expectation = UnitCombat::from(UnitCombatBlueprint {
+        };
+        let mana_pool = ManaPool {
+            mana: 200,
+            regeneration: RegenerationRate::from(667),
+        };
+        let expectation = UnitCombat {
             hit_points: 420,
             hit_point_regeneration: RegenerationRate::from(250),
             regeneration_type: RegenerationType::from("always"),
@@ -138,7 +147,7 @@ mod tests {
             defense_type: DefenseType::from("large"),
             attack: Some(attack),
             mana_pool: Some(mana_pool),
-        });
+        };
         assert_eq!(combat, expectation);
     }
 
@@ -149,8 +158,8 @@ mod tests {
 
         let combat = fixture::combat_factory(table_text);
 
-        let attack = combat.maybe_attack().unwrap();
-        assert_eq!((attack.minimum_damage(), attack.maximum_damage()), (24, 34));
+        let attack = combat.attack.unwrap();
+        assert_eq!((attack.minimum_damage, attack.maximum_damage), (24, 34));
     }
 
     #[test]
@@ -162,7 +171,7 @@ mod tests {
 
         let combats = table_texts.map(fixture::combat_factory);
 
-        let attacks = combats.map(|combat| combat.maybe_attack());
+        let attacks = combats.map(|combat| combat.attack);
         assert_eq!(attacks, [None, None]);
     }
 
@@ -172,6 +181,6 @@ mod tests {
 
         let combat = fixture::row_combat_factory(&game_data);
 
-        assert_eq!(combat, UnitCombat::from(UnitCombatBlueprint::default()));
+        assert_eq!(combat, UnitCombat::default());
     }
 }

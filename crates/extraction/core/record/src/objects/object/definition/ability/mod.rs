@@ -1,9 +1,16 @@
+mod class;
+mod off_state;
+
+use crate::coordinate::Coordinate;
 use crate::identity::RecordIdentity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use warcraft_core_ability::{AbilityClass, MAXIMUM_ABILITY_LEVEL, OffState};
-use warcraft_core_grid::Coordinate;
-use warcraft_core_quantity::{Chance, Cooldown};
+use crate::quantity::{Chance, Cooldown};
+use alloc::string::String;
+pub use class::AbilityClass;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+pub use off_state::OffState;
+
+pub const MAXIMUM_ABILITY_LEVEL: usize = 5;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct AbilityRecord {

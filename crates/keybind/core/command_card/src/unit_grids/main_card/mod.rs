@@ -3,11 +3,11 @@ mod ability_slots;
 use super::card_draft::{CardDraft, CardSlot};
 use super::slot_source::SlotSource;
 use ability_slots::AbilitySlots;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_identity::ObjectIdentity;
 use keybind_core_slot::CommandCard;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_unit::UnitKind;
+use keybind_core_unit::UnitKind;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(crate) struct MainCard {
@@ -22,14 +22,13 @@ impl ValueObject for MainCard {}
 
 impl From<SlotSource<'_>> for MainCard {
     fn from(slot_source: SlotSource<'_>) -> Self {
-        let catalog = slot_source.catalog();
-        let commands = catalog.command_card(slot_source.unit_identity()).iter();
+        let commands = slot_source.definition().commands().iter();
         let command_slots = commands
             .filter_map(|command_identity| slot_source.maybe_command_slot(*command_identity));
         let command_draft = CardDraft::default()
             .insert_slots(command_slots)
             .discard_overflow();
-        let product_draft = match slot_source.definition().resolve_effective_kind() {
+        let product_draft = match slot_source.definition().kind() {
             UnitKind::Structure => Self::insert_products(command_draft, slot_source),
             UnitKind::Hero | UnitKind::Soldier | UnitKind::Worker => command_draft,
         };
@@ -102,7 +101,7 @@ impl MainCard {
 
     fn select_skill_slot(slot_source: SlotSource<'_>) -> Option<CardSlot> {
         let definition = slot_source.definition();
-        match definition.resolve_effective_kind() {
+        match definition.kind() {
             UnitKind::Hero if !definition.hero_abilities().is_empty() => slot_source
                 .catalog()
                 .maybe_skill_command()

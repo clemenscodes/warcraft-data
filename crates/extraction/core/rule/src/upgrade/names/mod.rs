@@ -2,8 +2,10 @@ use crate::archive_path::ArchivePath;
 use crate::entries::Entries;
 use crate::object::group::ObjectGroup;
 use crate::object::group::entries::entry::GroupEntry;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::format;
+use alloc::string::ToString;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_section::assignments::assignment::value::list::ValueList;
 use extraction_core_section::lists::SectionLists;
 use extraction_core_section::text::{HeaderSyntax, SectionedText, SourceText};
@@ -37,6 +39,9 @@ impl GroupEntry for UpgradeNames {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::String;
+    use alloc::vec;
+    use alloc::vec::Vec;
 
     #[test]
     fn a_file_belongs_to_the_race_of_its_prefix_alone() {

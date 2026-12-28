@@ -1,5 +1,5 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use warcraft_core_combat::{AttackType, WeaponType};
 use warcraft_core_quantity::Cooldown;
 

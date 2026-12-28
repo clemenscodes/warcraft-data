@@ -1,16 +1,17 @@
 mod effect;
 
 use crate::hotkey::UpgradeTiers;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use effect::LayoutChange;
 use keybind_core_binding::ability::{AbilityBinding, ButtonBinding};
 use keybind_core_binding::command::CommandBinding;
+use keybind_core_catalog::Catalog;
 use keybind_core_custom_keys::CustomKeys;
+use keybind_core_grid::Coordinate;
 use keybind_core_hotkey::{AbilityIdentity, ButtonRole, Hotkey};
 use keybind_core_layout::GridLayout;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_grid::Coordinate;
 
 const BUTTON_ROLES: [ButtonRole; 3] = [
     ButtonRole::OnButton,
@@ -134,7 +135,8 @@ impl From<GridLayout> for LayoutAssignment {
 mod tests {
     use super::*;
     use crate::position::tests::fixture::custom_keys_factory;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use alloc::string::ToString;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
 
     #[test]
     fn every_button_takes_the_letter_of_its_cell() {

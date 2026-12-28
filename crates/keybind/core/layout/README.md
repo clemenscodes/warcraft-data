@@ -1,7 +1,7 @@
 # keybind_core_layout
 
 The letters of the grid of a command card. `GridLayout` in `lib.rs` is an `Entity` and an
-`AggregateRoot` of `domain_driven_design_core` with the `GridLayoutIdentity`, and has a letter for each
+`AggregateRoot` of `domain_driven_design_application` with the `GridLayoutIdentity`, and has a letter for each
 cell of the grid.
 
 It belongs to the layer of the domain and has the tags `keybind` and `domain`. It declares no port.

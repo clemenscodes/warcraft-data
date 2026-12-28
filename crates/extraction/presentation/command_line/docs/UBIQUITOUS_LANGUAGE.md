@@ -6,6 +6,7 @@
 | Argument | A value the user of the program enters. |
 | Catalog Argument | An argument of the extraction of the catalog. |
 | Compose Line | Write each value on a line of its own. |
+| Document Destination | The destination that writes the catalog as a document. |
 | Extraction Presentation Command Line | The crate extraction_presentation_command_line. |
 | Extractor Argument | An argument of the program. |
 | File Argument | An argument of the extraction of files or images. |

@@ -1,8 +1,8 @@
 use crate::{ColumnError, RowError};
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::fmt;
-use std::num::ParseIntError;
+use core::fmt;
+use core::num::ParseIntError;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum CoordinateError {
@@ -59,6 +59,7 @@ impl core::error::Error for CoordinateError {}
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
 
     #[test]
     fn an_absent_separator_reads_as_the_absence_of_the_comma() {

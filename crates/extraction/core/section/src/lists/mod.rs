@@ -3,9 +3,9 @@ use crate::assignments::assignment::value::Value;
 use crate::assignments::assignment::value::list::ValueList;
 use crate::identity::SectionIdentity;
 use crate::text::SectionedText;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::collections::{BTreeMap, btree_map};
+use alloc::collections::{BTreeMap, btree_map};
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct SectionLists {
@@ -66,6 +66,9 @@ impl IntoIterator for SectionLists {
 mod tests {
     use super::*;
     use crate::text::{HeaderSyntax, SourceText};
+    use alloc::string::String;
+    use alloc::string::ToString;
+    use alloc::vec::Vec;
 
     mod helper {
         use super::*;

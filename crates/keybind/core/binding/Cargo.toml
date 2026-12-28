@@ -13,8 +13,8 @@ workspace = true
 path = "src/lib.rs"
 
 [dependencies]
-domain_driven_design_core.workspace = true
+domain_driven_design_application.workspace = true
+keybind_core_grid.workspace = true
 keybind_core_hotkey.workspace = true
-warcraft_core_grid.workspace = true
-warcraft_core_hotkey.workspace = true
-warcraft_core_identity.workspace = true
+keybind_core_identity.workspace = true
+keybind_core_system_hotkey.workspace = true

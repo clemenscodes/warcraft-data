@@ -7,15 +7,16 @@ mod worker;
 
 use crate::racial_ability::RacialAbilities;
 use crate::source::ObjectSource;
+use alloc::vec::Vec;
 use candidate::AbilityCandidate;
 use candidate::origin::AbilityOrigin;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::identity::RecordIdentity;
 use extraction_core_record::objects::ObjectRecords;
+use extraction_core_record::race::Race;
 use extraction_core_rule::game_data::GameData;
 use extraction_core_rule::race_prefix::RacePrefix;
-use warcraft_core_race::Race;
 use worker::WorkerAbility;
 
 pub(crate) const PURCHASE_ABILITY: &str = "Apit";
@@ -157,6 +158,7 @@ impl From<&GameData> for AbilityObjects {
 mod tests {
     use super::*;
     use crate::source::tests::fixture::game_data_factory;
+    use alloc::string::String;
     use extraction_core_record::objects::object::definition::DefinitionRecord;
 
     #[test]

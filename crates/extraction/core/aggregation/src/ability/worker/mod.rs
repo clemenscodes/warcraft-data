@@ -1,8 +1,8 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use extraction_core_record::objects::object::definition::unit::UnitKind;
+use extraction_core_record::race::Race;
 use extraction_core_rule::game_data::GameData;
-use warcraft_core_race::Race;
-use warcraft_core_unit::UnitKind;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(crate) struct WorkerAbility {
@@ -61,6 +61,7 @@ impl WorkerAbility {
 mod tests {
     use super::*;
     use crate::source::tests::fixture::game_data_factory;
+    use alloc::vec::Vec;
 
     #[test]
     fn a_race_with_a_worker_has_an_ability_of_construction() {

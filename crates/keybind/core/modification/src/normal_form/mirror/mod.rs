@@ -1,11 +1,11 @@
-use domain_driven_design_core::domain::DomainService;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
+use domain_driven_design_application::domain::DomainService;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
 use keybind_core_binding::ability::ButtonBinding;
+use keybind_core_catalog::{Catalog, CommandMirror, MorphMirror};
 use keybind_core_custom_keys::CustomKeys;
+use keybind_core_grid::Coordinate;
 use keybind_core_hotkey::{AbilityIdentity, ButtonRole, Hotkey};
-use warcraft_core_catalog::{Catalog, CommandMirror, MorphMirror};
-use warcraft_core_grid::Coordinate;
-use warcraft_core_identity::ObjectIdentity;
+use keybind_core_identity::ObjectIdentity;
 
 const BUTTON_ROLES: [ButtonRole; 3] = [
     ButtonRole::OnButton,

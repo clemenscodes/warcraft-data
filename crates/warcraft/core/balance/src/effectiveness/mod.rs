@@ -1,5 +1,5 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use warcraft_core_combat::DefenseType;
 use warcraft_core_quantity::Multiplier;
 
@@ -65,8 +65,18 @@ mod tests {
     fn every_defense_type_has_the_multiplier_in_its_position_of_the_table() {
         let expectation = [1, 2, 3, 4, 5, 6, 7, 8].map(Multiplier::from);
         let effectiveness = DamageEffectiveness::from(expectation);
+        let defense_types = [
+            DefenseType::LightArmor,
+            DefenseType::MediumArmor,
+            DefenseType::HeavyArmor,
+            DefenseType::Fortification,
+            DefenseType::NormalArmor,
+            DefenseType::HeroArmor,
+            DefenseType::DivineArmor,
+            DefenseType::Absence,
+        ];
 
-        let multipliers = DefenseType::DEFENSE_TYPES
+        let multipliers = defense_types
             .map(|defense_type| effectiveness.resolve_multiplier(defense_type));
 
         assert_eq!(multipliers, expectation);

@@ -4,12 +4,13 @@ use crate::entries::{Entries, Entry};
 use crate::list_text::ListText;
 use crate::row_cells::RowCells;
 use crate::source_file::SourceFile;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::identity::{IdentityList, RecordIdentity};
+use extraction_core_record::objects::object::definition::item::class::ItemClass;
 use extraction_core_table::Table;
 use extraction_core_table::row::view::RowView;
-use warcraft_core_item::ItemClass;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct ItemProperties {

@@ -1,9 +1,0 @@
-pub mod color;
-pub mod difficulty;
-pub mod game_type;
-pub mod name;
-pub mod occupant;
-pub mod race;
-pub mod result;
-pub mod slot;
-pub mod team;

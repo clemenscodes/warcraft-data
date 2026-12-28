@@ -1,9 +1,10 @@
 mod entry;
 
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::collections::{BTreeMap, btree_map};
+use alloc::string::String;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use entry::Entry;
-use std::collections::{BTreeMap, btree_map};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Entries<EntryType> {
@@ -90,17 +91,18 @@ impl<'entries, EntryType> IntoIterator for &'entries Entries<EntryType> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use warcraft_core_hotkey::{SectionHotkeys, SectionHotkeysBlueprint};
+    use alloc::vec::Vec;
+    use extraction_core_record::section_hotkeys::SectionHotkeys;
 
     mod fixture {
         use super::*;
 
         pub(super) fn hotkey_factory(text: &str) -> SectionHotkeys {
             let hotkey = Some(String::from(text));
-            SectionHotkeys::from(SectionHotkeysBlueprint {
+            SectionHotkeys {
                 hotkey,
-                ..SectionHotkeysBlueprint::default()
-            })
+                ..SectionHotkeys::default()
+            }
         }
 
         pub(super) fn entries_factory(texts: &[(&str, &str)]) -> Entries<SectionHotkeys> {

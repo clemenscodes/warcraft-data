@@ -1,7 +1,7 @@
 # keybind_core_collision
 
 The reports of the collisions of a file. `UnitCollisionReport` is a `ReadModel` of
-`domain_driven_design_core` with the collisions of every unit on its own grids: several slots in one cell,
+`domain_driven_design_application` with the collisions of every unit on its own grids: several slots in one cell,
 and several slots with one letter. `CrossUnitCollisionReport` contains the collisions of slots that several
 units share, one `PositionGroup` for each set of units such slots connect. `CollisionSummary` counts both.
 

@@ -7,17 +7,19 @@ mod uprooted_form;
 
 use crate::command_grid::CommandGrid;
 use crate::grid_role::GridRole;
+use alloc::vec;
+use alloc::vec::Vec;
 use build_menu::BuildMenu;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
+use keybind_core_catalog::Catalog;
+use keybind_core_identity::ObjectIdentity;
 use keybind_core_slot::CommandCard;
+use keybind_core_unit::UnitKind;
 use main_card::MainCard;
 use skill_tree::SkillTree;
 use slot_source::SlotSource;
 use uprooted_form::UprootedForm;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_unit::UnitKind;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct UnitGrids {
@@ -57,7 +59,7 @@ impl From<SlotSource<'_>> for UnitGrids {
         let main_card = MainCard::from(slot_source);
         let main_grid = CommandGrid::from((GridRole::MainCommand, CommandCard::from(main_card)));
         let definition = slot_source.definition();
-        let submenu = match definition.resolve_effective_kind() {
+        let submenu = match definition.kind() {
             UnitKind::Hero if !definition.hero_abilities().is_empty() => {
                 let skill_tree = SkillTree::from(slot_source);
                 Some((GridRole::HeroSkillTree, CommandCard::from(skill_tree)))
@@ -105,12 +107,13 @@ mod tests {
         ability_factory, coordinate_factory, object_catalog_factory, structure_catalog_factory,
         unit_factory,
     };
+    use keybind_core_catalog::tests::fixture::catalog_factory;
     use keybind_core_slot::SlotIdentity;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
-    use warcraft_core_unit::UnitBlueprint;
+    use keybind_core_unit::UnitBlueprint;
 
     mod helper {
         use super::{CommandCard, GridRole, ObjectIdentity, SlotIdentity, UnitGrids};
+        use alloc::vec::Vec;
 
         pub(super) fn slot_texts(unit_grids: &UnitGrids, grid_role: GridRole) -> Vec<&'static str> {
             let slot_identities = unit_grids

@@ -1,11 +1,11 @@
 #[cfg(test)]
 mod tests {
     use crate::game_template::tests::fixture::{custom_keys_factory, game_factory};
-    use keybind_core_collision::cross_unit_report::CrossUnitCollisionReport;
-    use keybind_core_collision::unit_report::UnitCollisionReport;
-    use keybind_core_command_card::GridRole;
-    use keybind_core_layout::GridLayout;
-    use warcraft_core_identity::ObjectIdentity;
+    use keybind_application::collision::cross_unit_report::CrossUnitCollisionReport;
+    use keybind_application::collision::unit_report::UnitCollisionReport;
+    use keybind_application::command_card::GridRole;
+    use keybind_application::identity::ObjectIdentity;
+    use keybind_application::layout::GridLayout;
 
     const CROSS_UNIT_COLLISION_REPORT: &str = include_str!(
         "../../../tests/assets/fixtures/default/cross_unit_collisions.txt"

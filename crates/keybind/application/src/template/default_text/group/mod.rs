@@ -1,5 +1,5 @@
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use warcraft_core_object::ObjectDefinition;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use keybind_core_object::ObjectDefinition;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(super) enum SectionGroup {
@@ -19,7 +19,7 @@ impl From<&ObjectDefinition> for SectionGroup {
             ObjectDefinition::Command { .. } => Self::Commands,
             ObjectDefinition::Ability { .. } => Self::Abilities,
             ObjectDefinition::Unit { .. } => Self::Units,
-            ObjectDefinition::Upgrade { .. } | ObjectDefinition::Item { .. } => Self::Products,
+            ObjectDefinition::Upgrade { .. } | ObjectDefinition::Item => Self::Products,
         }
     }
 }

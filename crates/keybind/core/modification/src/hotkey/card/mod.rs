@@ -1,13 +1,13 @@
 use crate::hotkey::HotkeyConflict;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_catalog::Catalog;
 use keybind_core_command_card::SlotName;
 use keybind_core_custom_keys::CustomKeys;
 use keybind_core_hotkey::HotkeyToken;
+use keybind_core_identity::ObjectIdentity;
 use keybind_core_layout::GridLayout;
 use keybind_core_slot::{CardContext, SlotIdentity};
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
 pub struct CardHotkeys {
@@ -57,8 +57,10 @@ impl From<(GridLayout, CardContext)> for CardHotkeys {
 mod tests {
     use super::*;
     use crate::position::tests::fixture::custom_keys_factory;
+    use alloc::string::String;
+    use alloc::string::ToString;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
     use keybind_core_slot::tests::fixture::ability_factory;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
 
     const TEXT: &str = "\
 [AHds]

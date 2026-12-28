@@ -9,7 +9,8 @@ every keyboard. A read never fails. The crate reaches no file system and builds 
 It belongs to the layer of the infrastructure and has the tags `keybind` and `infrastructure`. Its
 tests are pure unit tests, run by
 `cargo nextest run --profile debug -p keybind_infrastructure_template_catalog_memory`. They also check
-the cores of `keybind` against the complete data of the game: the command cards, the collisions, the
+`keybind_application` against the complete data of the game, which
+`keybind_infrastructure_game_source_warcraft` translates: the command cards, the collisions, the
 conflicts and the resolution of the default template. The texts in `tests/assets/fixtures` are the
 expected results.
 

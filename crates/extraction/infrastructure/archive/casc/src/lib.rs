@@ -1,9 +1,9 @@
 mod error;
 
 use casclib::{CascError, FileEntry, Storage};
-use domain_driven_design_core::adapter::Adapter;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use domain_driven_design_core::port::{DrivenPort, Port};
+use domain_driven_design_application::adapter::Adapter;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::port::{DrivenPort, Port};
 use extraction_application::archive;
 use extraction_application::archive::paths::ArchivePaths;
 use extraction_application::archive::paths::path::ArchivePath;

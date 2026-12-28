@@ -1,4 +1,4 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
+use domain_driven_design_application::layer::{DomainLayer, Layer};
 
 const EVASION_CEILING: f32 = 0.95;
 

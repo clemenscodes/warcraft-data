@@ -1,9 +1,13 @@
-use domain_driven_design_core::identifier::Identifier;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::cmp::Ordering;
-use std::fmt;
-use std::hash::{Hash, Hasher};
+#![no_std]
+
+extern crate alloc;
+
+use core::cmp::Ordering;
+use core::fmt;
+use core::hash::{Hash, Hasher};
+use domain_driven_design_application::identifier::Identifier;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 const HASH_TERMINATOR: u8 = 0xFF;
 
@@ -79,7 +83,11 @@ impl fmt::Display for ObjectIdentity {
 
 #[cfg(test)]
 mod tests {
+    extern crate std;
+
     use super::*;
+    use alloc::string::String;
+    use alloc::string::ToString;
     use std::collections::HashSet;
 
     #[test]

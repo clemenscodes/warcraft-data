@@ -18,6 +18,8 @@
 | Discard Overflow | To return a draft without its overflow. |
 | Expanded Card | A command card with one more slot. |
 | Grid Role | What a grid shows of its unit. |
+| Group | The bindings of one unit in an overview, and the module of it. |
+| Has Button | Whether the game shows a button for an ability. |
 | Has Host Morph | Whether an ability turns its caster into the unit that already has it. |
 | Has Single Level | Whether a hero has an ability of one level, which has no button. |
 | Has Surface Button | Whether an ability has its button above the ground alone. |
@@ -56,6 +58,7 @@
 | Slot Source | A unit of a catalog from which its slots are read. |
 | Submenu | The card of a unit below its main card, with its role. |
 | Subordinate Grid | The grid of the submenu of a unit. |
+| Suffix | What follows the prefix in the identity of a command. |
 | Trained Draft | The draft of a card with the slots of the trained units. |
 | Trained Slot | The slot of a trained unit. |
 | Unit Grids | The grids of one unit. |

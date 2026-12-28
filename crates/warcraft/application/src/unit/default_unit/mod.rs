@@ -1,11 +1,11 @@
 mod query;
 
+use crate::catalog::Catalog;
 use crate::unit::filter::{UnitFilter, UnitFilterBlueprint};
 use crate::unit::listing::{UnitEntry, UnitListing};
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 pub use query::DefaultUnitQuery;
-use warcraft_core_catalog::Catalog;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
 pub struct DefaultUnit {
@@ -37,9 +37,9 @@ impl DefaultUnit {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::catalog::tests::fixture::catalog_factory;
+    use crate::race::Race;
     use crate::unit::filter::mode_selection::ModeSelection;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
-    use warcraft_core_race::Race;
 
     #[test]
     fn every_race_has_a_default_unit() {

@@ -3,14 +3,17 @@ mod label;
 use crate::icon_path::IconPath;
 use crate::object::ObjectDraft;
 use crate::source::ObjectSource;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::format;
+use alloc::string::String;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::objects::ObjectRecords;
 use extraction_core_record::objects::object::definition::DefinitionRecord;
+use extraction_core_record::objects::object::definition::command::CommandRecord;
 use extraction_core_rule::command_button::CommandButton;
 use extraction_core_rule::game_data::GameData;
 use label::ButtonLabel;
-use warcraft_core_command::{CommandBlueprint, CommandDefinition};
 
 const ICON_PREFIX: &str = "Command";
 const STRUCTURE_ICON: &str = "basicstruct";
@@ -67,11 +70,11 @@ impl CommandObjects {
     ) -> ObjectDraft<'source> {
         let label = ButtonLabel::from(source.identity_text);
         let ubertip = button.ubertip.as_deref();
-        let command = CommandDefinition::from(CommandBlueprint {
+        let command = CommandRecord {
             default_button_position: button.position,
             tip: button.tip.clone(),
             ubertip: ubertip.map(|ubertip| source.resolve_text(ubertip)),
-        });
+        };
         ObjectDraft {
             source,
             names: Vec::from([String::from(label)]),
@@ -168,11 +171,11 @@ mod tests {
         let identity = RecordIdentity::from("CmdMove");
         let record = records.maybe_object(&identity).unwrap();
         let buttons = &game_data.command_buttons;
-        let command = CommandDefinition::from(CommandBlueprint {
+        let command = CommandRecord {
             default_button_position: buttons.maybe_entry("CmdMove").unwrap().position,
             tip: Some(String::from("Move")),
             ubertip: Some(String::from("Moves 270.")),
-        });
+        };
         assert_eq!(record.definition, DefinitionRecord::from(command));
         assert_eq!(record.names, ["Move"]);
     }

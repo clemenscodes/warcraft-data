@@ -1,12 +1,17 @@
+#![no_std]
+
+extern crate alloc;
+
 pub mod blizzard_picture;
 pub mod color_space;
 pub mod size;
 
 mod error;
 
+use alloc::vec::Vec;
 use color_space::ColorSpace;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use size::ImageSize;
 
 pub use error::ImageError;
@@ -65,11 +70,14 @@ impl TryFrom<(ImageSize, ColorSpace, Vec<u8>)> for Image {
 pub mod tests {
     #[cfg(test)]
     use super::*;
+    #[cfg(test)]
+    use alloc::vec;
 
     pub mod fixture {
         use crate::Image;
         use crate::color_space::ColorSpace;
         use crate::size::ImageSize;
+        use alloc::vec;
 
         pub fn image_factory() -> Image {
             let size = ImageSize::from((2, 1));

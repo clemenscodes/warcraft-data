@@ -14,5 +14,5 @@ path = "src/lib.rs"
 
 [dependencies]
 casclib.workspace = true
-domain_driven_design_core.workspace = true
+domain_driven_design_application.workspace = true
 extraction_application.workspace = true

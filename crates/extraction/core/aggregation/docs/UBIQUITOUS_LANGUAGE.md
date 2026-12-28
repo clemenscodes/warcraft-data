@@ -42,7 +42,9 @@
 | Format Decimal | Write a number with at most two decimal digits. |
 | Format Integer | Write a number without decimal digits. |
 | Format Text | The name of the format in a placeholder. |
+| Fraction Limit | The quantity from which a float has no fraction. |
 | Group Slot | Collect the abilities of each slot. |
+| Half | One half with the sign of a quantity. |
 | Has Attack | Whether a unit has a weapon that causes damage. |
 | Has File Ability | Whether a file and not the engine alone contributes an ability. |
 | Has Morph | Whether an ability turns another unit into the unit. |
@@ -70,6 +72,7 @@
 | List Unit Ability | List the abilities of every unit. |
 | Lists Ability | Whether a unit lists an ability. |
 | Mana Bonus | The mana a hero has for each point of intelligence. |
+| Maybe Attack | The attack of a unit, where it has one. |
 | Maybe Attribute | The attributes of a hero, where a unit has all of them. |
 | Maybe Base Ability | The ability another one is based on, where there is one. |
 | Maybe Button | The button of a talent, where it has an icon and a position. |
@@ -94,6 +97,7 @@
 | Maybe Ubertip | The long tooltip of an object, where a file states one. |
 | Maybe Unit Name | The name of the unit with the identity of an ability, where there is one. |
 | Name Group | A group of files that may name an object. |
+| Nearest Integer | The integer nearest to a quantity, and the one farther from zero for a half. |
 | Object Draft | What a kind of object decides about its record. |
 | Object Source | The game data and the identity of one object. |
 | Omit Base Ability | Leave out an ability another one is based on at the same position. |

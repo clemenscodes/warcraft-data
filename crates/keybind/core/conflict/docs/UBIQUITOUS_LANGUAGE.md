@@ -21,6 +21,7 @@
 | Cause | The cause of a group of an assignment. |
 | Cell Fight | The contest of the slots in a cell. |
 | Cell Gap | A cell that is empty on the card of a carrier. |
+| Cell Role | The role of the grid a cell belongs to. |
 | Collision | Two neighbors at the same coordinate. |
 | Column Distance | The count of the columns between two cells. |
 | Compare Anchors | To compare the importance of two nodes for a cell. |
@@ -50,6 +51,7 @@
 | Gap Card | A card with a gap at a cell. |
 | Gap Carrier | The carrier of a card with a gap. |
 | Gap Pull | The move of a slot to the left into a gap. |
+| Graph | The nodes of a catalog and the cards that connect them. |
 | Grid | A grid of a unit. |
 | Grid Cell | A cell of the grids of a role. |
 | Group | A group of an assignment, and the module of it. |

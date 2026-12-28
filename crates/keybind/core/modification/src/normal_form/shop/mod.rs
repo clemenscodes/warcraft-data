@@ -1,12 +1,13 @@
-use domain_driven_design_core::domain::DomainService;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
+use alloc::collections::BTreeSet;
+use alloc::vec::Vec;
+use domain_driven_design_application::domain::DomainService;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use keybind_core_catalog::Catalog;
 use keybind_core_custom_keys::CustomKeys;
+use keybind_core_grid::Coordinate;
 use keybind_core_hotkey::{AbilityIdentity, ButtonRole};
 use keybind_core_layout::GridLayout;
-use std::collections::BTreeSet;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_grid::Coordinate;
-use warcraft_core_unit::UnitDefinition;
+use keybind_core_unit::UnitDefinition;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
 pub(crate) struct ShopPositions;

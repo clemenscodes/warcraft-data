@@ -3,13 +3,14 @@ mod values;
 use crate::Rule;
 use crate::archive_path::ArchivePath;
 use crate::source_file::SourceFile;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use values::ConstantValues;
-use warcraft_core_balance::{
-    AgilityBonuses, DamageMatrix, DamageMatrixBlueprint, GameplayConstants,
-    GameplayConstantsBlueprint, IntelligenceBonuses, StrengthBonuses,
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use extraction_core_record::gameplay_constants::GameplayConstants;
+use extraction_core_record::gameplay_constants::bonuses::{
+    AgilityBonuses, IntelligenceBonuses, StrengthBonuses,
 };
+use extraction_core_record::gameplay_constants::damage_matrix::DamageMatrix;
+use values::ConstantValues;
 
 const STRENGTH_ATTACK_KEY: &str = "StrAttackBonus";
 const STRENGTH_HIT_POINT_KEY: &str = "StrHitPointBonus";
@@ -69,53 +70,53 @@ impl ConstantsFile {
     }
 
     fn resolve_strength(&self, values: &ConstantValues) -> StrengthBonuses {
-        let bonuses = self.constants().strength_bonuses();
+        let bonuses = self.constants().strength_bonuses;
         let attack_bonus = values.maybe_multiplier(STRENGTH_ATTACK_KEY);
         let hit_point_bonus = values.maybe_count(STRENGTH_HIT_POINT_KEY);
         let regeneration_bonus = values.maybe_multiplier(STRENGTH_REGENERATION_KEY);
-        StrengthBonuses::from((
-            attack_bonus.unwrap_or(bonuses.attack_bonus()),
-            hit_point_bonus.unwrap_or(bonuses.hit_point_bonus()),
-            regeneration_bonus.unwrap_or(bonuses.regeneration_bonus()),
-        ))
+        StrengthBonuses {
+            attack_bonus: attack_bonus.unwrap_or(bonuses.attack_bonus),
+            hit_point_bonus: hit_point_bonus.unwrap_or(bonuses.hit_point_bonus),
+            regeneration_bonus: regeneration_bonus.unwrap_or(bonuses.regeneration_bonus),
+        }
     }
 
     fn resolve_intelligence(&self, values: &ConstantValues) -> IntelligenceBonuses {
-        let bonuses = self.constants().intelligence_bonuses();
+        let bonuses = self.constants().intelligence_bonuses;
         let mana_bonus = values.maybe_count(INTELLIGENCE_MANA_KEY);
         let regeneration_bonus = values.maybe_multiplier(INTELLIGENCE_REGENERATION_KEY);
-        IntelligenceBonuses::from((
-            mana_bonus.unwrap_or(bonuses.mana_bonus()),
-            regeneration_bonus.unwrap_or(bonuses.regeneration_bonus()),
-        ))
+        IntelligenceBonuses {
+            mana_bonus: mana_bonus.unwrap_or(bonuses.mana_bonus),
+            regeneration_bonus: regeneration_bonus.unwrap_or(bonuses.regeneration_bonus),
+        }
     }
 
     fn resolve_agility(&self, values: &ConstantValues) -> AgilityBonuses {
-        let bonuses = self.constants().agility_bonuses();
+        let bonuses = self.constants().agility_bonuses;
         let defense_bonus = values.maybe_multiplier(AGILITY_DEFENSE_KEY);
         let attack_speed_bonus = values.maybe_multiplier(AGILITY_ATTACK_SPEED_KEY);
-        AgilityBonuses::from((
-            defense_bonus.unwrap_or(bonuses.defense_bonus()),
-            attack_speed_bonus.unwrap_or(bonuses.attack_speed_bonus()),
-        ))
+        AgilityBonuses {
+            defense_bonus: defense_bonus.unwrap_or(bonuses.defense_bonus),
+            attack_speed_bonus: attack_speed_bonus.unwrap_or(bonuses.attack_speed_bonus),
+        }
     }
 
     fn resolve_matrix(&self, values: &ConstantValues) -> DamageMatrix {
-        let matrix = self.constants().damage_matrix();
+        let matrix = self.constants().damage_matrix;
         let resolve_attack = |key_text: &str, standard_effectiveness| {
             values
                 .maybe_effectiveness(key_text)
                 .unwrap_or(standard_effectiveness)
         };
-        DamageMatrix::from(DamageMatrixBlueprint {
-            normal_attack: resolve_attack(NORMAL_ATTACK_KEY, matrix.normal_attack()),
-            pierce_attack: resolve_attack(PIERCE_ATTACK_KEY, matrix.pierce_attack()),
-            siege_attack: resolve_attack(SIEGE_ATTACK_KEY, matrix.siege_attack()),
-            magic_attack: resolve_attack(MAGIC_ATTACK_KEY, matrix.magic_attack()),
-            chaos_attack: resolve_attack(CHAOS_ATTACK_KEY, matrix.chaos_attack()),
-            spell_attack: resolve_attack(SPELL_ATTACK_KEY, matrix.spell_attack()),
-            hero_attack: resolve_attack(HERO_ATTACK_KEY, matrix.hero_attack()),
-        })
+        DamageMatrix {
+            normal_attack: resolve_attack(NORMAL_ATTACK_KEY, matrix.normal_attack),
+            pierce_attack: resolve_attack(PIERCE_ATTACK_KEY, matrix.pierce_attack),
+            siege_attack: resolve_attack(SIEGE_ATTACK_KEY, matrix.siege_attack),
+            magic_attack: resolve_attack(MAGIC_ATTACK_KEY, matrix.magic_attack),
+            chaos_attack: resolve_attack(CHAOS_ATTACK_KEY, matrix.chaos_attack),
+            spell_attack: resolve_attack(SPELL_ATTACK_KEY, matrix.spell_attack),
+            hero_attack: resolve_attack(HERO_ATTACK_KEY, matrix.hero_attack),
+        }
     }
 }
 
@@ -135,14 +136,14 @@ impl Rule for ConstantsFile {
                 .into_iter()
                 .any(|key_text| values.has_multiplier(key_text));
         let maximum_hero_level = values.maybe_count(MAXIMUM_HERO_LEVEL_KEY);
-        let constants = GameplayConstants::from(GameplayConstantsBlueprint {
+        let constants = GameplayConstants {
             strength_bonuses: standard.resolve_strength(&values),
             intelligence_bonuses: standard.resolve_intelligence(&values),
             agility_bonuses: standard.resolve_agility(&values),
             maximum_hero_level: maximum_hero_level
-                .unwrap_or(standard.constants().maximum_hero_level()),
+                .unwrap_or(standard.constants().maximum_hero_level),
             damage_matrix: standard.resolve_matrix(&values),
-        });
+        };
         Self {
             constants: has_constants.then_some(constants),
         }
@@ -159,8 +160,9 @@ impl Rule for ConstantsFile {
 mod tests {
     use super::*;
     use crate::source_file::tests::fixture::source_file_factory;
-    use warcraft_core_balance::DamageEffectiveness;
-    use warcraft_core_quantity::Multiplier;
+    use alloc::format;
+    use extraction_core_record::gameplay_constants::damage_matrix::DamageEffectiveness;
+    use extraction_core_record::quantity::Multiplier;
 
     mod fixture {
         use super::*;
@@ -174,7 +176,9 @@ mod tests {
         }
 
         pub(super) fn effectiveness_factory(thousandths: [u32; 8]) -> DamageEffectiveness {
-            DamageEffectiveness::from(thousandths.map(Multiplier::from))
+            DamageEffectiveness {
+                multipliers: thousandths.map(Multiplier::from),
+            }
         }
     }
 
@@ -249,7 +253,7 @@ mod tests {
         let result_file = base_file.merge_file(constants_file).merge_file(empty_file);
 
         assert!(result_file.has_constants());
-        assert_eq!(result_file.constants().maximum_hero_level(), 15);
+        assert_eq!(result_file.constants().maximum_hero_level, 15);
     }
 
     #[test]
@@ -277,13 +281,23 @@ mod tests {
             defense_bonus,
             attack_speed_bonus,
         ] = multipliers;
-        let expectation = GameplayConstants::from(GameplayConstantsBlueprint {
-            strength_bonuses: StrengthBonuses::from((attack_bonus, 30, regeneration_bonus)),
-            intelligence_bonuses: IntelligenceBonuses::from((16, mana_regeneration_bonus)),
-            agility_bonuses: AgilityBonuses::from((defense_bonus, attack_speed_bonus)),
+        let expectation = GameplayConstants {
+            strength_bonuses: StrengthBonuses {
+                attack_bonus,
+                hit_point_bonus: 30,
+                regeneration_bonus,
+            },
+            intelligence_bonuses: IntelligenceBonuses {
+                mana_bonus: 16,
+                regeneration_bonus: mana_regeneration_bonus,
+            },
+            agility_bonuses: AgilityBonuses {
+                defense_bonus,
+                attack_speed_bonus,
+            },
             maximum_hero_level: 12,
-            damage_matrix: GameplayConstants::default().damage_matrix(),
-        });
+            damage_matrix: GameplayConstants::default().damage_matrix,
+        };
         assert_eq!(constants, expectation);
     }
 
@@ -295,7 +309,7 @@ mod tests {
 
         let constants = fixture::constants_factory(text);
 
-        let expectation = DamageMatrix::from(DamageMatrixBlueprint {
+        let expectation = DamageMatrix {
             normal_attack: fixture::effectiveness_factory([
                 1000, 2000, 3000, 4000, 5000, 6000, 7000, 8000,
             ]),
@@ -315,7 +329,7 @@ mod tests {
             hero_attack: fixture::effectiveness_factory([
                 8000, 1000, 1000, 1000, 1000, 1000, 1000, 1000,
             ]),
-        });
-        assert_eq!(constants.damage_matrix(), expectation);
+        };
+        assert_eq!(constants.damage_matrix, expectation);
     }
 }

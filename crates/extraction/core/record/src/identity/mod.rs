@@ -1,12 +1,13 @@
 mod list;
 
-use domain_driven_design_core::identifier::Identifier;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use core::cmp::Ordering;
+use core::fmt;
+use core::hash::{Hash, Hasher};
+use domain_driven_design_application::identifier::Identifier;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use list::IdentityList;
-use std::cmp::Ordering;
-use std::fmt;
-use std::hash::{Hash, Hasher};
 
 #[derive(Clone, Debug, Default)]
 pub struct RecordIdentity {
@@ -31,6 +32,12 @@ impl From<&str> for RecordIdentity {
     fn from(text: &str) -> Self {
         let text = String::from(text);
         Self { text }
+    }
+}
+
+impl From<RecordIdentity> for String {
+    fn from(identity: RecordIdentity) -> Self {
+        identity.text
     }
 }
 
@@ -74,8 +81,13 @@ impl fmt::Display for RecordIdentity {
 
 #[cfg(test)]
 mod tests {
+    extern crate std;
+
     use super::*;
-    use std::collections::{BTreeSet, HashSet};
+    use alloc::collections::BTreeSet;
+    use alloc::string::ToString;
+    use alloc::vec::Vec;
+    use std::collections::HashSet;
 
     #[test]
     fn an_identity_yields_its_text_in_its_own_case() {
@@ -85,6 +97,7 @@ mod tests {
 
         assert_eq!(identity.text(), "AHbz");
         assert_eq!(identity.to_string(), "AHbz");
+        assert_eq!(String::from(identity), "AHbz");
     }
 
     #[test]

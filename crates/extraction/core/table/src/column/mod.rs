@@ -1,10 +1,11 @@
 pub mod key;
 
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::collections::BTreeMap;
+use alloc::collections::btree_map;
+use alloc::string::String;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use key::ColumnKey;
-use std::collections::BTreeMap;
-use std::collections::btree_map;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct Columns {
@@ -63,6 +64,7 @@ impl<'name> IntoIterator for &'name Columns {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::vec::Vec;
 
     mod fixture {
         use super::*;

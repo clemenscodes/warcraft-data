@@ -1,4 +1,4 @@
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use std::ffi::OsStr;
 use std::fmt;
 use std::path::Path;

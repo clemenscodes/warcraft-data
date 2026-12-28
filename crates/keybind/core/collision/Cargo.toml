@@ -13,19 +13,19 @@ workspace = true
 path = "src/lib.rs"
 
 [dependencies]
-domain_driven_design_core.workspace = true
+domain_driven_design_application.workspace = true
+keybind_core_catalog.workspace = true
 keybind_core_command_card.workspace = true
 keybind_core_custom_keys.workspace = true
+keybind_core_grid.workspace = true
 keybind_core_hotkey.workspace = true
+keybind_core_identity.workspace = true
+keybind_core_key.workspace = true
 keybind_core_layout.workspace = true
+keybind_core_object.workspace = true
 keybind_core_slot.workspace = true
-warcraft_core_catalog.workspace = true
-warcraft_core_grid.workspace = true
-warcraft_core_identity.workspace = true
-warcraft_core_key.workspace = true
-warcraft_core_object.workspace = true
 
 [dev-dependencies]
-warcraft_core_ability.workspace = true
-warcraft_core_catalog = { workspace = true, features = ["fixture"] }
-warcraft_core_unit.workspace = true
+keybind_core_ability.workspace = true
+keybind_core_catalog = { workspace = true, features = ["fixture"] }
+keybind_core_unit.workspace = true

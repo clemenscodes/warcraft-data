@@ -1,12 +1,14 @@
 use crate::source::ObjectSource;
 use crate::source::cells::SourceCells;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use extraction_core_rule::thousandths::Thousandths;
-use warcraft_core_quantity::{GrowthRate, RegenerationRate};
-use warcraft_core_unit::{
-    AttributeBase, AttributeGrowth, HeroAttributes, ManaPool, PrimaryAttribute,
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use extraction_core_record::objects::object::definition::unit::ManaPool;
+use extraction_core_record::objects::object::definition::unit::hero::primary_attribute::PrimaryAttribute;
+use extraction_core_record::objects::object::definition::unit::hero::{
+    AttributeBase, AttributeGrowth, HeroAttributes,
 };
+use extraction_core_record::quantity::{GrowthRate, RegenerationRate};
+use extraction_core_rule::thousandths::Thousandths;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(crate) struct HeroRow<'source> {
@@ -28,24 +30,37 @@ impl HeroRow<'_> {
         let primary_attribute = self.maybe_primary_attribute()?;
         let mana = intelligence * self.mana_bonus;
         let regeneration = RegenerationRate::from(self.parse_thousandths("regenMana"));
-        let mana_pool = ManaPool::from((mana, regeneration));
-        let base = AttributeBase::from((strength, agility, intelligence));
+        let mana_pool = ManaPool { mana, regeneration };
+        let base = AttributeBase {
+            strength,
+            agility,
+            intelligence,
+        };
         let [strength_growth, agility_growth, intelligence_growth] = [
             "STRplus", "AGIplus", "INTplus",
         ]
         .map(|column_name| GrowthRate::from(self.parse_thousandths(column_name)));
-        let growth = AttributeGrowth::from((strength_growth, agility_growth, intelligence_growth));
-        let attributes = HeroAttributes::from((mana_pool, base, growth, primary_attribute));
+        let growth = AttributeGrowth {
+            strength: strength_growth,
+            agility: agility_growth,
+            intelligence: intelligence_growth,
+        };
+        let attributes = HeroAttributes {
+            mana_pool,
+            base,
+            growth,
+            primary_attribute,
+        };
         Some(attributes)
     }
 
     pub(crate) fn compute_primary_bonus(&self) -> u32 {
         self.maybe_attributes().map_or(0, |attributes| {
-            let base = attributes.base();
-            match attributes.primary_attribute() {
-                PrimaryAttribute::Strength => base.strength(),
-                PrimaryAttribute::Agility => base.agility(),
-                PrimaryAttribute::Intelligence => base.intelligence(),
+            let base = attributes.base;
+            match attributes.primary_attribute {
+                PrimaryAttribute::Strength => base.strength,
+                PrimaryAttribute::Agility => base.agility,
+                PrimaryAttribute::Intelligence => base.intelligence,
             }
         })
     }
@@ -73,7 +88,7 @@ impl<'source> From<ObjectSource<'source>> for HeroRow<'source> {
         let constants = source.game_data.constants_file.constants();
         Self {
             cells: source.cells(),
-            mana_bonus: constants.intelligence_bonuses().mana_bonus(),
+            mana_bonus: constants.intelligence_bonuses.mana_bonus,
         }
     }
 }
@@ -82,6 +97,7 @@ impl<'source> From<ObjectSource<'source>> for HeroRow<'source> {
 mod tests {
     use super::*;
     use crate::source::tests::fixture::game_data_factory;
+    use alloc::format;
 
     mod fixture {
         use super::*;
@@ -108,17 +124,28 @@ mod tests {
 
         let (attributes, _) = fixture::hero_results_factory(row_text);
 
-        let mana_pool = ManaPool::from((255, RegenerationRate::from(10)));
-        let base = AttributeBase::from((22, 13, 17));
+        let mana_pool = ManaPool {
+            mana: 255,
+            regeneration: RegenerationRate::from(10),
+        };
+        let base = AttributeBase {
+            strength: 22,
+            agility: 13,
+            intelligence: 17,
+        };
         let [strength_growth, agility_growth, intelligence_growth] = [2700, 1500, 1800]
             .map(GrowthRate::from);
-        let growth = AttributeGrowth::from((strength_growth, agility_growth, intelligence_growth));
-        let expectation = HeroAttributes::from((
+        let growth = AttributeGrowth {
+            strength: strength_growth,
+            agility: agility_growth,
+            intelligence: intelligence_growth,
+        };
+        let expectation = HeroAttributes {
             mana_pool,
             base,
             growth,
-            PrimaryAttribute::Strength,
-        ));
+            primary_attribute: PrimaryAttribute::Strength,
+        };
         assert_eq!(attributes, Some(expectation));
     }
 

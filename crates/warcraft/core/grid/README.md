@@ -2,7 +2,7 @@
 
 The coordinates of the buttons on a command card, whose grid has four columns and three rows.
 `Coordinate` in `lib.rs` consists of a `Column` and a `Row`, and each of them is a `ValueObject` of
-`domain_driven_design_core`.
+`domain_driven_design_application`.
 
 It belongs to the layer of the domain and has the tags `warcraft` and `domain`. It declares no port.
 Its tests are pure unit tests, run by `cargo nextest run --profile debug -p warcraft_core_grid`.

@@ -1,0 +1,10 @@
+$schema: '../../../../../../.moon/cache/schemas/project.json'
+
+id: 'warcraft_infrastructure_catalog_source_json'
+language: 'rust'
+stack: 'systems'
+layer: 'library'
+tags: ['crate', 'warcraft', 'infrastructure']
+
+dependsOn:
+  - 'warcraft_application'

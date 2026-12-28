@@ -1,5 +1,5 @@
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use extraction_core_image::size::ImageSize;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use extraction_application::image::size::ImageSize;
 
 const EDGE_PIXEL_COUNT: usize = 4;
 const PIXEL_BYTE_COUNT: usize = 4;

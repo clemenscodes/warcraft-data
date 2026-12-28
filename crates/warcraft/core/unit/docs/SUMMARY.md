@@ -16,7 +16,6 @@
   - [The base of the attributes](./hero/base/README.md)
   - [The growth of the attributes](./hero/growth/README.md)
 - [The primary attribute](./primary_attribute/README.md)
-  - [The error of a primary attribute](./primary_attribute/error/README.md)
 - [The kind](./kind/README.md)
 - [The mana pool](./mana_pool/README.md)
 - [The mode](./mode/README.md)

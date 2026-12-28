@@ -8,16 +8,17 @@ use crate::content::FileContent;
 use crate::error::ExtractionError;
 use crate::file_destination::FileDestination;
 use crate::file_destination::path::DestinationPath;
+use crate::image::Image;
+use crate::image::blizzard_picture::BlizzardPictureError;
 use crate::image::decoder::ImageDecoder;
 use crate::image::encoder::ImageEncoder;
 use crate::image::format::ImageFormat;
 use crate::selection::Selection;
 use crate::selection::targets::target::{Representation, Target};
 use composition::ExtractorComposition;
-use domain_driven_design_core::application_service::ApplicationService;
-use domain_driven_design_core::command::SynchronousCommandHandler;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use extraction_core_image::Image;
+use domain_driven_design_application::application_service::ApplicationService;
+use domain_driven_design_application::command::SynchronousCommandHandler;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use extraction_core_image::blizzard_picture::BlizzardPicture;
 use file_extraction::FileExtraction;
 use report::ExtractionReport;
@@ -145,8 +146,12 @@ impl<Composition: ExtractorComposition> Extractor<Composition> {
     ) -> Result<Image, DecodeError<CompositionImageDecoderError<Composition>>> {
         match image_format {
             ImageFormat::BlizzardPicture => BlizzardPicture::try_from(content.bytes())
+                .map(extraction_core_image::Image::from)
                 .map(Image::from)
-                .map_err(|error| DecodeError::BlizzardPicture { error }),
+                .map_err(|error| {
+                    let error = BlizzardPictureError::from(error);
+                    DecodeError::BlizzardPicture { error }
+                }),
             ImageFormat::ForeignFormat => self
                 .image_decoder
                 .try_decode_image(content)
@@ -218,11 +223,10 @@ mod tests {
     use crate::file_destination::tests::fixture::FileDestination as FileDestinationAdapter;
     use crate::image::decoder::tests::fixture::ImageDecoder as ImageDecoderAdapter;
     use crate::image::encoder::tests::fixture::ImageEncoder as ImageEncoderAdapter;
+    use crate::image::tests::fixture::image_factory;
     use crate::selection::pattern::PathPattern;
     use crate::selection::targets::Targets;
-    use extraction_core_image::blizzard_picture::BlizzardPictureError;
     use extraction_core_image::blizzard_picture::tests::fixture::picture_bytes_factory;
-    use extraction_core_image::tests::fixture::image_factory;
 
     mod fixture {
         use super::*;

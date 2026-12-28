@@ -1,0 +1,11 @@
+$schema: '../../../../.moon/cache/schemas/project.json'
+
+id: 'keybind_core_ability'
+language: 'rust'
+stack: 'systems'
+layer: 'library'
+tags: ['crate', 'keybind', 'domain']
+
+dependsOn:
+  - 'keybind_core_grid'
+  - 'keybind_core_identity'

@@ -5,15 +5,21 @@ mod query;
 mod replacement;
 mod state;
 
+use crate::catalog::Catalog;
+use crate::coordinate::Coordinate;
+use crate::custom_keys::binding::CommandBinding;
+use crate::custom_keys::binding::{AbilityBinding, ButtonBinding};
+use crate::hotkey::{AbilityIdentity, ButtonRole, Hotkey, HotkeyToken};
+use crate::identity::ObjectIdentity;
+use crate::layout::GridLayout;
 use crate::slot::SlotDisplay;
 use crate::slot::icon::IconPath;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
-use keybind_core_binding::ability::{AbilityBinding, ButtonBinding};
-use keybind_core_binding::command::CommandBinding;
-use keybind_core_hotkey::{AbilityIdentity, ButtonRole, Hotkey, HotkeyToken};
-use keybind_core_layout::GridLayout;
-use keybind_core_slot::{CardContext, SlotIdentity};
+use crate::slot::{CardContext, SlotIdentity};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
+use keybind_core_ability::{AbilityClass, AbilityDefinition};
+use keybind_core_object::Object;
+use keybind_core_text::color_code::ColorlessText;
 pub use level::LevelDetail;
 pub use mark::DetailMark;
 pub use off_state::OffStateDetail;
@@ -21,12 +27,6 @@ pub use query::SlotDetailQuery;
 pub use replacement::ReplacementDetail;
 use state::StateDisplay;
 use std::collections::BTreeSet;
-use warcraft_core_ability::{AbilityClass, AbilityDefinition};
-use warcraft_core_catalog::Catalog;
-use warcraft_core_grid::Coordinate;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_object::Object;
-use warcraft_core_text::color_code::ColorlessText;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct SlotDetail {
@@ -195,11 +195,11 @@ impl SlotDetail {
         let ability_binding = custom_keys.maybe_ability_binding(ability_identity);
         let on_button = maybe_button(ability_binding, ButtonRole::OnButton);
         let research_button = maybe_button(ability_binding, ButtonRole::ResearchButton);
-        let on_hotkey = on_button.and_then(ButtonBinding::maybe_hotkey);
-        let research_hotkey = research_button.and_then(ButtonBinding::maybe_hotkey);
+        let on_hotkey = on_button.and_then(|button| button.maybe_hotkey());
+        let research_hotkey = research_button.and_then(|button| button.maybe_hotkey());
         let hotkey = on_hotkey.or(research_hotkey);
-        let tip = on_button.and_then(ButtonBinding::maybe_tip);
-        let research_tip = research_button.and_then(ButtonBinding::maybe_tip);
+        let tip = on_button.and_then(|button| button.maybe_tip());
+        let research_tip = research_button.and_then(|button| button.maybe_tip());
         let object = catalog.maybe_object(ability_identity.object_identity());
         let definition = catalog.maybe_ability(ability_identity.object_identity());
         let research_ubertip = definition.and_then(AbilityDefinition::maybe_research_ubertip);
@@ -207,7 +207,7 @@ impl SlotDetail {
         let detail = Self {
             hotkey_token: hotkey.as_ref().and_then(Hotkey::maybe_first_token),
             research_token: maybe_token(ability_binding, ButtonRole::ResearchButton),
-            research_position: research_button.and_then(ButtonBinding::maybe_position),
+            research_position: research_button.and_then(|button| button.maybe_position()),
             tip: tip.map(strip_color_codes),
             research_tip: research_tip.map(strip_color_codes),
             ubertip: object
@@ -265,11 +265,15 @@ impl SlotDetail {
         }
     }
 
-    fn complete_command(self, catalog: &Catalog, command_binding: Option<&CommandBinding>) -> Self {
+    fn complete_command(
+        self,
+        catalog: &Catalog,
+        command_binding: Option<CommandBinding<'_>>,
+    ) -> Self {
         let object = catalog.maybe_object(self.object_identity());
-        let file_tip = command_binding.and_then(CommandBinding::maybe_tip);
+        let file_tip = command_binding.and_then(|command_binding| command_binding.maybe_tip());
         let tip = object.and_then(Object::maybe_tip).or(file_tip);
-        let hotkey = command_binding.and_then(CommandBinding::maybe_hotkey);
+        let hotkey = command_binding.and_then(|command_binding| command_binding.maybe_hotkey());
         Self {
             hotkey_token: hotkey.as_ref().and_then(Hotkey::maybe_first_token),
             tip: tip.map(strip_color_codes),
@@ -300,18 +304,18 @@ fn resolve_marks(
 }
 
 fn maybe_button(
-    ability_binding: Option<&AbilityBinding>,
+    ability_binding: Option<AbilityBinding<'_>>,
     button_role: ButtonRole,
-) -> Option<&ButtonBinding> {
+) -> Option<ButtonBinding<'_>> {
     ability_binding.map(|ability_binding| ability_binding.select_button(button_role))
 }
 
 fn maybe_token(
-    ability_binding: Option<&AbilityBinding>,
+    ability_binding: Option<AbilityBinding<'_>>,
     button_role: ButtonRole,
 ) -> Option<HotkeyToken> {
     let button = maybe_button(ability_binding, button_role);
-    let hotkey = button.and_then(ButtonBinding::maybe_hotkey);
+    let hotkey = button.and_then(|button| button.maybe_hotkey());
     hotkey.as_ref().and_then(Hotkey::maybe_first_token)
 }
 
@@ -329,12 +333,14 @@ fn strip_color_codes(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::catalog::tests::fixture::catalog_factory;
+    use crate::command_card::GridRole;
+    use crate::custom_keys::CustomKeys;
     use crate::grid::query::tests::fixture::token_factory;
     use crate::grid::query::tests::fixture::{coordinate_factory, custom_keys_factory};
-    use keybind_core_command_card::GridRole;
-    use keybind_core_custom_keys::CustomKeys;
-    use keybind_core_slot::tests::fixture::{ability_factory, command_factory, off_state_factory};
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use crate::slot::identity::tests::fixture::{
+        ability_factory, command_factory, off_state_factory,
+    };
 
     mod fixture {
         use super::*;
@@ -496,10 +502,14 @@ mod tests {
         let catalog = catalog_factory();
         let slot_identities = [command_factory("CmdStop"), command_factory("CmdUnknown")];
         let tip = String::from("|cffffcc00Rest|r");
-        let custom_keys = custom_keys_factory("[CmdStop]\nHotkey=S\nTip=Halt\n")
-            .change_command(slot_identities[1].object_identity(), |command_binding| {
+        let custom_keys = custom_keys_factory("[CmdStop]\nHotkey=S\nTip=Halt\n");
+        let core_keys = keybind_core_custom_keys::CustomKeys::from(custom_keys);
+        let command_identity = slot_identities[1].object_identity();
+        let custom_keys = CustomKeys::from(
+            core_keys.change_command(command_identity.into(), |command_binding| {
                 command_binding.set_tip(Some(tip))
-            });
+            }),
+        );
 
         let details = slot_identities.map(|slot_identity| {
             let detail_query = SlotDetailQuery::from((&custom_keys, slot_identity));

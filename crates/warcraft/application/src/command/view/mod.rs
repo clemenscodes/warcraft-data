@@ -1,15 +1,14 @@
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
-use warcraft_core_command::CommandDefinition;
-use warcraft_core_grid::Coordinate;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_object::Object;
+use crate::command::CommandDefinition;
+use crate::grid::Coordinate;
+use crate::identity::ObjectIdentity;
+use crate::object::Object;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct CommandView<'catalog> {
-    object: &'catalog Object,
-    definition: &'catalog CommandDefinition,
+    object: Object<'catalog>,
+    definition: CommandDefinition<'catalog>,
 }
 
 impl Layer for CommandView<'_> {
@@ -18,15 +17,15 @@ impl Layer for CommandView<'_> {
 
 impl ReadModel for CommandView<'_> {}
 
-impl<'catalog> From<(&'catalog Object, &'catalog CommandDefinition)> for CommandView<'catalog> {
-    fn from((object, definition): (&'catalog Object, &'catalog CommandDefinition)) -> Self {
+impl<'catalog> From<(Object<'catalog>, CommandDefinition<'catalog>)> for CommandView<'catalog> {
+    fn from((object, definition): (Object<'catalog>, CommandDefinition<'catalog>)) -> Self {
         Self { object, definition }
     }
 }
 
 impl<'catalog> CommandView<'catalog> {
     pub fn identity(&self) -> ObjectIdentity {
-        *self.object.identity()
+        self.object.identity()
     }
 
     pub fn maybe_name(&self) -> Option<&'catalog str> {

@@ -1,10 +1,10 @@
 use crate::section::Section;
 use crate::section::field::key::FieldKey;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use keybind_core_hotkey::{Hotkey, VirtualKey};
-use std::fmt;
-use warcraft_core_hotkey::{HotkeyModifier, SystemHotkeyClass};
+use keybind_core_system_hotkey::{HotkeyModifier, SystemHotkeyClass};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct SystemBinding {
@@ -84,6 +84,8 @@ mod tests {
     use super::*;
     use crate::section::SectionKind;
     use crate::section::field::SectionField;
+    use alloc::format;
+    use alloc::string::ToString;
 
     mod fixture {
         use super::{Section, SectionField, SectionKind, SystemBinding, SystemHotkeyClass};

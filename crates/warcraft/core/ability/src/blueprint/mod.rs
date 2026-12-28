@@ -1,8 +1,8 @@
 use crate::MAXIMUM_ABILITY_LEVEL;
 use crate::class::AbilityClass;
-use crate::off_state::OffState;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use warcraft_core_grid::Coordinate;
 use warcraft_core_identity::ObjectIdentity;
 use warcraft_core_quantity::{Chance, Cooldown};
@@ -14,12 +14,9 @@ pub struct AbilityBlueprint {
     pub cooldowns: [Cooldown; MAXIMUM_ABILITY_LEVEL],
     pub evasion_chances: [Chance; MAXIMUM_ABILITY_LEVEL],
     pub default_button_position: Option<Coordinate>,
-    pub default_research_button_position: Option<Coordinate>,
     pub ubertip: Option<String>,
-    pub research_ubertip: Option<String>,
     pub code: Option<ObjectIdentity>,
     pub morph_unit: Option<ObjectIdentity>,
-    pub off_state: OffState,
 }
 
 impl Layer for AbilityBlueprint {

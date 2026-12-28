@@ -3,9 +3,9 @@ pub mod query;
 use crate::archive::Archive;
 use crate::archive::paths::ArchivePaths;
 use crate::selection::Selection;
-use domain_driven_design_core::application_service::ApplicationService;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::query::SynchronousQueryHandler;
+use domain_driven_design_application::application_service::ApplicationService;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::query::SynchronousQueryHandler;
 use query::PathQuery;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]

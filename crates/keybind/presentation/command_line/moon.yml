@@ -9,4 +9,5 @@ tags: ['crate', 'keybind', 'presentation']
 dependsOn:
   - 'keybind_application'
   - 'keybind_infrastructure_default_text_destination_file_system'
+  - 'keybind_infrastructure_game_source_warcraft'
   - 'warcraft_infrastructure_catalog_source_json'

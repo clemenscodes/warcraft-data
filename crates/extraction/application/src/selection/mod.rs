@@ -3,7 +3,7 @@ pub mod pattern;
 pub mod targets;
 
 use crate::archive::paths::path::ArchivePath;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use targets::Targets;
 
 pub trait Selection: Layer<Layer = ApplicationLayer> {

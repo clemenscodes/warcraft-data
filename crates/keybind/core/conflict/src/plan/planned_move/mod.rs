@@ -1,9 +1,9 @@
 use crate::graph::Carriers;
 use crate::graph::node::{ConflictNode, NodeIdentity};
 use crate::plan::reason::MoveReason;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use warcraft_core_grid::Coordinate;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_grid::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct PlannedMove {

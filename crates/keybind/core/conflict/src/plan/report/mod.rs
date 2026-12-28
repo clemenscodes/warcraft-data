@@ -1,9 +1,11 @@
 use crate::plan::{CascadePlan, PlannedMove, UnresolvedSlot};
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use alloc::format;
+use alloc::string::String;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
+use keybind_core_catalog::Catalog;
 use keybind_core_command_card::SlotName;
-use std::fmt;
-use warcraft_core_catalog::Catalog;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct PlanReport<'plan> {
@@ -85,8 +87,9 @@ mod tests {
     use super::*;
     use crate::graph::tests::fixture::card_factory;
     use crate::queue::tests::fixture::{full_card_factory, queue_factory};
+    use alloc::string::ToString;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
     use keybind_core_slot::tests::fixture::ability_factory;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
 
     #[test]
     fn an_empty_plan_reads_as_a_single_line() {

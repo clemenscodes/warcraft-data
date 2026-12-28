@@ -1,3 +1,7 @@
+#![no_std]
+
+extern crate alloc;
+
 pub mod ability;
 pub mod archive_path;
 pub mod command_button;

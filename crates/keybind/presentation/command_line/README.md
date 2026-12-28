@@ -11,7 +11,7 @@ warcraft-keybind template --output default.txt
 the step after every new extraction of the catalog.
 
 It is the presentation of the hotkeys: it reaches `keybind_application` and composes the adapters of the
-catalog and of the destination, never a crate of the core. It belongs to the layer of the presentation and
+game, of the catalog and of the destination, never a crate of the core. It belongs to the layer of the presentation and
 has the tags `keybind` and `presentation`.
 
 Its tests run the program through its arguments, run by

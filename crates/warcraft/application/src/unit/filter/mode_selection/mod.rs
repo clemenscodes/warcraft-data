@@ -1,10 +1,10 @@
 mod error;
 
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use crate::unit::{UnitDefinition, UnitMode};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 pub use error::ModeSelectionError;
 use std::fmt;
 use std::str::FromStr;
-use warcraft_core_unit::{UnitDefinition, UnitMode};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub enum ModeSelection {
@@ -67,7 +67,7 @@ impl ModeSelection {
         }
     }
 
-    pub(crate) fn has_unit(&self, unit: &UnitDefinition) -> bool {
+    pub(crate) fn has_unit(&self, unit: UnitDefinition<'_>) -> bool {
         self.has_mode(unit.mode()) && unit.has_mode_visibility(unit.mode())
     }
 }
@@ -202,16 +202,17 @@ mod tests {
     fn a_unit_the_editor_conceals_belongs_to_no_selection() {
         let [unit, counterpart] = [EditorVisibility::Visibility, EditorVisibility::Concealment]
             .map(|editor_visibility| {
-                UnitDefinition::from(UnitBlueprint {
+                warcraft_core_unit::UnitDefinition::from(UnitBlueprint {
                     editor_visibility,
                     ..UnitBlueprint::default()
                 })
             });
+        let unit = UnitDefinition::from(&unit);
 
-        let has_unit = ModeSelection::EveryMode.has_unit(&counterpart);
+        let has_unit = ModeSelection::EveryMode.has_unit(UnitDefinition::from(&counterpart));
 
         assert!(!has_unit);
-        assert!(MELEE.has_unit(&unit));
-        assert!(!CAMPAIGN.has_unit(&unit));
+        assert!(MELEE.has_unit(unit));
+        assert!(!CAMPAIGN.has_unit(unit));
     }
 }

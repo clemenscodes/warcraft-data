@@ -1,7 +1,7 @@
 # warcraft_core_balance
 
 The constants of the gameplay and the damage matrix. `GameplayConstants` in `lib.rs` is a
-`ValueObject` of `domain_driven_design_core` that a program reads out of the files of the game and
+`ValueObject` of `domain_driven_design_application` that a program reads out of the files of the game and
 passes to whatever computes with it.
 
 It belongs to the layer of the domain and has the tags `warcraft` and `domain`. It declares no port.

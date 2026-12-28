@@ -5,10 +5,10 @@ use crate::archive_path::ArchivePath;
 use crate::entries::Entries;
 use crate::object::group::ObjectGroup;
 use crate::source_file::SourceFile;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::collections::BTreeMap;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use entry::GroupEntry;
-use std::collections::BTreeMap;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct GroupEntries<EntryType> {
@@ -62,7 +62,7 @@ mod tests {
     use super::*;
     use crate::source_file::tests::fixture::source_file_factory;
     use crate::unit::text::UnitText;
-    use warcraft_core_race::Race;
+    use extraction_core_record::race::Race;
 
     #[test]
     fn the_entries_of_a_file_belong_to_its_group() {

@@ -1,17 +1,25 @@
+#![no_std]
+
+extern crate alloc;
+
 mod blueprint;
+mod command;
 mod definition;
+mod item;
 mod kind;
 mod text;
 
+use alloc::string::String;
 pub use blueprint::ObjectBlueprint;
+pub use command::{CommandBlueprint, CommandDefinition};
 pub use definition::ObjectDefinition;
-use domain_driven_design_core::aggregate_root::AggregateRoot;
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
+use domain_driven_design_application::aggregate_root::AggregateRoot;
+use domain_driven_design_application::entity::Entity;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+pub use item::{ItemClass, ItemDefinition};
 pub use kind::ObjectKind;
 pub use text::{ObjectText, ObjectTextBlueprint};
 use warcraft_core_ability::AbilityDefinition;
-use warcraft_core_command::CommandDefinition;
 use warcraft_core_grid::Coordinate;
 use warcraft_core_identity::ObjectIdentity;
 use warcraft_core_race::Race;
@@ -101,14 +109,6 @@ impl Object {
         object_position.or(ability_position).or(command_position)
     }
 
-    pub fn maybe_default_research_button_position(&self) -> Option<Coordinate> {
-        let ability = self.blueprint.definition.maybe_ability();
-        let ability_position = ability
-            .and_then(AbilityDefinition::maybe_default_research_button_position);
-        let object_position = self.blueprint.default_research_button_position;
-        object_position.or(ability_position)
-    }
-
     pub fn has_visible_icon(&self) -> bool {
         self.blueprint.icons.iter().any(|icon| {
             let icon_path = icon.trim();
@@ -127,9 +127,9 @@ impl Object {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::vec;
 
     use warcraft_core_ability::AbilityBlueprint;
-    use warcraft_core_command::CommandBlueprint;
     use warcraft_core_grid::{Column, Row};
 
     mod fixture {
@@ -137,20 +137,17 @@ mod tests {
             AbilityBlueprint, AbilityDefinition, Column, CommandBlueprint, CommandDefinition,
             Coordinate, Object, ObjectBlueprint, ObjectDefinition, Row,
         };
+        use alloc::string::String;
+        use alloc::vec;
 
         pub fn button_position_factory() -> Coordinate {
             Coordinate::from((Column::LeftEdge, Row::Bottom))
-        }
-
-        pub fn research_button_position_factory() -> Coordinate {
-            Coordinate::from((Column::RightEdge, Row::Top))
         }
 
         pub fn ability_factory() -> ObjectDefinition {
             ObjectDefinition::from(AbilityDefinition::from(AbilityBlueprint {
                 ubertip: Some(String::from("the ubertip of the ability")),
                 default_button_position: Some(button_position_factory()),
-                default_research_button_position: Some(research_button_position_factory()),
                 ..AbilityBlueprint::default()
             }))
         }
@@ -174,7 +171,7 @@ mod tests {
     #[test]
     fn an_object_contains_every_value_of_its_blueprint() {
         let text = ObjectText::from(ObjectTextBlueprint {
-            off_tip: Some(String::from("Stop Defending")),
+            tip_levels: vec![String::from("Defend")],
             ..ObjectTextBlueprint::default()
         });
         let blueprint = ObjectBlueprint {
@@ -205,7 +202,6 @@ mod tests {
             ubertip_levels: ["the ubertip", "the next ubertip"]
                 .map(String::from)
                 .to_vec(),
-            ..ObjectTextBlueprint::default()
         });
         let object = Object::from(ObjectBlueprint {
             definition: fixture::command_factory(),
@@ -248,7 +244,7 @@ mod tests {
     }
 
     #[test]
-    fn an_object_without_a_position_has_the_positions_of_its_definition() {
+    fn an_object_without_a_position_has_the_position_of_its_definition() {
         let objects = [
             fixture::command_factory(),
             fixture::ability_factory(),
@@ -265,35 +261,22 @@ mod tests {
             .each_ref()
             .map(Object::maybe_default_button_position);
 
-        let research_button_positions = objects
-            .each_ref()
-            .map(Object::maybe_default_research_button_position);
         let button_position = Some(fixture::button_position_factory());
-        let research_button_position = Some(fixture::research_button_position_factory());
         assert_eq!(button_positions, [button_position, button_position, None]);
-        assert_eq!(
-            research_button_positions,
-            [None, research_button_position, None]
-        );
     }
 
     #[test]
-    fn the_positions_of_an_object_precede_the_positions_of_its_definition() {
+    fn the_position_of_an_object_precedes_the_position_of_its_definition() {
         let coordinate = Coordinate::from((Column::LeftCenter, Row::Middle));
         let object = Object::from(ObjectBlueprint {
             definition: fixture::ability_factory(),
             default_button_position: Some(coordinate),
-            default_research_button_position: Some(coordinate),
             ..ObjectBlueprint::default()
         });
 
         let button_position = object.maybe_default_button_position();
 
         assert_eq!(button_position, Some(coordinate));
-        assert_eq!(
-            object.maybe_default_research_button_position(),
-            Some(coordinate)
-        );
     }
 
     #[test]

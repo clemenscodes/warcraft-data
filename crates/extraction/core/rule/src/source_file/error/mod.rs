@@ -1,8 +1,8 @@
 use crate::archive_path::ArchivePath;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::fmt;
-use std::str::Utf8Error;
+use core::fmt;
+use core::str::Utf8Error;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SourceFileError {

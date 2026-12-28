@@ -38,11 +38,14 @@ impl RowCells for RowView<'_> {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+    use alloc::vec::Vec;
     use extraction_core_table::Table;
 
     pub(crate) mod fixture {
+        use alloc::format;
+        use alloc::string::String;
         pub(crate) fn table_text_factory(columns: &[&str], rows: &[&[&str]]) -> String {
-            let cell_lines = std::iter::once(&columns).chain(rows).zip(1..).flat_map(
+            let cell_lines = core::iter::once(&columns).chain(rows).zip(1..).flat_map(
                 |(cells, row_index)| {
                     cells.iter().zip(1..).map(move |(cell, column_index)| {
                         format!("C;X{column_index};Y{row_index};K\"{cell}\"\n")

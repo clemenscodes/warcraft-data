@@ -3,8 +3,8 @@ mod block_compression;
 use crate::error::ImageDecoderError;
 use block_compression::BlockCompression;
 use ddsfile::DxgiFormat;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use extraction_core_image::color_space::ColorSpace;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use extraction_application::image::color_space::ColorSpace;
 
 #[derive(Clone, Debug, PartialEq, Eq, Copy)]
 pub(crate) struct PixelFormat {

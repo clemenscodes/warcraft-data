@@ -1,9 +1,9 @@
 mod error;
 mod relative_path;
 
-use domain_driven_design_core::adapter::Adapter;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use domain_driven_design_core::port::{DrivenPort, Port};
+use domain_driven_design_application::adapter::Adapter;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::port::{DrivenPort, Port};
 pub use error::FileDestinationError;
 use extraction_application::content::FileContent;
 use extraction_application::file_destination;

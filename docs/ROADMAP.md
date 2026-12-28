@@ -20,7 +20,6 @@ contains the rules by which an editor changes a file `CustomKeys.txt` without a 
 - A lookup by the identity of an object neither allocates nor scans, so a program may perform it many
   times a second.
 - The catalog is `Send` and `Sync` and is passed by reference.
-- The types that mirror the memory of the game have its exact size, alignment and representation.
 
 ### The hotkeys
 

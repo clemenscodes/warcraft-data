@@ -2,13 +2,13 @@ use crate::Rule;
 use crate::archive_path::ArchivePath;
 use crate::row_cells::RowCells;
 use crate::source_file::SourceFile;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::collections::BTreeSet;
+use alloc::collections::btree_set;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::unit_swap::UnitSwapRecord;
 use extraction_core_table::Table;
 use extraction_core_table::row::view::RowView;
-use std::collections::BTreeSet;
-use std::collections::btree_set;
 
 const EFFECT_COLUMNS: [&str; 4] = ["effect1", "effect2", "effect3", "effect4"];
 const SWAP_EFFECT: &str = "rtma";
@@ -75,6 +75,7 @@ mod tests {
     use super::*;
     use crate::row_cells::tests::fixture::table_text_factory;
     use crate::source_file::tests::fixture::source_file_factory;
+    use alloc::vec::Vec;
     use extraction_core_record::identity::RecordIdentity;
 
     mod fixture {

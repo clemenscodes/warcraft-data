@@ -4,12 +4,13 @@ mod report;
 mod unresolved_slot;
 
 use crate::queue::AssignmentQueue;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::collections::BTreeMap;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use planned_move::PlannedMove;
 pub use reason::MoveReason;
 pub use report::PlanReport;
-use std::collections::BTreeMap;
 pub use unresolved_slot::UnresolvedSlot;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
@@ -83,11 +84,16 @@ mod tests {
     use super::*;
     use crate::graph::tests::fixture::card_factory;
     use crate::queue::tests::fixture::{full_card_factory, queue_factory};
+    use alloc::string::ToString;
+    use alloc::vec;
     use helper::move_texts;
     use keybind_core_slot::tests::fixture::{ability_factory, command_factory};
 
     mod helper {
         use crate::plan::CascadePlan;
+        use alloc::format;
+        use alloc::string::String;
+        use alloc::vec::Vec;
 
         pub(super) fn move_texts(plan: &CascadePlan) -> Vec<String> {
             let texts = plan.moves().iter().map(|planned_move| {

@@ -1,11 +1,11 @@
+use crate::catalog::Catalog;
 use crate::grid::drop::{DropDecision, DropQuery};
 use crate::grid::{Grid, GridQuery};
 use crate::slot::detail::{SlotDetail, SlotDetailQuery};
 use crate::system_hotkey::{SystemHotkeyOverview, SystemHotkeyQuery};
-use domain_driven_design_core::application_service::ApplicationService;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::query::SynchronousQueryHandler;
-use warcraft_core_catalog::Catalog;
+use domain_driven_design_application::application_service::ApplicationService;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::query::SynchronousQueryHandler;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct Editor {
@@ -51,11 +51,11 @@ impl SynchronousQueryHandler<SystemHotkeyQuery<'_>> for Editor {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::catalog::tests::fixture::catalog_factory;
     use crate::grid::GridBehavior;
     use crate::grid::query::tests::fixture::{coordinate_factory, custom_keys_factory};
-    use keybind_core_layout::GridLayout;
-    use keybind_core_slot::tests::fixture::ability_factory;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use crate::layout::GridLayout;
+    use crate::slot::identity::tests::fixture::ability_factory;
 
     #[test]
     fn an_editor_resolves_every_query_against_its_catalog() {

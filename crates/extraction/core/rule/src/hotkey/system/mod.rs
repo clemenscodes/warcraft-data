@@ -2,13 +2,16 @@ use crate::Rule;
 use crate::archive_path::ArchivePath;
 use crate::section_values::SectionValues;
 use crate::source_file::SourceFile;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::ToString;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::identity::RecordIdentity;
+use extraction_core_record::system_hotkey::SystemHotkeyClass;
 use extraction_core_record::system_hotkey::SystemHotkeyRecord;
+use extraction_core_record::system_hotkey::modifier::HotkeyModifier;
 use extraction_core_section::Section;
 use extraction_core_section::text::{HeaderSyntax, SectionedText};
-use warcraft_core_hotkey::{HotkeyModifier, SystemHotkeyClass};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct SystemHotkeys {
@@ -92,6 +95,8 @@ impl Rule for SystemHotkeys {
 mod tests {
     use super::*;
     use crate::source_file::tests::fixture::source_file_factory;
+    use alloc::format;
+    use alloc::string::String;
 
     mod fixture {
         use super::*;

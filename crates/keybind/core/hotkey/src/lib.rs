@@ -1,3 +1,7 @@
+#![no_std]
+
+extern crate alloc;
+
 mod ability_identity;
 mod button_role;
 mod error;
@@ -8,18 +12,18 @@ mod virtual_key;
 
 pub use ability_identity::AbilityIdentity;
 pub use button_role::ButtonRole;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::fmt;
+use core::str::FromStr;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use error::HotkeyError;
+use keybind_core_key::KeyCode;
+use keybind_core_key::function::FunctionKey;
+use keybind_core_key::letter::Letter;
 pub use level_tokens::{LevelTokens, LevelTokensError};
-use std::fmt;
-use std::str::FromStr;
 pub use target::HotkeyTarget;
 pub use token::{HotkeyToken, HotkeyTokenError};
 pub use virtual_key::VirtualKey;
-use warcraft_core_key::KeyCode;
-use warcraft_core_key::function::FunctionKey;
-use warcraft_core_key::letter::Letter;
 
 const FUNCTION_KEY_START: u32 = 111;
 
@@ -148,7 +152,9 @@ impl fmt::Display for Hotkey {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use warcraft_core_key::mouse::MouseButton;
+    use alloc::string::ToString;
+    use alloc::vec::Vec;
+    use keybind_core_key::mouse::MouseButton;
 
     mod fixture {
         use super::{Hotkey, HotkeyToken, Letter};

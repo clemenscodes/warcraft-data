@@ -1,8 +1,10 @@
 use crate::icon_path::IconPath;
 use crate::object::ObjectDraft;
 use crate::source::ObjectSource;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::objects::ObjectRecords;
 use extraction_core_record::objects::object::definition::DefinitionRecord;
 use extraction_core_record::objects::object::definition::item::ItemRecord;
@@ -76,7 +78,7 @@ mod tests {
     use super::*;
     use crate::source::tests::fixture::{game_data_factory, identity_list_factory};
     use extraction_core_record::identity::RecordIdentity;
-    use warcraft_core_item::ItemClass;
+    use extraction_core_record::objects::object::definition::item::class::ItemClass;
 
     #[test]
     fn an_item_without_a_name_is_no_object() {

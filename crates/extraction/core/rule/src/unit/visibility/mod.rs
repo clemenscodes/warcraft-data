@@ -3,11 +3,15 @@ use crate::archive_path::ArchivePath;
 use crate::entries::{Entries, Entry};
 use crate::row_cells::RowCells;
 use crate::source_file::SourceFile;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use extraction_core_record::objects::object::definition::unit::editor::{
+    EditorPresence, EditorVisibility,
+};
+use extraction_core_record::objects::object::definition::unit::{UnitMode, UnitSpecialty};
 use extraction_core_table::Table;
 use extraction_core_table::row::view::RowView;
-use warcraft_core_unit::{EditorPresence, EditorVisibility, UnitMode, UnitSpecialty};
 
 const AFFIRMATIONS: [&str; 3] = ["1", "true", "yes"];
 

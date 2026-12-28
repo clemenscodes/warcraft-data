@@ -2,36 +2,105 @@
 word = [
   "crates/keybind/infrastructure/template_catalog/memory/assets",
   "crates/keybind/infrastructure/template_catalog/memory/tests/assets/fixtures",
-  "crates/warcraft/infrastructure/catalog_source/json/assets/game",
+  "crates/warcraft/infrastructure/catalog/source/json/assets/game",
 ]
 
 [foreign_names]
 "crates/warcraft/core/catalog/src/lib.rs" = ["CmdHoldPos"]
 "crates/warcraft/core/catalog/src/blueprint/mod.rs" = ["CmdHoldPos"]
 "crates/warcraft/core/catalog/src/command_card/mod.rs" = ["CmdHoldPos"]
-"crates/keybind/core/conflict/src/graph/mod.rs" = ["CmdHoldPos"]
+"crates/keybind/core/catalog/src/lib.rs" = ["CmdHoldPos"]
+"crates/keybind/core/catalog/src/blueprint/mod.rs" = ["CmdHoldPos"]
 "crates/keybind/core/conflict/src/queue/mod.rs" = ["CmdHoldPos"]
 
 [languages]
-bcdec_rs = ["bc1", "bc3", "bcdec_rs"]
-casclib = ["CascError", "FileEntry", "casclib", "extract", "files", "get_name"]
+bcdec_rs = [
+  "bc1", "bc3", "bcdec_rs",
+]
+casclib = [
+  "CascError", "casclib", "extract", "FileEntry", "files", "get_name",
+]
+clap = [
+  "about", "Args", "clap", "command", "default_value", "flatten", "help", "long", "multiple",
+  "Parser", "requires", "short", "Subcommand", "subcommand", "try_parse_from", "value_name",
+]
 ddsfile = [
-  "BC1_UNorm", "BC1_UNorm_sRGB", "BC3_UNorm", "BC3_UNorm_sRGB", "BC7_UNorm", "BadMagicNumber",
-  "D3D10ResourceDimension", "Dds", "DxgiFormat", "NewDxgiParams", "R8G8B8A8_UNorm", "Straight", "Texture2D",
-  "caps2", "data", "ddsfile", "depth", "get_data", "get_dxgi_format", "get_height", "get_width", "is_cubemap",
-  "mipmap_levels", "new_dxgi", "resource_dimension",
+  "BadMagicNumber", "BC1_UNorm", "BC1_UNorm_sRGB", "BC3_UNorm", "BC3_UNorm_sRGB", "BC7_UNorm",
+  "caps2", "D3D10ResourceDimension", "data", "Dds", "ddsfile", "depth", "DxgiFormat", "get_data",
+  "get_dxgi_format", "get_height", "get_width", "is_cubemap", "mipmap_levels", "new_dxgi",
+  "NewDxgiParams", "R8G8B8A8_UNorm", "resource_dimension", "Straight", "Texture2D",
 ]
 image = [
-  "ExtendedColorType", "PngEncoder", "Rgba8", "codecs", "dimensions", "into_rgba8", "load_from_memory", "png",
-  "write_image",
+  "codecs", "dimensions", "ExtendedColorType", "from_fn", "height", "image", "ImageError",
+  "ImageFormat", "into_raw", "into_rgba8", "load_from_memory", "png", "PngEncoder", "resize",
+  "Rgba8", "Unknown", "width", "write_image",
 ]
-serde = ["remote"]
+rust = [
+  "abs", "absolute", "Add", "add", "all", "alloc", "and", "and_then", "Any", "any", "Arc", "arg",
+  "Args", "array", "as", "as_bytes", "as_chunks", "as_deref", "as_mut_slice", "as_path", "as_ptr", "as_ref",
+  "as_slice", "as_str", "assert", "assert_eq", "assert_ne", "BITS", "bits", "bool", "borrow",
+  "borrow_mut", "Box", "boxed", "break", "btree_map", "btree_set", "BTreeMap", "BTreeSet",
+  "by_ref", "bytes", "cell", "cfg", "chain", "char", "chars", "checked_sub", "chunk_by", "chunks",
+  "clamp", "Clone", "clone", "cloned", "cmp", "code", "collect", "collections", "components",
+  "concat", "const", "contains", "continue", "convert", "copied", "Copy", "copysign", "core",
+  "count", "count_bytes", "crate", "create", "create_dir", "create_dir_all", "create_new",
+  "cycle", "Debug", "dedup", "Default", "default", "derive", "Display", "display", "drain",
+  "drop", "duration", "dyn", "else", "empty", "End", "end", "ends_with", "entries", "Entry",
+  "entry", "enum", "enumerate", "env", "Eq", "eq", "eq_ignore_ascii_case", "Err", "Error",
+  "error", "exists", "ExitCode", "expect", "extend", "extension", "extern", "f32", "f64",
+  "FAILURE", "false", "feature", "ffi", "File", "file", "file_prefix", "FileType", "filter",
+  "filter_map", "find", "find_map", "first", "first_entry", "fixture", "flat_map", "flatten",
+  "flush", "fmt", "Fn", "fn", "FnOnce", "fold", "for", "format", "Formatter", "From", "from",
+  "from_fn", "from_iter", "from_str", "from_utf8", "FromIterator", "FromStr", "fs", "get", "Hash",
+  "hash", "hash_set", "Hasher", "HashSet", "i32", "i64", "if", "ignore", "impl", "in",
+  "include_str", "Index", "index", "Infallible", "insert", "Into", "into", "into_iter",
+  "IntoIter", "IntoIterator", "io", "is_ascii", "is_ascii_alphanumeric", "is_ascii_hexdigit",
+  "is_ascii_uppercase", "is_dir", "is_empty", "is_eq", "is_none", "is_none_or", "is_ok",
+  "is_some", "is_some_and", "is_whitespace", "is_zero", "Item", "Iter", "iter", "iter_mut",
+  "Iterator", "join", "keys", "last", "len", "let", "Lines", "lines", "main", "Map", "map",
+  "map_err", "map_or", "map_or_else", "match", "matches", "MAX", "max", "max_by", "MIN", "min",
+  "mod", "move", "mut", "new", "next", "no_std", "None", "Normal", "not", "null", "num", "of",
+  "Ok", "ok", "ok_or", "ok_or_else", "once", "open", "ops", "Option", "or", "or_default",
+  "or_else", "or_insert", "Ord", "Ordering", "os", "OsStr", "OsString", "other", "Output",
+  "output", "panic", "parent", "parse", "partial_cmp", "PartialEq", "PartialOrd", "Path", "path",
+  "PathBuf", "paths", "peek", "pop", "position", "process", "pub", "push", "push_str", "range",
+  "read", "read_dir", "read_to_string", "RefCell", "remove", "remove_dir_all", "remove_entry",
+  "remove_file", "repeat", "replace", "Result", "result", "retain", "return", "rev", "Reverse",
+  "rsplit", "saturating_add", "saturating_mul", "saturating_sub", "self", "Send", "set",
+  "set_position", "size", "Sized", "skip", "skip_while", "slice", "Some", "sort", "sort_by",
+  "split", "split_inclusive", "split_once", "split_whitespace", "start", "starts_with", "static",
+  "std", "stderr", "stdout", "str", "String", "string", "strip_prefix", "strip_suffix", "struct",
+  "SUCCESS", "sum", "super", "sync", "sync_all", "take", "take_while", "temp_dir", "test", "then",
+  "then_some", "then_with", "time", "to_ascii_lowercase", "to_ascii_uppercase", "to_le_bytes",
+  "to_lowercase", "to_path_buf", "to_str", "to_string", "to_vec", "ToString", "trait", "trim",
+  "trim_end", "trim_end_matches", "trim_matches", "trim_start", "trim_start_matches", "true",
+  "try_fold", "try_from", "TryFrom", "type", "u128", "u16", "u32", "u64", "u8", "unwrap",
+  "unwrap_err", "unwrap_or", "unwrap_or_default", "unwrap_or_else", "use", "usize", "Utf8Error",
+  "values", "Vec", "vec", "where", "while", "Windows", "windows", "with", "with_capacity",
+  "with_extension", "Write", "write", "write_all", "write_str", "write_u8", "writeln", "Zero",
+  "zip",
+]
+serde = [
+  "alias", "custom", "deny_unknown_fields", "Deserialize", "remote", "rename", "rename_all",
+  "ser", "serde", "Serialize", "serialize", "Serializer", "serializer", "skip_serializing_if",
+  "transparent", "value",
+]
 serde_json = [
-  "begin_array",
-  "begin_array_value",
-  "begin_object",
-  "begin_object_key",
-  "end_array",
-  "end_object",
-  "with_formatter",
+  "as_str", "begin_array", "begin_array_value", "begin_object", "begin_object_key", "Data",
+  "end_array", "end_object", "from_str", "get", "insert", "Io", "json", "Number", "remove",
+  "serde_json", "to_string", "Value", "values", "with_formatter",
+]
+std = [
+  "abs_diff", "AlreadyExists", "always", "ancestors", "as_chunks", "back", "binary_search",
+  "binary_search_by", "BufWriter", "canonicalize", "cast", "char_indices", "chunks_exact",
+  "consume", "contains_key", "convert", "current", "dev", "div_ceil", "DoubleEndedIterator",
+  "each_ref", "Equal", "ErrorKind", "ffi", "field", "file_name", "finish", "for_each", "from_vec",
+  "Greater", "id", "identity", "INFINITY", "inline", "Instant", "into_raw", "into_values", "is",
+  "is_ascii_alphabetic", "is_ascii_digit", "is_finite", "is_lt", "is_sorted_by", "kind", "Less",
+  "marker", "max_by_key", "min_by_key", "mode", "name", "NAN", "next_back", "NotFound", "nth",
+  "OsStringExt", "ParseIntError", "partition", "partition_point", "peekable", "PermissionDenied",
+  "PhantomData", "powf", "ptr_eq", "Rc", "reduce", "rename", "report", "resize", "Reverse",
+  "rfind", "scan", "scope", "sort_by_key", "sort_unstable", "source", "stdout", "successors",
+  "swap", "symlink", "try_for_each", "TryFromIntError", "unix", "upgrade", "valid_up_to",
+  "values", "values_mut",
 ]

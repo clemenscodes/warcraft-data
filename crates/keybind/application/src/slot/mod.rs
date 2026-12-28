@@ -1,14 +1,16 @@
+mod context;
 pub mod detail;
 pub mod icon;
+pub(crate) mod identity;
 
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use crate::catalog::Catalog;
+use crate::command_card::SlotName;
+use crate::custom_keys::CustomKeys;
+pub use context::CardContext;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 use icon::IconPath;
-use keybind_core_binding::ability::AbilityBinding;
-use keybind_core_command_card::SlotName;
-use keybind_core_custom_keys::CustomKeys;
-use keybind_core_slot::SlotIdentity;
-use warcraft_core_catalog::Catalog;
+pub use identity::SlotIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct SlotDisplay {
@@ -32,12 +34,12 @@ impl From<(&Catalog, &CustomKeys, SlotIdentity)> for SlotDisplay {
         let icon = match slot_identity {
             SlotIdentity::Ability { ability_identity } => {
                 let ability_binding = custom_keys.maybe_ability_binding(ability_identity);
-                let file_icon = ability_binding.and_then(AbilityBinding::maybe_icon);
+                let file_icon = ability_binding.and_then(|binding| binding.maybe_icon());
                 catalog_icon.or(file_icon.map(compose_file_icon))
             }
             SlotIdentity::OffState { ability_identity } => {
                 let ability_binding = custom_keys.maybe_ability_binding(ability_identity);
-                let file_icon = ability_binding.and_then(AbilityBinding::maybe_off_icon);
+                let file_icon = ability_binding.and_then(|binding| binding.maybe_off_icon());
                 let off_icon = catalog.maybe_off_icon(object_identity).map(String::from);
                 let off_icon = off_icon.map(compose_catalog_icon);
                 file_icon
@@ -104,21 +106,27 @@ fn compose_file_icon(path: &str) -> IconPath {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use keybind_core_hotkey::AbilityIdentity;
-    use keybind_core_slot::tests::fixture::{ability_factory, command_factory, off_state_factory};
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
-    use warcraft_core_identity::ObjectIdentity;
+    use crate::catalog::tests::fixture::catalog_factory;
+    use crate::hotkey::AbilityIdentity;
+    use crate::identity::ObjectIdentity;
+    use crate::slot::identity::tests::fixture::{
+        ability_factory, command_factory, off_state_factory,
+    };
 
     mod fixture {
         use super::*;
 
         pub(super) fn custom_keys_factory(ability: &'static str) -> CustomKeys {
             let ability_identity = AbilityIdentity::from(ObjectIdentity::new(ability));
-            CustomKeys::default().change_ability(ability_identity, |ability_binding| {
-                ability_binding
-                    .set_icon(Some(String::from("on.blp")))
-                    .set_off_icon(Some(String::from("off.blp")))
-            })
+            let custom_keys = keybind_core_custom_keys::CustomKeys::default();
+            CustomKeys::from(custom_keys.change_ability(
+                ability_identity.into(),
+                |ability_binding| {
+                    ability_binding
+                        .set_icon(Some(String::from("on.blp")))
+                        .set_off_icon(Some(String::from("off.blp")))
+                },
+            ))
         }
     }
 

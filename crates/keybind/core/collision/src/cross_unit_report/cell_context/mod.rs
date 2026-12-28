@@ -1,7 +1,7 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use keybind_core_command_card::GridRole;
-use warcraft_core_grid::{Column, Coordinate, Row};
+use keybind_core_grid::{Column, Coordinate, Row};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(crate) struct CellContext {

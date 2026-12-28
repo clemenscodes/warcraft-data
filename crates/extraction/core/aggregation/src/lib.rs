@@ -1,3 +1,7 @@
+#![no_std]
+
+extern crate alloc;
+
 mod ability;
 mod command;
 mod error;
@@ -13,21 +17,22 @@ mod upgrade;
 
 use ability::AbilityObjects;
 use ability::button::SeparateButtons;
+use alloc::collections::BTreeMap;
+use alloc::vec::Vec;
 use command::CommandObjects;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use error::AggregationError;
 use extraction_core_record::CatalogRecord;
 use extraction_core_record::identity::{IdentityList, RecordIdentity};
 use extraction_core_record::objects::ObjectRecords;
+use extraction_core_record::section_hotkeys::SectionHotkeys;
 use extraction_core_rule::game_data::GameData;
 use extraction_core_rule::hotkey::file::FileHotkeys;
 use item::ItemObjects;
-use std::collections::BTreeMap;
 use talent::Talents;
 use unit::UnitObjects;
 use upgrade::UpgradeObjects;
-use warcraft_core_hotkey::SectionHotkeys;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct Aggregation {

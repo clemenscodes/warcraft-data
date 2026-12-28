@@ -4,11 +4,12 @@ mod graph;
 
 use crate::object_index::ObjectIndex;
 use crate::tier::UnitTiers;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::collections::BTreeMap;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use evidence::TierEvidence;
 use graph::TierGraph;
-use std::collections::BTreeMap;
 use warcraft_core_identity::ObjectIdentity;
 use warcraft_core_upgrade::UnitSwap;
 

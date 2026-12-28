@@ -1,8 +1,7 @@
 # warcraft_core_combat
 
 The types of attack, defense and weapon, which the combat of a unit and the damage matrix share.
-Each is a `ValueObject` of `domain_driven_design_core` made of the spelling in the tables of the
-game.
+Each is a `ValueObject` of `domain_driven_design_application`.
 
 It belongs to the layer of the domain and has the tags `warcraft` and `domain`. It declares no port.
 Its tests are pure unit tests, run by `cargo nextest run --profile debug -p warcraft_core_combat`.

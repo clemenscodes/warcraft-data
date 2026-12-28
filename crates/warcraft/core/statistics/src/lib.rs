@@ -1,3 +1,5 @@
+#![no_std]
+
 mod armor;
 mod attack;
 mod blueprint;
@@ -17,7 +19,7 @@ pub use armor::ArmorFigure;
 pub use attack::{AttackRange, AttackSpeed, AttackStatistics};
 pub use blueprint::UnitStatisticsBlueprint;
 pub use damage::{DamageRange, DamageRate};
-use domain_driven_design_core::layer::{DomainLayer, Layer};
+use domain_driven_design_application::layer::{DomainLayer, Layer};
 pub use effective_hit_points::EffectiveHitPoints;
 pub use evasion::Evasion;
 pub use gain::Gain;

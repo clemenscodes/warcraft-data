@@ -1,7 +1,7 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use keybind_core_slot::CardContext;
-use std::fmt;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
 pub enum GridRole {
@@ -55,6 +55,8 @@ impl fmt::Display for GridRole {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::format;
+    use alloc::string::ToString;
 
     const GRID_ROLES: [GridRole; 4] = [
         GridRole::MainCommand,
@@ -67,9 +69,9 @@ mod tests {
     fn only_the_skill_tree_is_a_grid_of_research() {
         let grid_roles = GRID_ROLES;
 
-        let research_roles = grid_roles.map(|grid_role| grid_role.is_research());
+        let skill_trees = grid_roles.map(|grid_role| grid_role.is_research());
 
-        assert_eq!(research_roles, [false, false, false, true]);
+        assert_eq!(skill_trees, [false, false, false, true]);
         let card_contexts = grid_roles.map(CardContext::from);
         let mut expectation = [CardContext::CommandCard; 4];
         expectation[3] = CardContext::ResearchMenu;
@@ -98,7 +100,7 @@ mod tests {
 
         let expectation = ["main command", "build menu", "uprooted", "research"];
         assert_eq!(texts, expectation);
-        let main_role = GridRole::MainCommand;
-        assert_eq!(format!("{main_role:14}|"), "main command  |");
+        let grid_role = GridRole::MainCommand;
+        assert_eq!(format!("{grid_role:14}|"), "main command  |");
     }
 }

@@ -1,9 +1,10 @@
 use crate::column::Columns;
 use crate::row::Row;
 use crate::row::key::RowKey;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::fmt;
+use alloc::format;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct RowView<'table> {
@@ -57,6 +58,8 @@ impl fmt::Display for RowView<'_> {
 mod tests {
     use super::*;
     use crate::column::key::ColumnKey;
+    use alloc::string::String;
+    use alloc::string::ToString;
 
     mod fixture {
         use super::*;

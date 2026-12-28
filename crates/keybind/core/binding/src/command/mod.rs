@@ -2,12 +2,13 @@ mod entry;
 
 use crate::section::Section;
 use crate::section::field::key::FieldKey;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use entry::CommandEntry;
+use keybind_core_grid::Coordinate;
 use keybind_core_hotkey::Hotkey;
-use std::fmt;
-use warcraft_core_grid::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct CommandBinding {
@@ -107,10 +108,12 @@ impl fmt::Display for CommandBinding {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use warcraft_core_grid::{Column, Row};
+    use alloc::string::ToString;
+    use keybind_core_grid::{Column, Row};
 
     mod fixture {
         use super::{Column, CommandBinding, Coordinate, Row};
+        use alloc::string::String;
 
         pub fn command_factory() -> CommandBinding {
             let position = Coordinate::from((Column::LeftCenter, Row::Bottom));

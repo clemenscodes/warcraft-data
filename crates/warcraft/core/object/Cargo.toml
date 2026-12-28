@@ -13,12 +13,10 @@ workspace = true
 path = "src/lib.rs"
 
 [dependencies]
-domain_driven_design_core.workspace = true
+domain_driven_design_application.workspace = true
 warcraft_core_ability.workspace = true
-warcraft_core_command.workspace = true
 warcraft_core_grid.workspace = true
 warcraft_core_identity.workspace = true
-warcraft_core_item.workspace = true
 warcraft_core_race.workspace = true
 warcraft_core_unit.workspace = true
 warcraft_core_upgrade.workspace = true

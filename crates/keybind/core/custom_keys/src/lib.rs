@@ -1,22 +1,26 @@
+#![no_std]
+
+extern crate alloc;
+
 mod identity;
 mod layout;
 mod parser;
 
-use domain_driven_design_core::aggregate_root::AggregateRoot;
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
+use alloc::collections::{BTreeMap, btree_map};
+use core::fmt;
+use domain_driven_design_application::aggregate_root::AggregateRoot;
+use domain_driven_design_application::entity::Entity;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
 pub use identity::CustomKeysIdentity;
 use keybind_core_binding::ability::{AbilityBinding, AbilityEntry, ButtonBinding};
 use keybind_core_binding::command::{CommandBinding, CommandEntry};
 use keybind_core_binding::{Binding, BindingEntry, SystemBinding};
+use keybind_core_grid::Coordinate;
 use keybind_core_hotkey::{AbilityIdentity, ButtonRole, Hotkey, HotkeyToken, VirtualKey};
+use keybind_core_identity::ObjectIdentity;
+use keybind_core_key::KeyCode;
 use keybind_core_layout::GridLayout;
 use keybind_core_slot::{CardContext, SlotIdentity};
-use std::collections::{BTreeMap, btree_map};
-use std::fmt;
-use warcraft_core_grid::Coordinate;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_key::KeyCode;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct CustomKeys {
@@ -114,11 +118,11 @@ impl CustomKeys {
 
     pub fn maybe_slot(
         &self,
-        slot_identities: &[SlotIdentity],
+        slot_identities: impl IntoIterator<Item = SlotIdentity>,
         card_context: CardContext,
         coordinate: Coordinate,
     ) -> Option<SlotIdentity> {
-        let mut slot_identities = slot_identities.iter().copied();
+        let mut slot_identities = slot_identities.into_iter();
         slot_identities.find(|slot_identity| {
             self.maybe_position(*slot_identity, card_context) == Some(coordinate)
         })
@@ -287,7 +291,10 @@ impl fmt::Display for CustomKeys {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use warcraft_core_grid::{Column, Row};
+    use alloc::string::String;
+    use alloc::string::ToString;
+    use alloc::vec::Vec;
+    use keybind_core_grid::{Column, Row};
 
     mod fixture {
         use crate::CustomKeys;
@@ -295,12 +302,12 @@ mod tests {
         use keybind_core_binding::ability::{AbilityBinding, ButtonBinding};
         use keybind_core_binding::command::CommandBinding;
         use keybind_core_binding::section::{Section, SectionKind};
+        use keybind_core_catalog::tests::fixture::catalog_factory;
+        use keybind_core_grid::Coordinate;
         use keybind_core_hotkey::{AbilityIdentity, ButtonRole, Hotkey, HotkeyToken};
+        use keybind_core_identity::ObjectIdentity;
         use keybind_core_slot::SlotIdentity;
-        use warcraft_core_catalog::tests::fixture::catalog_factory;
-        use warcraft_core_grid::Coordinate;
-        use warcraft_core_hotkey::SystemHotkeyClass;
-        use warcraft_core_identity::ObjectIdentity;
+        use keybind_core_system_hotkey::SystemHotkeyClass;
 
         pub const ABILITY: ObjectIdentity = ObjectIdentity::new("AHhb");
         pub const COMMAND: ObjectIdentity = ObjectIdentity::new("CmdMove");
@@ -527,7 +534,7 @@ GameCommand=1
         let coordinates = ["1,2", "0,0"].map(fixture::coordinate_factory);
 
         let slots = coordinates.map(|coordinate| {
-            custom_keys.maybe_slot(&slot_identities, CardContext::CommandCard, coordinate)
+            custom_keys.maybe_slot(slot_identities, CardContext::CommandCard, coordinate)
         });
 
         let [_, off_state, _] = slot_identities;

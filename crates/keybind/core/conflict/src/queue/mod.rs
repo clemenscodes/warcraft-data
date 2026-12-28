@@ -8,15 +8,15 @@ mod scope;
 mod spill;
 
 use crate::graph::ConflictGraph;
+use alloc::collections::BTreeSet;
 use assignment::Assignment;
 pub use cell::GridCell;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use group::AssignmentGroup;
+use keybind_core_grid::Coordinate;
 pub use report::QueueReport;
 pub use scope::QueueScope;
-use std::collections::BTreeSet;
-use warcraft_core_grid::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct AssignmentQueue {
@@ -78,6 +78,7 @@ impl From<(ConflictGraph, QueueScope)> for AssignmentQueue {
 pub(crate) mod tests {
     use super::*;
     use crate::graph::tests::fixture::card_factory;
+    use alloc::vec::Vec;
     use helper::{coordinate_text, group_texts};
     use keybind_core_slot::SlotIdentity;
     use keybind_core_slot::tests::fixture::{ability_factory, command_factory};
@@ -87,6 +88,8 @@ pub(crate) mod tests {
         use crate::graph::card::CarrierSlot;
         use crate::graph::tests::fixture::card_factory;
         use crate::queue::{AssignmentQueue, QueueScope};
+        use alloc::string::ToString;
+        use alloc::vec::Vec;
         use keybind_core_slot::SlotIdentity;
         use keybind_core_slot::tests::fixture::command_factory;
 
@@ -127,6 +130,10 @@ pub(crate) mod tests {
     mod helper {
         use crate::graph::node::NodeIdentity;
         use crate::queue::AssignmentQueue;
+        use alloc::format;
+        use alloc::string::String;
+        use alloc::string::ToString;
+        use alloc::vec::Vec;
         use keybind_core_command_card::GridRole;
         use keybind_core_slot::SlotIdentity;
 

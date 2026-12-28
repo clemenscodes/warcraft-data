@@ -4,13 +4,14 @@ pub mod modifier;
 
 use crate::section::Section;
 use crate::section::field::key::FieldKey;
+use alloc::string::String;
 pub use button::ButtonBinding;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use entry::AbilityEntry;
 use keybind_core_hotkey::ButtonRole;
 use modifier::AbilityModifier;
-use std::fmt;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct AbilityBinding {
@@ -185,6 +186,7 @@ impl fmt::Display for AbilityBinding {
 mod tests {
     use super::*;
     use crate::section::SectionKind;
+    use alloc::string::ToString;
     use keybind_core_hotkey::Hotkey;
 
     mod fixture {

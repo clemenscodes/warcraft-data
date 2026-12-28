@@ -1,3 +1,5 @@
+#![no_std]
+
 mod blueprint;
 mod bonus;
 mod effectiveness;
@@ -5,8 +7,8 @@ mod matrix;
 
 pub use blueprint::GameplayConstantsBlueprint;
 pub use bonus::{AgilityBonuses, IntelligenceBonuses, StrengthBonuses};
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use effectiveness::DamageEffectiveness;
 pub use matrix::{DamageMatrix, DamageMatrixBlueprint};
 use warcraft_core_quantity::Multiplier;

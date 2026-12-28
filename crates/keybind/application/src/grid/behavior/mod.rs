@@ -1,6 +1,6 @@
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use keybind_core_modification::movement::{CompanionPolicy, SlotMove};
-use keybind_core_slot::CardContext;
+use crate::modification::movement::{CompanionPolicy, SlotMove};
+use crate::slot::CardContext;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
 pub enum GridBehavior {
@@ -44,8 +44,8 @@ impl GridBehavior {
 mod tests {
     use super::*;
     use crate::grid::query::tests::fixture::coordinate_factory;
-    use keybind_core_layout::GridLayout;
-    use keybind_core_slot::tests::fixture::ability_factory;
+    use crate::layout::GridLayout;
+    use crate::slot::identity::tests::fixture::ability_factory;
 
     #[test]
     fn a_behavior_states_the_positions_and_the_companion_of_its_grid() {

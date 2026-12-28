@@ -1,10 +1,10 @@
+use crate::race::Race;
+use crate::unit::UnitKind;
 use crate::unit::filter::RaceSelection;
 use crate::unit::filter::mode_selection::ModeSelection;
 use crate::unit::filter::search::SearchField;
 use crate::unit::filter::visibility::UnitVisibility;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use warcraft_core_race::Race;
-use warcraft_core_unit::UnitKind;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct UnitFilterBlueprint {

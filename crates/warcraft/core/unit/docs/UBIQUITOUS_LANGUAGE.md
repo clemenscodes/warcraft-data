@@ -22,7 +22,6 @@
 | Editor | The map editor of the game. |
 | Editor Presence | Whether the picker of the editor offers a unit. |
 | Editor Visibility | Whether the editor shows a unit. |
-| Flag | A value of a table that is true or false. |
 | Gold Cost | The gold a unit costs. |
 | Growth | The points the attributes gain per level. |
 | Has Melee Visibility | Whether the editor offers a unit for a melee map. |
@@ -36,7 +35,6 @@
 | Kind | Whether a unit is a soldier, a worker, a hero or a building. |
 | Label | The text a value reads as. |
 | Level | The level of a unit, or the tier a player needs for it. |
-| Lowercase Text | The text of a regeneration type in lower case. |
 | Mana | The points a unit casts its spells with. |
 | Mana Pool | The mana of a unit and its regeneration. |
 | Maximum Damage | The highest damage of an attack. |
@@ -67,7 +65,6 @@
 | Unit | A soldier, a worker, a hero or a building. |
 | Unit Definition | What the game defines of a unit. |
 | Unit Specialty | Whether the game marks a unit as special. |
-| Uppercase Text | The text of an attribute in upper case. |
 | Visibility | The visibility of a unit. |
 | Warcraft Core Unit | The crate warcraft_core_unit, the definition of a unit. |
 | Worker | A unit that builds and gathers. |

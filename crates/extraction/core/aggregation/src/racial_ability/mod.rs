@@ -1,12 +1,13 @@
 use crate::source::cells::SourceCells;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::collections::BTreeSet;
+use alloc::vec;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::identity::RecordIdentity;
+use extraction_core_record::objects::object::definition::unit::UnitKind;
+use extraction_core_record::race::Race;
 use extraction_core_rule::game_data::GameData;
-use std::collections::BTreeSet;
-use std::vec;
-use warcraft_core_race::Race;
-use warcraft_core_unit::UnitKind;
 
 const ITEM_MARK: &str = "1";
 const CREEP_RACE: &str = "creeps";

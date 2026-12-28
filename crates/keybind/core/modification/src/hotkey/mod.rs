@@ -5,13 +5,13 @@ mod tier;
 
 pub use card::CardHotkeys;
 pub use conflict::HotkeyConflict;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_catalog::Catalog;
 use keybind_core_custom_keys::CustomKeys;
 use keybind_core_hotkey::{AbilityIdentity, ButtonRole, Hotkey, HotkeyTarget, HotkeyToken};
 pub use policy::HotkeyPolicy;
 pub use tier::UpgradeTiers;
-use warcraft_core_catalog::Catalog;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct HotkeyAssignment {
@@ -91,13 +91,14 @@ impl From<(HotkeyTarget, Option<HotkeyToken>)> for HotkeyAssignment {
 mod tests {
     use super::*;
     use crate::position::tests::fixture::custom_keys_factory;
+    use alloc::string::ToString;
     use fixture::token_factory;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
-    use warcraft_core_identity::ObjectIdentity;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
+    use keybind_core_identity::ObjectIdentity;
 
     mod fixture {
         use keybind_core_hotkey::{AbilityIdentity, ButtonRole, HotkeyTarget, HotkeyToken};
-        use warcraft_core_identity::ObjectIdentity;
+        use keybind_core_identity::ObjectIdentity;
 
         pub(super) fn token_factory(text: &str) -> HotkeyToken {
             text.parse().unwrap()

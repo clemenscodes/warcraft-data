@@ -1,10 +1,10 @@
+use crate::command_card::GridRole;
+use crate::custom_keys::CustomKeys;
+use crate::identity::ObjectIdentity;
+use crate::slot::SlotIdentity;
 use crate::slot::detail::SlotDetail;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::query::Query;
-use keybind_core_command_card::GridRole;
-use keybind_core_custom_keys::CustomKeys;
-use keybind_core_slot::SlotIdentity;
-use warcraft_core_identity::ObjectIdentity;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::query::Query;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct SlotDetailQuery<'keys> {

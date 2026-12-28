@@ -1,7 +1,7 @@
+use crate::aggregator::aggregation::AggregationError;
+use crate::aggregator::source_file::SourceFileError;
 use crate::archive::paths::path::ArchivePath;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use extraction_core_aggregation::AggregationError;
-use extraction_core_rule::source_file::SourceFileError;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use std::fmt;
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -71,7 +71,9 @@ mod tests {
     #[test]
     fn every_error_names_its_cause() {
         let source_path = archive_path::ArchivePath::from("units/a.txt");
-        let source_error = SourceFile::try_from((source_path, &[0xFF][..])).unwrap_err();
+        let source_error = SourceFile::try_from((source_path, &[0xFF][..]))
+            .map_err(SourceFileError::from)
+            .unwrap_err();
         let source_text = source_error.to_string();
         let aggregation_error = AggregationError::UnitAbsence;
         let aggregation_text = aggregation_error.to_string();

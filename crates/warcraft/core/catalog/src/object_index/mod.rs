@@ -1,8 +1,8 @@
-use crate::element_index::ElementIndex;
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::collections::BTreeMap;
+use alloc::collections::BTreeMap;
+use alloc::vec::Vec;
+use domain_driven_design_application::entity::Entity;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use warcraft_core_ability::AbilityDefinition;
 use warcraft_core_identity::ObjectIdentity;
 use warcraft_core_object::{Object, ObjectKind};
@@ -10,7 +10,7 @@ use warcraft_core_unit::UnitDefinition;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub(crate) struct ObjectIndex {
-    element_index: ElementIndex<Object>,
+    objects: Vec<Object>,
 }
 
 impl Layer for ObjectIndex {
@@ -25,15 +25,15 @@ impl From<Vec<Object>> for ObjectIndex {
             .into_iter()
             .map(|object| (*object.identity(), object));
         let identity_objects: BTreeMap<ObjectIdentity, Object> = entries.collect();
-        let objects: Vec<Object> = identity_objects.into_values().collect();
-        let element_index = ElementIndex::from(objects);
-        Self { element_index }
+        Self {
+            objects: identity_objects.into_values().collect(),
+        }
     }
 }
 
 impl ObjectIndex {
     pub(crate) fn objects(&self) -> &[Object] {
-        self.element_index.elements()
+        &self.objects
     }
 
     pub(crate) fn unit_objects(&self) -> impl Iterator<Item = (&Object, &UnitDefinition)> {
@@ -44,7 +44,12 @@ impl ObjectIndex {
     }
 
     pub(crate) fn maybe_text_object(&self, text: &str) -> Option<&Object> {
-        self.element_index.maybe_element(text)
+        let rank = self
+            .objects
+            .partition_point(|object| object.identity().compare_text(text).is_lt());
+        self.objects
+            .get(rank)
+            .filter(|object| object.identity().compare_text(text).is_eq())
     }
 
     pub(crate) fn maybe_object(&self, identity: ObjectIdentity) -> Option<&Object> {
@@ -71,6 +76,8 @@ impl ObjectIndex {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+    use alloc::string::String;
+    use alloc::vec;
     use warcraft_core_object::ObjectBlueprint;
 
     pub(crate) mod fixture {
@@ -115,6 +122,25 @@ pub(crate) mod tests {
         let object_index = ObjectIndex::from(objects.to_vec());
 
         assert_eq!(object_index.objects(), &objects[1..]);
+    }
+
+    #[test]
+    fn a_text_reaches_its_object_in_every_case() {
+        let object_index = fixture::object_index_factory();
+
+        let objects = ["HPEA", "hPal", "hfoo"].map(|text| object_index.maybe_text_object(text));
+
+        let identities = objects.map(|object| object.map(|object| object.identity().text()));
+        assert_eq!(identities, [Some("hpea"), Some("Hpal"), Some("hfoo")]);
+    }
+
+    #[test]
+    fn a_text_without_an_object_reaches_none() {
+        let object_index = fixture::object_index_factory();
+
+        let objects = ["hpe", "zzzz", ""].map(|text| object_index.maybe_text_object(text));
+
+        assert_eq!(objects, [None, None, None]);
     }
 
     #[test]

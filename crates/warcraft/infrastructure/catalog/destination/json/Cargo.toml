@@ -1,0 +1,18 @@
+[package]
+name = "warcraft_infrastructure_catalog_destination_json"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "The port of the destination of the catalog filled with the document of the game data in JSON."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_application.workspace = true
+warcraft_application.workspace = true
+warcraft_infrastructure_catalog_source_json.workspace = true

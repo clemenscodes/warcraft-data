@@ -1,7 +1,7 @@
 # keybind_core_slot
 
 The slots of a command card and what each one contains. `SlotIdentity` is an `Identifier` of
-`domain_driven_design_core` that names what a slot shows: an ability, the off state of an ability or
+`domain_driven_design_application` that names what a slot shows: an ability, the off state of an ability or
 a command. `CommandCard` is a `ValueObject`: the grid of the buttons of a unit, with a slot or none in
 each cell. `CardContext` is the card a slot belongs to.
 

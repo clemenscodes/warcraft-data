@@ -6,7 +6,7 @@ pub mod generator;
 mod preview;
 
 pub use collection::Templates;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 pub use preview::TemplatePreview;
 use std::sync::Arc;
 

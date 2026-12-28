@@ -1,11 +1,11 @@
+use crate::catalog::Catalog;
+use crate::command_card::UnitGrids;
+use crate::custom_keys::CustomKeys;
+use crate::identity::ObjectIdentity;
 use crate::template::catalog::TemplateCatalog;
 use crate::template::{TemplatePreview, Templates};
-use domain_driven_design_core::application_service::ApplicationService;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use keybind_core_command_card::UnitGrids;
-use keybind_core_custom_keys::CustomKeys;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
+use domain_driven_design_application::application_service::ApplicationService;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 const PREVIEW_UNIT: ObjectIdentity = ObjectIdentity::new("Hamg");
 
@@ -55,11 +55,11 @@ impl<TemplateCatalogType: TemplateCatalog> TemplateGallery<TemplateCatalogType> 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::catalog::tests::fixture::catalog_factory;
     use crate::template::tests::fixture::template_factory;
-    use domain_driven_design_core::adapter::Adapter;
-    use domain_driven_design_core::layer::InfrastructureLayer;
-    use domain_driven_design_core::port::{DrivenPort, Port};
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use domain_driven_design_application::adapter::Adapter;
+    use domain_driven_design_application::layer::InfrastructureLayer;
+    use domain_driven_design_application::port::{DrivenPort, Port};
 
     mod helper {
         use super::*;

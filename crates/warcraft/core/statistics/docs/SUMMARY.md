@@ -5,6 +5,7 @@
 - [The statistics of a unit](./statistics/README.md)
 - [The blueprint](./blueprint/README.md)
 - [The armor](./armor/README.md)
+  - [The falloff of an armor](./armor/falloff/README.md)
 - [The attack](./attack/README.md)
   - [The range of an attack](./attack/range/README.md)
   - [The speed of an attack](./attack/speed/README.md)

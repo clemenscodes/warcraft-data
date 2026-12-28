@@ -1,5 +1,5 @@
 use crate::template::Templates;
-use domain_driven_design_core::port::DrivenPort;
+use domain_driven_design_application::port::DrivenPort;
 
 pub trait TemplateCatalog: DrivenPort {
     type TemplateCatalogError;

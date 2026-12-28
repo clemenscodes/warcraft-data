@@ -1,0 +1,17 @@
+[package]
+name = "keybind_core_unit"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+license.workspace = true
+description = "What a command card reads of a unit: its kind, its commands, its abilities and its products."
+
+[lints]
+workspace = true
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+domain_driven_design_application.workspace = true
+keybind_core_identity.workspace = true

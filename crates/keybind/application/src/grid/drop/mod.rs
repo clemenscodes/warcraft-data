@@ -1,9 +1,9 @@
 mod query;
 
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use crate::catalog::Catalog;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 pub use query::DropQuery;
-use warcraft_core_catalog::Catalog;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum DropDecision {
@@ -34,11 +34,11 @@ impl From<(&Catalog, DropQuery<'_>)> for DropDecision {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::catalog::tests::fixture::catalog_factory;
     use crate::grid::GridBehavior;
     use crate::grid::query::tests::fixture::{coordinate_factory, custom_keys_factory};
-    use keybind_core_slot::SlotIdentity;
-    use keybind_core_slot::tests::fixture::{ability_factory, command_factory};
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use crate::slot::SlotIdentity;
+    use crate::slot::identity::tests::fixture::{ability_factory, command_factory};
 
     const KEYS_TEXT: &str = r#"[AHds]
 Buttonpos=0,0

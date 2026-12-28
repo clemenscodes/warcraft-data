@@ -3,17 +3,18 @@ mod position_collision;
 mod unit_collisions;
 
 use crate::catalog_names::CatalogNames;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
+use alloc::vec::Vec;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 pub use hotkey_collision::HotkeyCollision;
+use keybind_core_catalog::Catalog;
 use keybind_core_command_card::CatalogGrids;
 use keybind_core_custom_keys::CustomKeys;
+use keybind_core_identity::ObjectIdentity;
 use keybind_core_layout::GridLayout;
 pub use position_collision::PositionCollision;
-use std::fmt;
 pub use unit_collisions::UnitCollisions;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct UnitCollisionReport {
@@ -85,24 +86,29 @@ impl fmt::Display for UnitCollisionReport {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+    use alloc::format;
+    use alloc::string::ToString;
+    use alloc::vec;
     use keybind_core_command_card::GridRole;
-    use warcraft_core_key::letter::Letter;
+    use keybind_core_key::letter::Letter;
 
     pub(crate) mod fixture {
         use crate::catalog_names::tests::fixture::object_factory;
         use crate::unit_report::UnitCollisionReport;
-        use keybind_core_command_card::CatalogGrids;
-        use keybind_core_custom_keys::CustomKeys;
-        use keybind_core_layout::GridLayout;
-        use warcraft_core_ability::{
+        use alloc::string::String;
+        use alloc::vec;
+        use keybind_core_ability::{
             AbilityBlueprint, AbilityDefinition, OffState, OffStateBlueprint,
         };
-        use warcraft_core_catalog::tests::fixture::catalog_factory;
-        use warcraft_core_catalog::{Catalog, CatalogBlueprint};
-        use warcraft_core_grid::{Column, Coordinate, Row};
-        use warcraft_core_identity::ObjectIdentity;
-        use warcraft_core_object::{Object, ObjectBlueprint, ObjectDefinition};
-        use warcraft_core_unit::{UnitBlueprint, UnitDefinition, UnitKind};
+        use keybind_core_catalog::tests::fixture::catalog_factory;
+        use keybind_core_catalog::{Catalog, CatalogBlueprint};
+        use keybind_core_command_card::CatalogGrids;
+        use keybind_core_custom_keys::CustomKeys;
+        use keybind_core_grid::{Column, Coordinate, Row};
+        use keybind_core_identity::ObjectIdentity;
+        use keybind_core_layout::GridLayout;
+        use keybind_core_object::{Object, ObjectBlueprint, ObjectDefinition};
+        use keybind_core_unit::{UnitBlueprint, UnitDefinition, UnitKind};
 
         pub(crate) fn unit_report_factory(text: &str) -> UnitCollisionReport {
             let catalog = catalog_factory();

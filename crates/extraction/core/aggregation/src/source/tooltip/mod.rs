@@ -1,7 +1,9 @@
 use crate::text::legible_text::LegibleText;
 use crate::text::placeholder::PlaceholderText;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_rule::game_data::GameData;
 use extraction_core_rule::object::text::ObjectText;
 use extraction_core_section::assignments::assignment::value::list::ValueList;

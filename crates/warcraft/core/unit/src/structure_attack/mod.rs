@@ -1,5 +1,5 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::specification::{CandidateDecision, Specification};
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::specification::{CandidateDecision, Specification};
 use warcraft_core_identity::ObjectIdentity;
 
 const ARMED_STRUCTURES: [ObjectIdentity; 12] = [

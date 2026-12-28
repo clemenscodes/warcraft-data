@@ -1,9 +1,9 @@
 use crate::token::HotkeyToken;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::fmt;
-use warcraft_core_key::KeyCode;
-use warcraft_core_key::mouse::MouseButton;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_key::KeyCode;
+use keybind_core_key::mouse::MouseButton;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
 pub struct VirtualKey {
@@ -53,6 +53,7 @@ impl fmt::Display for VirtualKey {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
 
     #[test]
     fn a_virtual_key_contains_and_reads_as_its_code() {

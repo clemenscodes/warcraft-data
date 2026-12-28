@@ -1,6 +1,6 @@
 use crate::content::FileContent;
-use domain_driven_design_core::port::DrivenPort;
-use extraction_core_image::Image;
+use crate::image::Image;
+use domain_driven_design_application::port::DrivenPort;
 
 pub trait ImageEncoder: DrivenPort {
     type ImageEncoderError;
@@ -14,10 +14,10 @@ pub trait ImageEncoder: DrivenPort {
 pub(crate) mod tests {
     pub(crate) mod fixture {
         use crate::content::FileContent;
-        use domain_driven_design_core::adapter::Adapter;
-        use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-        use domain_driven_design_core::port::{DrivenPort, Port};
-        use extraction_core_image::Image;
+        use crate::image::Image;
+        use domain_driven_design_application::adapter::Adapter;
+        use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+        use domain_driven_design_application::port::{DrivenPort, Port};
 
         #[derive(Default)]
         pub(crate) struct ImageEncoder {

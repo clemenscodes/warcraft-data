@@ -1,7 +1,7 @@
 mod representation;
 
 use crate::file_destination::path::DestinationPath;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 pub use representation::Representation;
 

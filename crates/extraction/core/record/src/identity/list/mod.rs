@@ -1,8 +1,9 @@
 use crate::identity::RecordIdentity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::slice;
-use std::vec;
+use alloc::vec;
+use alloc::vec::Vec;
+use core::slice;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct IdentityList {
@@ -62,6 +63,8 @@ impl<'list> IntoIterator for &'list IdentityList {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::String;
+    use alloc::string::ToString;
 
     mod fixture {
         use super::*;

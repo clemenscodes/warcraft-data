@@ -2,13 +2,13 @@ mod error;
 mod pixel_format;
 
 use ddsfile::Dds;
-use domain_driven_design_core::adapter::Adapter;
-use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-use domain_driven_design_core::port::{DrivenPort, Port};
+use domain_driven_design_application::adapter::Adapter;
+use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+use domain_driven_design_application::port::{DrivenPort, Port};
 use extraction_application::content::FileContent;
+use extraction_application::image::Image;
 use extraction_application::image::decoder;
-use extraction_core_image::Image;
-use extraction_core_image::size::ImageSize;
+use extraction_application::image::size::ImageSize;
 use pixel_format::PixelFormat;
 
 pub use error::ImageDecoderError;
@@ -45,8 +45,8 @@ impl decoder::ImageDecoder for ImageDecoder {
 mod tests {
     use super::*;
     use ddsfile::{AlphaMode, D3D10ResourceDimension, DxgiFormat, NewDxgiParams};
+    use extraction_application::image::color_space::ColorSpace;
     use extraction_application::image::decoder::ImageDecoder as _;
-    use extraction_core_image::color_space::ColorSpace;
 
     mod fixture {
         use super::*;

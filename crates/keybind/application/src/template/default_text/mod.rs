@@ -8,11 +8,11 @@ use crate::template::default_text::group::SectionGroup;
 use crate::template::default_text::object_section::ObjectSection;
 use crate::template::default_text::system_section::SystemSection;
 
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_object::Object;
+use crate::catalog::Catalog;
+use domain_driven_design_application::entity::Entity;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
+use keybind_core_object::Object;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct DefaultText {
@@ -27,6 +27,7 @@ impl ReadModel for DefaultText {}
 
 impl From<&Catalog> for DefaultText {
     fn from(catalog: &Catalog) -> Self {
+        let catalog = catalog.content();
         let mut objects: Vec<&Object> = catalog.objects().iter().collect();
         objects.sort_by_key(|object| {
             let section_group = SectionGroup::from(object.definition());
@@ -53,11 +54,11 @@ impl DefaultText {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
-    use warcraft_core_hotkey::{
+    use crate::catalog::tests::fixture::catalog_factory;
+    use keybind_core_identity::ObjectIdentity;
+    use keybind_core_system_hotkey::{
         HotkeyModifier, SystemHotkey, SystemHotkeyBlueprint, SystemHotkeyClass,
     };
-    use warcraft_core_identity::ObjectIdentity;
 
     mod fixture {
         use super::*;
@@ -181,7 +182,8 @@ mod tests {
         let catalog = catalog_factory();
         let default_text = DefaultText::from(&catalog);
 
-        let mut objects = catalog.objects().iter().filter(|object| {
+        let core_catalog = catalog.content();
+        let mut objects = core_catalog.objects().iter().filter(|object| {
             let header = format!("[{}]\n", object.identity());
             !default_text.text().contains(&header)
         });

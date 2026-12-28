@@ -20,13 +20,14 @@ passes these stages, and the first one with the wrong value contains the defect:
 2. The rule. A path it does not recognize, a column with a new name and a number in another unit lose a value
    without an error.
 3. The aggregation, which resolves texts and icons, separates buttons and leaves objects out.
-4. The destination, which translates the record into the document.
+4. The destination, whose adapter translates the record into the one of the catalog, and the adapter that
+   writes the document.
 
 A test with a small file of the same form then shows the defect, before the code changes. An object that is
 absent is found the same way: its row in the file, its entry in the game data, its record in the catalog.
 
 ## A new value
 
-A value that a file states and the catalog lacks is a field of the type of its rule, of the record and of the
-document. The destination destructures every record, so it does not compile until it handles a new field of the
-record, nor until it fills a new field of the document. A file that no rule reads needs a rule of its own.
+A value that a file states and the catalog lacks is a field of the type of its rule, of the record, of the record
+of the catalog and of its document. The translation into the record of the catalog destructures every record, so
+it does not compile until it handles a new field of the one and fills a new field of the other. A file that no rule reads needs a rule of its own.

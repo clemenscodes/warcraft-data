@@ -1,19 +1,14 @@
 use crate::tier::UnitTiers;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use warcraft_core_ability::TalentVariant;
+use alloc::vec::Vec;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use warcraft_core_balance::GameplayConstants;
-use warcraft_core_hotkey::{SectionHotkeys, SystemHotkey};
 use warcraft_core_object::Object;
 use warcraft_core_upgrade::UnitSwap;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct CatalogBlueprint {
     pub objects: Vec<Object>,
-    pub default_hotkeys: Vec<SectionHotkeys>,
-    pub localized_hotkeys: Vec<SectionHotkeys>,
-    pub system_hotkeys: Vec<SystemHotkey>,
-    pub talent_variants: Vec<TalentVariant>,
     pub unit_tiers: Vec<UnitTiers>,
     pub unit_swaps: Vec<UnitSwap>,
     pub gameplay_constants: GameplayConstants,
@@ -30,25 +25,20 @@ pub(crate) mod tests {
     pub(crate) mod fixture {
         use crate::blueprint::CatalogBlueprint;
         use crate::tier::UnitTiers;
-        use warcraft_core_ability::{
-            AbilityBlueprint, AbilityClass, AbilityDefinition, OffState, OffStateBlueprint,
-            TalentVariant,
-        };
+        use alloc::string::String;
+        use alloc::vec;
+        use alloc::vec::Vec;
+        use warcraft_core_ability::{AbilityBlueprint, AbilityClass, AbilityDefinition};
         use warcraft_core_balance::{
             AgilityBonuses, DamageEffectiveness, DamageMatrix, DamageMatrixBlueprint,
             GameplayConstants, GameplayConstantsBlueprint, IntelligenceBonuses, StrengthBonuses,
         };
         use warcraft_core_combat::{AttackType, DefenseType, WeaponType};
-        use warcraft_core_command::{CommandBlueprint, CommandDefinition};
         use warcraft_core_grid::{Column, Coordinate, Row};
-        use warcraft_core_hotkey::{
-            HotkeyModifier, SectionHotkeys, SectionHotkeysBlueprint, SystemHotkey,
-            SystemHotkeyBlueprint, SystemHotkeyClass,
-        };
         use warcraft_core_identity::ObjectIdentity;
-        use warcraft_core_item::{ItemClass, ItemDefinition};
         use warcraft_core_object::{
-            Object, ObjectBlueprint, ObjectDefinition, ObjectText, ObjectTextBlueprint,
+            CommandBlueprint, CommandDefinition, ItemClass, ItemDefinition, Object,
+            ObjectBlueprint, ObjectDefinition, ObjectText, ObjectTextBlueprint,
         };
         use warcraft_core_quantity::{
             Armor, Chance, Cooldown, GrowthRate, Multiplier, RegenerationRate,
@@ -70,9 +60,6 @@ pub(crate) mod tests {
                 command_objects_factory(),
             ]
             .concat();
-            let talent_variants = [("AHg1", "AHgr"), ("AHh1", "AHhr")].map(|(talent, ability)| {
-                TalentVariant::from((ObjectIdentity::new(talent), ObjectIdentity::new(ability)))
-            });
             let unit_tiers = [
                 &["ndr1", "ndr2", "ndr3"][..],
                 &["Nalm", "Nal2", "Nal3"][..],
@@ -101,10 +88,6 @@ pub(crate) mod tests {
             );
             CatalogBlueprint {
                 objects,
-                default_hotkeys: default_hotkeys_factory(),
-                localized_hotkeys: localized_hotkeys_factory(),
-                system_hotkeys: system_hotkeys_factory(),
-                talent_variants: talent_variants.to_vec(),
                 unit_tiers: unit_tiers.to_vec(),
                 unit_swaps: unit_swaps.to_vec(),
                 gameplay_constants: gameplay_constants_factory(),
@@ -197,10 +180,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Basic worker unit. Can harvest gold and lumber, build structures and Repair. Can become Militia. Attacks land units and trees.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("hfoo"),
@@ -234,10 +215,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Versatile foot soldier. Can learn the Defend ability. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Hpal"),
@@ -284,13 +263,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Warrior Hero, exceptional at defense and augmenting nearby friendly troops. Can learn Holy Light, Divine Shield, Devotion Aura and Resurrection. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightCenter,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("hbar"),
@@ -318,10 +295,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Primary troop production building. Trains Footmen, Riflemen and Knights. Also contains the Defend, Long Rifles, Animal War Training, and Sundering Blades upgrades.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftCenter, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("htow"),
@@ -349,7 +324,6 @@ pub(crate) mod tests {
                         ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("hkee"),
@@ -403,13 +377,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Upgrade to Castle to enable the production of additional types of structures and units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("hhou"),
@@ -435,13 +407,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Provides food, which increases the maximum number of units that can be trained.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
                         Row::Middle,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("hgtw"),
@@ -476,13 +446,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Primary defensive structure. Can learn the Magic Sentry ability. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("hmil"),
@@ -550,10 +518,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Long-range siege weaponry. Exceptional damage versus buildings, but slow and vulnerable. Can learn the Fragmentation Shards and Flare abilities. Attacks land units and trees.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftCenter, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("hmtt"),
@@ -587,13 +553,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Heavily armored vehicle, effective at destroying buildings. Can be upgraded with the Barrage ability. Attacks buildings.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightCenter,
                         Row::Top,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("hrtt"),
@@ -628,13 +592,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Heavily armored vehicle, effective at destroying buildings. Has the Barrage ability, which fires rockets at nearby enemy air units. Attacks buildings.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightCenter,
                         Row::Top,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("hphx"),
@@ -687,13 +649,11 @@ pub(crate) mod tests {
                     text: ObjectText::from(ObjectTextBlueprint {
                         tip_levels: texts(["Build Altar of Kings"]),
                         ubertip_levels: texts(["Summons Heroes. Revives slain Heroes."]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftCenter,
                         Row::Middle,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("hars"),
@@ -721,13 +681,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Trains Priests, Sorceresses, and Spellbreakers. Also contains spell upgrades for Priests and Sorceresses, Control Magic, and Magic Sentry.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightCenter,
                         Row::Middle,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("hbla"),
@@ -754,10 +712,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Contains upgrades for improved armor, weaponry and gunpowder.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::RightEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("opeo"),
@@ -795,10 +751,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Basic worker unit. Can harvest gold and lumber, build structures, and Repair. Can also go inside Burrows to give it an attack. Attacks land units and trees.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("ohun"),
@@ -830,10 +784,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Versatile spear-thrower, effective against air units. Can learn Troll Regeneration. Can be upgraded to Berserker, which has the Berserk ability. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftCenter, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("otbk"),
@@ -867,10 +819,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Versatile spear-thrower, effective against air units. Has the Berserk ability, which allows it to deal more damage, but take more damage when attacked. Can learn Troll Regeneration. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftCenter, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("otto"),
@@ -898,13 +848,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Trains Spirit Walkers and Tauren. Also contains upgrades for Spirit Walkers and Tauren.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("osw1"),
@@ -1026,10 +974,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Primary structure, used to train Wisps and entangle gold mines. Can be upgraded to Tree of Ages and then Tree of Eternity to enable the production of additional types of structures and units. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("etoa"),
@@ -1067,13 +1013,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Upgrade to Tree of Ages to enable the production of additional types of structures and units. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("eaom"),
@@ -1111,7 +1055,6 @@ pub(crate) mod tests {
                         ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftCenter, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("ewsp"),
@@ -1142,10 +1085,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Basic worker unit. Can harvest gold and lumber, create Night Elf buildings and Renew. Can Detonate to dispel magic, hurt summoned creatures and drain mana in an area.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("egol"),
@@ -1171,7 +1112,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "A cluster of roots that allows wisps to mine gold from goldmines.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -1222,13 +1162,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Cunning Hero, adept at maneuvering through battles. Can learn Immolation, Evasion, Mana Burn, and Metamorphosis. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("etrp"),
@@ -1264,10 +1202,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Defensive Ancient. When rooted in the ground, can hurl enormous rocks at nearby enemy units. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::RightEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("unpl"),
@@ -1295,10 +1231,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Primary structure, used to train Acolytes and receive lumber gathered by Ghouls. Can be upgraded to Halls of the Dead and then Black Citadel to enable the production of additional types of structures and units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("uaco"),
@@ -1338,10 +1272,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Basic worker. Can summon structures, harvest gold, and Restore. Acolytes may be sacrificed at a Sacrificial Pit to create Shades. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("ucry"),
@@ -1375,10 +1307,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Ranged combat support creature. Can learn the Web, and Burrow abilities. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftCenter, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("ucrm"),
@@ -1404,10 +1334,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Ranged combat support creature. Can learn the Web, and Burrow abilities. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftCenter, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("uobs"),
@@ -1442,13 +1370,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Fortified statue that can help replenish the life and mana of your army. Can initially cast Spirit Touch and Essence of Blight, and learn the Destroyer Form ability. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightCenter,
                         Row::Top,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("ubsp"),
@@ -1484,7 +1410,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Large flying unit that must consume magic to sustain its mana. Excellent at destroying enemy casters and clusters of ground forces. Destroyers have Magic and Spell Immunity, Devour Magic, Absorb Mana, and Orb of Annihilation. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -1650,7 +1575,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Poorly engineered mechanical goblin melee warrior. Detonates after a certain period of time. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -1685,7 +1609,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Poorly engineered mechanical goblin melee warrior. Detonates after a certain period of time. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -1720,7 +1643,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Poorly engineered mechanical goblin melee warrior. Detonates after a certain period of time. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -1755,7 +1677,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Poorly engineered mechanical goblin melee warrior. Detonates after a certain period of time. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -1806,13 +1727,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Warrior Hero, known for offensive and defensive versatility. Can learn Healing Spray, Chemical Rage, Acid Bomb and Transmute. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Nal2"),
@@ -1862,13 +1781,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Warrior Hero, known for offensive and defensive versatility. Can learn Healing Spray, Chemical Rage, Acid Bomb and Transmute. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Nal3"),
@@ -1918,13 +1835,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Warrior Hero, known for offensive and defensive versatility. Can learn Healing Spray, Chemical Rage, Acid Bomb and Transmute. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Nalm"),
@@ -1974,13 +1889,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Warrior Hero, known for offensive and defensive versatility. Can learn Healing Spray, Chemical Rage, Acid Bomb and Transmute. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("ngme"),
@@ -2041,10 +1954,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Large brutal warrior of the Ogre Legion. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::RightEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("nmer"),
@@ -2342,13 +2253,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Cunning Hero, exceptional at disrupting battles and enduring damage. Can learn Pocket Factory, Cluster Rockets, Engineering Upgrade and Robo-Goblin. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightCenter,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Ntin"),
@@ -2397,13 +2306,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Cunning Hero, exceptional at disrupting battles and enduring damage. Can learn Pocket Factory, Cluster Rockets, Engineering Upgrade and Robo-Goblin. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightCenter,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Huth"),
@@ -2513,10 +2420,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Long-range siege weaponry. Effective against buildings but slow and vulnerable. Can learn the Burning Oil ability. Attacks land units and trees.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("hctw"),
@@ -2551,13 +2456,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Heavy defensive structure. Particularly effective against clusters of troops. Can learn Fragmentation Shards and Magic Sentry ability. Attacks land units and trees.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftCenter,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("nctl"),
@@ -2595,10 +2498,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Primary structure, used to train Wisps and entangle gold mines. Can be upgraded to Corrupted Tree of Ages and then Corrupted Tree of Eternity to enable the production of additional types of structures and units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("ncta"),
@@ -2636,13 +2537,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Upgrade to Corrupted Tree of Ages to enable the production of additional types of structures and units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("ncte"),
@@ -2679,13 +2578,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Upgrade to Corrupted Tree of Eternity to enable the production of additional types of structures and units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("ncaw"),
@@ -2758,10 +2655,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Defensive Ancient. When rooted in the ground, can hurl enormous rocks at nearby enemy units. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::RightEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Hleo"),
@@ -2859,10 +2754,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Explosive team of goblin sappers. Particularly effective against buildings. Can Kaboom land units and trees.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("nzep"),
@@ -2886,10 +2779,8 @@ pub(crate) mod tests {
                     text: ObjectText::from(ObjectTextBlueprint {
                         tip_levels: texts(["Hire Zeppelin"]),
                         ubertip_levels: texts(["Flying air-transport."]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("ngir"),
@@ -2924,7 +2815,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Medium melee unit made of iron. Excellent at harvesting large amounts of lumber. Attacks land units and trees.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -2960,13 +2850,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Flying attack creature. Can learn the Stone Form ability. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightCenter,
                         Row::Top,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("nfsh"),
@@ -3000,7 +2888,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "High Priest of healing magic. Hurls fiery missiles. Can cast Abolish Magic and Inner Fire. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3036,7 +2923,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "High Priest of healing magic. Can cast Abolish Magic and Frost Armor. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3066,10 +2952,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Primary troop production building. Trains Grunts, Headhunters and Demolishers. Also contains the Brute Strength, Berserker, Troll Regeneration, and Burning Oil upgrades.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftCenter, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("ogru"),
@@ -3103,10 +2987,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Brutish Orc warrior. Can learn Brute Strength. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("unp1"),
@@ -3143,13 +3025,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Upgrade to Halls of the Dead to enable the production of additional types of structures and units. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("unp2"),
@@ -3186,13 +3066,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Upgrade to Black Citadel to enable the production of additional types of structures and units. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Nfir"),
@@ -3241,13 +3119,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Mystical Hero, adept at disrupting spells and dealing large amounts of fire damage. Can learn Soul Burn, Summon Lava Spawn, Incinerate and Volcano. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightEdge,
                         Row::Middle,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Eevi"),
@@ -3351,10 +3227,8 @@ pub(crate) mod tests {
                     text: ObjectText::from(ObjectTextBlueprint {
                         tip_levels: texts(["Hire Crystal Arachnathid"]),
                         ubertip_levels: texts(["Light melee unit. Attacks land units."]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("ebsh"),
@@ -3389,13 +3263,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Massive battleship good at destroying enemy ships and bombarding buildings from the sea. Attacks land units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightCenter,
                         Row::Top,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("ndrs"),
@@ -3429,10 +3301,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Heavy ranged unit with Brilliance Aura. Can cast Slow and Healing Wave. Attacks land and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
             ]
         }
@@ -3449,10 +3319,6 @@ pub(crate) mod tests {
                             "Engages enemy flying units first unless ordered otherwise.",
                         )),
                         code: Some(ObjectIdentity::new("Aatp")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            icon: Some(String::from("commandbuttons/btnairattackoff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -3460,10 +3326,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Engages enemy flying units first unless ordered otherwise.",
                         ]),
-                        off_tip: Some(String::from(
-                            "|cffc3dbff|cffc3dbffClick to Deactivate Prioritize.|r|r",
-                        )),
-                        off_ubertip: Some(String::from("Returns to default attack behavior.")),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3488,7 +3350,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "The Phoenix spreads enchanted flames to nearby enemies, dealing 20 damage on impact and burning them for 2 per second over 10 seconds. Its flames burn with such intensity that the Phoenix damages itself as well. When it dies, it creates an egg that will hatch into a Phoenix.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3509,7 +3370,6 @@ pub(crate) mod tests {
                     text: ObjectText::from(ObjectTextBlueprint {
                         tip_levels: texts(["Unload All"]),
                         ubertip_levels: texts(["Unloads all units."]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3527,14 +3387,6 @@ pub(crate) mod tests {
                             "Dispels positive buffs from enemy units, and negative buffs from friendly units. |n|cffffcc00Deals 150 damage to summoned units.|r",
                         )),
                         code: Some(ObjectIdentity::new("Aadm")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::LeftCenter,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btndryaddispelmagicoff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -3542,12 +3394,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Dispels positive buffs from enemy units, and negative buffs from friendly units. Deals 150 damage to summoned units.",
                         ]),
-                        off_tip: Some(String::from(
-                            "|cffc3dbffRight-click to activate auto-casting.|r",
-                        )),
-                        off_ubertip: Some(String::from(
-                            "|cffc3dbffRight-click to deactivate auto-casting.|r",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3565,14 +3411,6 @@ pub(crate) mod tests {
                             "Creates a shield of frost around a target friendly unit. The shield adds 3 armor and slows melee units that attack it for 3 seconds. |nLasts 45 seconds.",
                         )),
                         code: Some(ObjectIdentity::new("AUfu")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::LeftCenter,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnfrostarmoroff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -3580,12 +3418,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Creates a shield of frost around a target friendly unit. The shield adds 3 armor and slows melee units that attack it for 3 seconds. Lasts 45 seconds.",
                         ]),
-                        off_tip: Some(String::from(
-                            "|cffc3dbffRight-click to activate auto-casting.|r",
-                        )),
-                        off_ubertip: Some(String::from(
-                            "|cffc3dbffRight-click to deactivate auto-casting.|r",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3600,15 +3432,8 @@ pub(crate) mod tests {
                             Column::LeftEdge,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::LeftEdge,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
                             "Wreaths an enemy unit in magical flames which cause 5 damage per second, prevent the casting of spells, and reduce attack damage by 75%.|nLasts 16 seconds.",
-                        )),
-                        research_ubertip: Some(String::from(
-                            "Wreaths an enemy unit in magical flames which cause damage over time, prevent the casting of spells, and reduce attack damage by 75%.|n|n|cffffcc00Level 1|r - 80 damage over 16 seconds.|n|cffffcc00Level 2|r - 200 damage over 18 seconds.|n|cffffcc00Level 3|r - 340 damage over 20 seconds.|n|nSoul Burn lasts roughly half as long on Heroes.",
                         )),
                         code: Some(ObjectIdentity::new("ANso")),
                         ..AbilityBlueprint::default()
@@ -3624,7 +3449,6 @@ pub(crate) mod tests {
                             "Wreaths an enemy unit in magical flames which cause 11.11 damage per second, prevent the casting of spells, and reduce attack damage by 75%. Lasts 18 seconds.",
                             "Wreaths an enemy unit in magical flames which cause 17 damage per second, prevent the casting of spells, and reduce attack damage by 75%. Lasts 20 seconds.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3639,15 +3463,8 @@ pub(crate) mod tests {
                             Column::LeftCenter,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::LeftCenter,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
                             "Summons a Lava Spawn, a resilient and deadly fire creature. As a Lava Spawn deals damage, it consumes the flesh of its target, thereby fueling its fires and eventually splitting into two healthy Lava Spawns.|n|nHas 425 hit points and deals 11 - 27 damage.|nLasts 70 seconds.|n|n|cffffcc00Attacks ground and air units.|r",
-                        )),
-                        research_ubertip: Some(String::from(
-                            "Summons a Lava Spawn, a resilient and deadly fire creature. As a Lava Spawn deals damage, it consumes the flesh of its target, eventually splitting into two healthy Lava Spawns.|nLasts 70 seconds.|n|n|cffffcc00Level 1|r - 425 hit points, 11 - 27 damage.|n|cffffcc00Level 2|r - 550 hit points, 21 - 45 damage.|n|cffffcc00Level 3|r - 700 hit points, 32 - 56 damage.|n|n|cffffcc00Attacks ground and air units.|r",
                         )),
                         code: Some(ObjectIdentity::new("ANlm")),
                         morph_unit: Some(ObjectIdentity::new("nlv1")),
@@ -3664,7 +3481,6 @@ pub(crate) mod tests {
                             "Summons a Lava Spawn, a resilient and deadly fire creature. As a Lava Spawn deals damage, it consumes the flesh of its target, thereby fueling its fires and eventually splitting into two healthy Lava Spawns. Has 550 hit points and deals 21 - 45 damage. Lasts 70 seconds. Attacks ground and air units.",
                             "Summons a Lava Spawn, a resilient and deadly fire creature. As a Lava Spawn deals damage, it consumes the flesh of its target, thereby fueling its fires and eventually splitting into two healthy Lava Spawns. Has 700 hit points and deals 32 - 56 damage. Lasts 70 seconds. Attacks ground and air units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3681,18 +3497,7 @@ pub(crate) mod tests {
                         ubertip: Some(String::from(
                             "Each attack made is enhanced with living flames that cling to the target. These flames add 2 damage on the first attack, twice as much on the second attack, three times as much on the third attack, etc.|n|nIf a unit dies while under this effect, it is incinerated, causing up to 30 damage to all nearby hostile units.",
                         )),
-                        research_ubertip: Some(String::from(
-                            "Each attack made is enhanced with living flames that cling to the target. These flames add a small amount of damage on the first attack, twice as much on the second attack, three times as much on the third attack, etc.|n|nIf a unit dies while under this effect, it is incinerated, causing significant damage to all nearby hostile units.|n|n|cffffcc00Level 1|r - 2 bonus damage, 30 incineration damage.|n|cffffcc00Level 2|r - 3 bonus damage, 45 incineration damage.|n|cffffcc00Level 3|r - 4 bonus damage, 60 incineration damage.",
-                        )),
                         code: Some(ObjectIdentity::new("ANia")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::RightCenter,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnincinerateoff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -3706,12 +3511,6 @@ pub(crate) mod tests {
                             "Each attack made is enhanced with living flames that cling to the target. These flames add 3 damage on the first attack, twice as much on the second attack, three times as much on the third attack, etc. If a unit dies while under this effect, it is incinerated, causing up to 45 damage to all nearby hostile units.",
                             "Each attack made is enhanced with living flames that cling to the target. These flames add 4 damage on the first attack, twice as much on the second attack, three times as much on the third attack, etc. If a unit dies while under this effect, it is incinerated, causing up to 60 damage to all nearby hostile units.",
                         ]),
-                        off_tip: Some(String::from(
-                            "|cffc3dbffRight-click to activate auto-casting.|r",
-                        )),
-                        off_ubertip: Some(String::from(
-                            "|cffc3dbffRight-click to deactivate auto-casting.|r",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3721,15 +3520,8 @@ pub(crate) mod tests {
                     icons: texts(["passivebuttons/pasbtnincinerate.blp"]),
                     definition: ObjectDefinition::from(AbilityDefinition::from(AbilityBlueprint {
                         maximum_level: 3,
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::RightCenter,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
                             "Each attack made is enhanced with living flames that cling to the target. These flames add 2 damage on the first attack, twice as much on the second attack, three times as much on the third attack, etc.|n|nIf a unit dies while under this effect, it is incinerated, causing up to 30 damage to all nearby hostile units.",
-                        )),
-                        research_ubertip: Some(String::from(
-                            "Each attack made is enhanced with living flames that cling to the target. These flames add a small amount of damage on the first attack, twice as much on the second attack, three times as much on the third attack, etc.|n|nIf a unit dies while under this effect, it is incinerated, causing significant damage to all nearby hostile units.|n|n|cffffcc00Level 1|r - 2 bonus damage, 30 incineration damage.|n|cffffcc00Level 2|r - 3 bonus damage, 45 incineration damage.|n|cffffcc00Level 3|r - 4 bonus damage, 60 incineration damage.",
                         )),
                         code: Some(ObjectIdentity::new("ANic")),
                         ..AbilityBlueprint::default()
@@ -3745,7 +3537,6 @@ pub(crate) mod tests {
                             "Each attack made is enhanced with living flames that cling to the target. These flames add 3 damage on the first attack, twice as much on the second attack, three times as much on the third attack, etc. If a unit dies while under this effect, it is incinerated, causing up to 45 damage to all nearby hostile units.",
                             "Each attack made is enhanced with living flames that cling to the target. These flames add 4 damage on the first attack, twice as much on the second attack, three times as much on the third attack, etc. If a unit dies while under this effect, it is incinerated, causing up to 60 damage to all nearby hostile units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3761,14 +3552,7 @@ pub(crate) mod tests {
                             Column::RightEdge,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::RightEdge,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
-                            "Causes the ground to erupt into a massive Volcano. Every 3 seconds, a wave of molten rocks is hurled from the Volcano at nearby ground units and buildings, causing 125 damage to each target and stunning it for 2 seconds. Buildings take 2 times more damage from molten rocks than units do.|nLasts 35 seconds.",
-                        )),
-                        research_ubertip: Some(String::from(
                             "Causes the ground to erupt into a massive Volcano. Every 3 seconds, a wave of molten rocks is hurled from the Volcano at nearby ground units and buildings, causing 125 damage to each target and stunning it for 2 seconds. Buildings take 2 times more damage from molten rocks than units do.|nLasts 35 seconds.",
                         )),
                         code: Some(ObjectIdentity::new("ANvc")),
@@ -3780,7 +3564,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Causes the ground to erupt into a massive Volcano. Every 3 seconds, a wave of molten rocks is hurled from the Volcano at nearby ground units and buildings, causing 125 damage to each target and stunning it for 2 seconds. Buildings take 2 times more damage from molten rocks than units do. Lasts 35 seconds.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3798,14 +3581,6 @@ pub(crate) mod tests {
                             "Call all nearby Peasants to the Town Hall to be converted to Militia. |nLasts 42.5 seconds.",
                         )),
                         code: Some(ObjectIdentity::new("Amic")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::RightCenter,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnbacktowork.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -3813,10 +3588,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Call all nearby Peasants to the Town Hall to be converted to Militia. Lasts 42.5 seconds.",
                         ]),
-                        off_tip: Some(String::from("Back to Work")),
-                        off_ubertip: Some(String::from(
-                            "Call all nearby Militia to the Town Hall to be converted to Peasants.",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3834,14 +3605,6 @@ pub(crate) mod tests {
                             "Slows enemy unit's attack rate by 25% and movement speed by 60%. Lasts 20 seconds.",
                         )),
                         code: Some(ObjectIdentity::new("Aslo")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::LeftEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnslowoff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -3849,12 +3612,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Slows enemy unit's attack rate by 25% and movement speed by 60%. Lasts 20 seconds.",
                         ]),
-                        off_tip: Some(String::from(
-                            "|cffc3dbffRight-click to activate auto-casting.|r",
-                        )),
-                        off_ubertip: Some(String::from(
-                            "|cffc3dbffRight-click to deactivate auto-casting.|r",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3878,15 +3635,8 @@ pub(crate) mod tests {
                             Column::RightCenter,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::RightCenter,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
                             "Every attack against Leonid increases his armor by 0.25, to a maximum of 15. Resets after 5 seconds of not being attacked.",
-                        )),
-                        research_ubertip: Some(String::from(
-                            "Every attack against Leonid increases his armor for a short duration.|n|n|cffffcc00Level 1|r - 0.25 bonus armor per stack, maximum of 15 armor. Resets after 5 seconds.|n|cffffcc00Level 2|r - 0.5 bonus armor per stack, maximum of 15 armor. Resets after 5 seconds. |n|cffffcc00Level 3|r - 0.75 bonus armor per stack, maximum of 15 armor. Resets after 5 seconds.|n|cffffcc00Level 4|r - 1 bonus armor per stack, maximum of 15 armor. Resets after 5 seconds. |n|cffffcc00Level 5|r - 1.25 bonus armor per stack, maximum of 15 armor. Resets after 5 seconds.",
                         )),
                         code: Some(ObjectIdentity::new("AHgr")),
                         ..AbilityBlueprint::default()
@@ -3906,7 +3656,6 @@ pub(crate) mod tests {
                             "Every attack against Leonid increases his armor by 1, to a maximum of 15. Resets after 5 seconds of not being attacked.",
                             "Every attack against Leonid increases his armor by 1.25, to a maximum of 15. Resets after 5 seconds of not being attacked.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3920,15 +3669,8 @@ pub(crate) mod tests {
                             Column::LeftEdge,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::LeftEdge,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
                             "Empower the next attack, dealing 100 bonus damage and stunning the target for 2 seconds.",
-                        )),
-                        research_ubertip: Some(String::from(
-                            "Empower the next attack, dealing bonus damage and stunning the target.|n|n|cffffcc00Level 1|r - 100 bonus damage, 2 second stun duration.|n|cffffcc00Level 2|r - 150 bonus damage, 2.25 second stun duration. |n|cffffcc00Level 3|r - 200 bonus damage, 2.5 second stun duration.|n|cffffcc00Level 4|r - 250 bonus damage, 3 second stun duration. |n|cffffcc00Level 5|r - 300 bonus damage, 3.5 second stun duration.",
                         )),
                         code: Some(ObjectIdentity::new("AHhr")),
                         ..AbilityBlueprint::default()
@@ -3948,7 +3690,6 @@ pub(crate) mod tests {
                             "Empower the next attack, dealing 250 bonus damage and stunning the target for 3 seconds.",
                             "Empower the next attack, dealing 300 bonus damage and stunning the target for 3.5 seconds.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3973,7 +3714,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Each attack that does damage to an enemy building also gains resources.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -3998,7 +3738,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Gives a 20% chance to do 2 times total damage on an attack.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4016,14 +3755,6 @@ pub(crate) mod tests {
                             "Mines gold from gold mines and harvests lumber from trees.",
                         )),
                         code: Some(ObjectIdentity::new("Ahar")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::RightEdge,
-                                Row::Middle,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnreturngoods.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -4031,8 +3762,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Mines gold from gold mines and harvests lumber from trees.",
                         ]),
-                        off_tip: Some(String::from("Return Resources")),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4047,19 +3776,10 @@ pub(crate) mod tests {
                             Row::Bottom,
                         ))),
                         code: Some(ObjectIdentity::new("Amil")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::RightCenter,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnbacktowork.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
                         tip_levels: texts(["Call to Arms"]),
-                        off_tip: Some(String::from("Back to Work")),
                         ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
@@ -4078,14 +3798,6 @@ pub(crate) mod tests {
                             "Repairs mechanical units and structures at the cost of resources.",
                         )),
                         code: Some(ObjectIdentity::new("Arep")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::LeftCenter,
-                                Row::Middle,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnrepairoff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -4093,12 +3805,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Repairs mechanical units and structures at the cost of resources.",
                         ]),
-                        off_tip: Some(String::from(
-                            "|cffc3dbffRight-click to activate auto-casting.|r",
-                        )),
-                        off_ubertip: Some(String::from(
-                            "|cffc3dbffRight-click to deactivate auto-casting.|r",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4139,14 +3845,6 @@ pub(crate) mod tests {
                             "Activate to have a 25% chance to reflect Piercing attacks upon the source, and to take only 50% of the damage from attacks that are not reflected. While Defend is active, move speed is reduced by 30%.",
                         )),
                         code: Some(ObjectIdentity::new("Adef")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::LeftEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btndefendstop.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -4154,10 +3852,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Activate to have a 25% chance to reflect Piercing attacks upon the source, and to take only 50% of the damage from attacks that are not reflected. While Defend is active, move speed is reduced by 30%.",
                         ]),
-                        off_tip: Some(String::from("Stop Defend")),
-                        off_ubertip: Some(String::from(
-                            "Deactivate to move at normal speed, but take regular damage from Piercing attacks.",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4202,15 +3896,8 @@ pub(crate) mod tests {
                             Column::LeftEdge,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::LeftEdge,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
                             "A holy light that can heal a friendly living unit for 200 or deal half damage to an enemy Undead unit. Healing pierces spell immunity.",
-                        )),
-                        research_ubertip: Some(String::from(
-                            "A holy light that can heal a friendly living unit or damage an enemy Undead unit. Healing pierces spell immunity. |n|n|cffffcc00Level 1|r - Heals for 200 hit points. |n|cffffcc00Level 2|r - Heals for 400 hit points. |n|cffffcc00Level 3|r - Heals for 600 hit points. ",
                         )),
                         code: Some(ObjectIdentity::new("AHhb")),
                         ..AbilityBlueprint::default()
@@ -4226,7 +3913,6 @@ pub(crate) mod tests {
                             "A holy light that can heal a friendly living unit for 400 or deal half damage to an enemy Undead unit. Healing pierces spell immunity.",
                             "A holy light that can heal a friendly living unit for 600 or deal half damage to an enemy Undead unit. Healing pierces spell immunity.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4241,25 +3927,10 @@ pub(crate) mod tests {
                             Column::LeftCenter,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::LeftCenter,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
                             "An impenetrable shield surrounds this unit, protecting it from all damage and spells for 15 seconds.",
                         )),
-                        research_ubertip: Some(String::from(
-                            "An impenetrable shield surrounds the Paladin, protecting him from all damage and spells for a set amount of time. |n|n|cffffcc00Level 1|r - Lasts 15 seconds. |n|cffffcc00Level 2|r - Lasts 25 seconds. |n|cffffcc00Level 3|r - Lasts 35 seconds.",
-                        )),
                         code: Some(ObjectIdentity::new("AHds")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::LeftCenter,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btndivineshieldoff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -4273,8 +3944,6 @@ pub(crate) mod tests {
                             "An impenetrable shield surrounds this unit, protecting it from all damage and spells for 25 seconds.",
                             "An impenetrable shield surrounds this unit, protecting it from all damage and spells for 35 seconds.",
                         ]),
-                        off_tip: Some(String::from("Deactivate Divine Shield")),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4290,14 +3959,7 @@ pub(crate) mod tests {
                             Column::RightEdge,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::RightEdge,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
-                            "Brings back to life the corpses of 6 friendly nearby units.",
-                        )),
-                        research_ubertip: Some(String::from(
                             "Brings back to life the corpses of 6 friendly nearby units.",
                         )),
                         code: Some(ObjectIdentity::new("AHre")),
@@ -4308,7 +3970,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Brings back to life the corpses of 6 friendly nearby units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4322,15 +3983,8 @@ pub(crate) mod tests {
                             Column::RightCenter,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::RightCenter,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
                             "Gives 2 additional armor to nearby friendly units.",
-                        )),
-                        research_ubertip: Some(String::from(
-                            "Gives additional armor to nearby friendly units. |n|n|cffffcc00Level 1|r - Increases base armor by 2. |n|cffffcc00Level 2|r - Increases base armor by 3.5. |n|cffffcc00Level 3|r - Increases base armor by 5.",
                         )),
                         code: Some(ObjectIdentity::new("AHad")),
                         ..AbilityBlueprint::default()
@@ -4346,7 +4000,6 @@ pub(crate) mod tests {
                             "Gives 3.5 additional armor to nearby friendly units.",
                             "Gives 5 additional armor to nearby friendly units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4357,10 +4010,6 @@ pub(crate) mod tests {
                     definition: ObjectDefinition::from(AbilityDefinition::from(AbilityBlueprint {
                         maximum_level: 1,
                         default_button_position: Some(Coordinate::from((
-                            Column::LeftEdge,
-                            Row::Bottom,
-                        ))),
-                        default_research_button_position: Some(Coordinate::from((
                             Column::LeftEdge,
                             Row::Bottom,
                         ))),
@@ -4379,10 +4028,6 @@ pub(crate) mod tests {
                             Column::LeftEdge,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::LeftEdge,
-                            Row::Bottom,
-                        ))),
                         code: Some(ObjectIdentity::new("AObu")),
                         ..AbilityBlueprint::default()
                     })),
@@ -4398,10 +4043,6 @@ pub(crate) mod tests {
                             Column::LeftEdge,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::LeftEdge,
-                            Row::Bottom,
-                        ))),
                         code: Some(ObjectIdentity::new("AUbu")),
                         ..AbilityBlueprint::default()
                     })),
@@ -4414,10 +4055,6 @@ pub(crate) mod tests {
                     definition: ObjectDefinition::from(AbilityDefinition::from(AbilityBlueprint {
                         maximum_level: 1,
                         default_button_position: Some(Coordinate::from((
-                            Column::LeftEdge,
-                            Row::Bottom,
-                        ))),
-                        default_research_button_position: Some(Coordinate::from((
                             Column::LeftEdge,
                             Row::Bottom,
                         ))),
@@ -4437,15 +4074,8 @@ pub(crate) mod tests {
                             Column::LeftEdge,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::LeftEdge,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
                             "Throws a magical hammer at a target enemy unit, dealing 100 damage and stunning the target for 5 seconds.",
-                        )),
-                        research_ubertip: Some(String::from(
-                            "A magical hammer that is thrown at an enemy unit, causing damage and stunning the target. |n|n|cffffcc00Level 1|r - 100 damage, 5 second stun. |n|cffffcc00Level 2|r - 200 damage, 5 second stun. |n|cffffcc00Level 3|r - 310 damage, 5 second stun.",
                         )),
                         code: Some(ObjectIdentity::new("AHtb")),
                         ..AbilityBlueprint::default()
@@ -4461,7 +4091,6 @@ pub(crate) mod tests {
                             "Throws a magical hammer at a target enemy unit, dealing 200 damage and stunning the target for 5 seconds.",
                             "Throws a magical hammer at a target enemy unit, dealing 310 damage and stunning the target for 5 seconds.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4479,14 +4108,6 @@ pub(crate) mod tests {
                             "Burrows the Ancient's roots into the ground, rendering it immobile, but allowing it to build units. For the Ancient Protector, this allows it to hurl enormous rocks through the air to damage enemy units. Also gives the Ancient Fortified armor.",
                         )),
                         code: Some(ObjectIdentity::new("Aroo")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::RightEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnuproot.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -4494,10 +4115,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Burrows the Ancient's roots into the ground, rendering it immobile, but allowing it to build units. For the Ancient Protector, this allows it to hurl enormous rocks through the air to damage enemy units. Also gives the Ancient Fortified armor.",
                         ]),
-                        off_tip: Some(String::from("Uproot")),
-                        off_ubertip: Some(String::from(
-                            "Allows the Ancient to pull itself up out of the ground so that it can move and engage units in melee combat. Also gives the Ancient Heavy armor.",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4515,14 +4132,6 @@ pub(crate) mod tests {
                             "Burrows the Ancient's roots into the ground, rendering it immobile, but allowing it to build units. For the Ancient Protector, this allows it to hurl enormous rocks through the air to damage enemy units. Also gives the Ancient Fortified armor.",
                         )),
                         code: Some(ObjectIdentity::new("Aroo")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::RightEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnuproot.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -4530,10 +4139,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Burrows the Ancient's roots into the ground, rendering it immobile, but allowing it to build units. For the Ancient Protector, this allows it to hurl enormous rocks through the air to damage enemy units. Also gives the Ancient Fortified armor.",
                         ]),
-                        off_tip: Some(String::from("Uproot")),
-                        off_ubertip: Some(String::from(
-                            "Allows the Ancient to pull itself up out of the ground so that it can move and engage units in melee combat. Also gives the Ancient Heavy armor.",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4558,7 +4163,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Consume a tree to restore 500 hit points over 30 seconds.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4569,10 +4173,6 @@ pub(crate) mod tests {
                     definition: ObjectDefinition::from(AbilityDefinition::from(AbilityBlueprint {
                         maximum_level: 1,
                         default_button_position: Some(Coordinate::from((
-                            Column::RightEdge,
-                            Row::Bottom,
-                        ))),
-                        default_research_button_position: Some(Coordinate::from((
                             Column::RightEdge,
                             Row::Bottom,
                         ))),
@@ -4606,7 +4206,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Entangles the gold mine, allowing Wisps to enter and mine the gold.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4621,14 +4220,6 @@ pub(crate) mod tests {
                             Row::Top,
                         ))),
                         code: Some(ObjectIdentity::new("Aall")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::RightEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnselectherooff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     ..ObjectBlueprint::default()
@@ -4654,19 +4245,10 @@ pub(crate) mod tests {
                             Row::Top,
                         ))),
                         code: Some(ObjectIdentity::new("Aneu")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::RightEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnselectherooff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
                         tip_levels: texts(["Select Hero"]),
-                        off_tip: Some(String::from("Deselect Hero")),
                         ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
@@ -4682,14 +4264,7 @@ pub(crate) mod tests {
                             Column::RightCenter,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::RightCenter,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from("Gives a 10% chance to avoid an attack.")),
-                        research_ubertip: Some(String::from(
-                            "Gives a percent chance to avoid attacks. |n|n|cffffcc00Level 1|r - 10% chance that an opponent misses. |n|cffffcc00Level 2|r - 20% chance that an opponent misses. |n|cffffcc00Level 3|r - 30% chance that an opponent misses.",
-                        )),
                         code: Some(ObjectIdentity::new("AEev")),
                         ..AbilityBlueprint::default()
                     })),
@@ -4704,7 +4279,6 @@ pub(crate) mod tests {
                             "Gives a 20% chance to avoid an attack.",
                             "Gives a 30% chance to avoid an attack.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4719,15 +4293,8 @@ pub(crate) mod tests {
                             Column::LeftEdge,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::LeftEdge,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
                             "Sends a bolt of negative energy that burns up to 50 points of a target enemy unit's mana. The mana combusts, dealing damage equal to the amount of mana burned.",
-                        )),
-                        research_ubertip: Some(String::from(
-                            "Sends a bolt of negative energy that burns a target enemy unit's mana. Burned mana combusts, dealing damage to the target equal to the amount of mana burned. |n|n|cffffcc00Level 1|r - Burns up to 50 mana. |n|cffffcc00Level 2|r - Burns up to 100 mana. |n|cffffcc00Level 3|r - Burns up to 150 mana.",
                         )),
                         code: Some(ObjectIdentity::new("AEmb")),
                         ..AbilityBlueprint::default()
@@ -4743,7 +4310,6 @@ pub(crate) mod tests {
                             "Sends a bolt of negative energy that burns up to 100 points of a target enemy unit's mana. The mana combusts, dealing damage equal to the amount of mana burned.",
                             "Sends a bolt of negative energy that burns up to 150 points of a target enemy unit's mana. The mana combusts, dealing damage equal to the amount of mana burned.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4757,25 +4323,10 @@ pub(crate) mod tests {
                             Column::LeftCenter,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::LeftCenter,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
                             "Activate Immolation to engulf this unit in flames, causing 6 damage per 0.5 second to nearby enemy land units. |nDrains mana until deactivated.",
                         )),
-                        research_ubertip: Some(String::from(
-                            "Engulfs the Demon Hunter in flames, causing damage to nearby enemy land units. |nDrains mana until deactivated. |n|n|cffffcc00Level 1|r - 6 damage per 0.5 second. |n|cffffcc00Level 2|r - 11 damage per 0.5 second. |n|cffffcc00Level 3|r - 17 damage per 0.5 second.",
-                        )),
                         code: Some(ObjectIdentity::new("AEim")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::LeftCenter,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnimmolationoff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -4789,10 +4340,6 @@ pub(crate) mod tests {
                             "Activate Immolation to engulf this unit in flames, causing 11 damage per 0.5 second to nearby enemy land units. Drains mana until deactivated.",
                             "Activate Immolation to engulf this unit in flames, causing 17 damage per 0.5 second to nearby enemy land units. Drains mana until deactivated.",
                         ]),
-                        off_tip: Some(String::from("Deactivate Immolation")),
-                        off_ubertip: Some(String::from(
-                            "Deactivate Immolation to stop draining mana.",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4808,14 +4355,7 @@ pub(crate) mod tests {
                             Column::RightEdge,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::RightEdge,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
-                            "Transforms the Demon Hunter into a powerful Demon with a ranged attack and 500 bonus hit points. |nLasts 45 seconds.",
-                        )),
-                        research_ubertip: Some(String::from(
                             "Transforms the Demon Hunter into a powerful Demon with a ranged attack and 500 bonus hit points. |nLasts 45 seconds.",
                         )),
                         code: Some(ObjectIdentity::new("AEme")),
@@ -4827,7 +4367,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Transforms the Demon Hunter into a powerful Demon with a ranged attack and 500 bonus hit points. Lasts 45 seconds.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4846,14 +4385,6 @@ pub(crate) mod tests {
                         )),
                         code: Some(ObjectIdentity::new("Abur")),
                         morph_unit: Some(ObjectIdentity::new("ucrm")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::RightEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btncryptfiendunburrow.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -4861,10 +4392,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "The Crypt Fiend digs into the ground, becomes invisible, and gains a regeneration rate of 5 hit points per second. The Crypt Fiend cannot attack while burrowed.",
                         ]),
-                        off_tip: Some(String::from("Unburrow")),
-                        off_ubertip: Some(String::from(
-                            "The Crypt Fiend pops out of the ground and becomes visible again.",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4883,14 +4410,6 @@ pub(crate) mod tests {
                         )),
                         code: Some(ObjectIdentity::new("Abur")),
                         morph_unit: Some(ObjectIdentity::new("ucsB")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::RightEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btncryptfiendunburrow.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -4898,10 +4417,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "The Carrion Beetle digs into the ground and becomes invisible.",
                         ]),
-                        off_tip: Some(String::from("Unburrow")),
-                        off_ubertip: Some(String::from(
-                            "The Carrion Beetle pops out of the ground and becomes visible again.",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4920,14 +4435,6 @@ pub(crate) mod tests {
                         )),
                         code: Some(ObjectIdentity::new("Abur")),
                         morph_unit: Some(ObjectIdentity::new("ucsC")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::RightEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btncryptfiendunburrow.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -4935,10 +4442,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "The Carrion Beetle digs into the ground and becomes invisible.",
                         ]),
-                        off_tip: Some(String::from("Unburrow")),
-                        off_ubertip: Some(String::from(
-                            "The Carrion Beetle pops out of the ground and becomes visible again.",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4954,25 +4457,11 @@ pub(crate) mod tests {
                         ))),
                         ubertip: Some(String::from("Deals 60 damage in a small area.")),
                         code: Some(ObjectIdentity::new("Asds")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::LeftEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnselfdestructoff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
                         tip_levels: texts(["Kaboom!"]),
                         ubertip_levels: texts(["Deals 60 damage in a small area."]),
-                        off_tip: Some(String::from(
-                            "|cffc3dbff|cffc3dbffRight-click to activate auto-casting.|r|r",
-                        )),
-                        off_ubertip: Some(String::from(
-                            "|cffc3dbff|cffc3dbffRight-click to deactivate auto-casting.|r|r",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -4988,25 +4477,11 @@ pub(crate) mod tests {
                         ))),
                         ubertip: Some(String::from("Deals 80 damage in a small area.")),
                         code: Some(ObjectIdentity::new("Asds")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::LeftEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnselfdestructoff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
                         tip_levels: texts(["Kaboom!"]),
                         ubertip_levels: texts(["Deals 80 damage in a small area."]),
-                        off_tip: Some(String::from(
-                            "|cffc3dbff|cffc3dbffRight-click to activate auto-casting.|r|r",
-                        )),
-                        off_ubertip: Some(String::from(
-                            "|cffc3dbff|cffc3dbffRight-click to deactivate auto-casting.|r|r",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5022,25 +4497,11 @@ pub(crate) mod tests {
                         ))),
                         ubertip: Some(String::from("Deals 30 damage in a small area.")),
                         code: Some(ObjectIdentity::new("Asds")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::LeftEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnselfdestructoff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
                         tip_levels: texts(["Kaboom!"]),
                         ubertip_levels: texts(["Deals 30 damage in a small area."]),
-                        off_tip: Some(String::from(
-                            "|cffc3dbff|cffc3dbffRight-click to activate auto-casting.|r|r",
-                        )),
-                        off_ubertip: Some(String::from(
-                            "|cffc3dbff|cffc3dbffRight-click to deactivate auto-casting.|r|r",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5056,14 +4517,6 @@ pub(crate) mod tests {
                         ))),
                         code: Some(ObjectIdentity::new("Aave")),
                         morph_unit: Some(ObjectIdentity::new("ubsp")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::RightEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnobsidianstatue.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     ..ObjectBlueprint::default()
@@ -5089,7 +4542,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Fires down streams of flame, lighting nearby enemies on fire.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5105,21 +4557,11 @@ pub(crate) mod tests {
                         ))),
                         ubertip: Some(String::from("Orders a Wisp to enter the gold mine.")),
                         code: Some(ObjectIdentity::new("Aenc")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::LeftEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnunload.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
                         tip_levels: texts(["Load"]),
                         ubertip_levels: texts(["Orders a Wisp to enter the gold mine."]),
-                        off_tip: Some(String::from("Unload All")),
-                        off_ubertip: Some(String::from("Removes all Wisps from the gold mine.")),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5137,14 +4579,6 @@ pub(crate) mod tests {
                             "Binds a target enemy air unit in webbing, forcing it to the ground. Webbed units can be hit as though they were land units. |nLasts 12 seconds.",
                         )),
                         code: Some(ObjectIdentity::new("Aweb")),
-                        off_state: OffState::from(OffStateBlueprint {
-                            button_position: Some(Coordinate::from((
-                                Column::LeftEdge,
-                                Row::Bottom,
-                            ))),
-                            icon: Some(String::from("commandbuttons/btnweboff.blp")),
-                            ..OffStateBlueprint::default()
-                        }),
                         ..AbilityBlueprint::default()
                     })),
                     text: ObjectText::from(ObjectTextBlueprint {
@@ -5152,12 +4586,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Binds a target enemy air unit in webbing, forcing it to the ground. Webbed units can be hit as though they were land units. Lasts 12 seconds.",
                         ]),
-                        off_tip: Some(String::from(
-                            "|cffc3dbff|cffc3dbffRight-click to activate auto-casting.",
-                        )),
-                        off_ubertip: Some(String::from(
-                            "|cffc3dbffRight-click to deactivate auto-casting.",
-                        )),
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5182,7 +4610,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Causes a Gryphon Rider's attacks to damage multiple units.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5197,15 +4624,8 @@ pub(crate) mod tests {
                             Column::LeftEdge,
                             Row::Bottom,
                         ))),
-                        default_research_button_position: Some(Coordinate::from((
-                            Column::LeftEdge,
-                            Row::Top,
-                        ))),
                         ubertip: Some(String::from(
                             "Calls down 6 freezing ice shard waves; each wave deals 30 damage to units in an area.",
-                        )),
-                        research_ubertip: Some(String::from(
-                            "Calls down waves of freezing ice shards that damage units in a target area. |n|n|cffffcc00Level 1|r - 6 waves at 30 damage each. |n|cffffcc00Level 2|r - 8 waves at 40 damage each. |n|cffffcc00Level 3|r - 10 waves at 50 damage each.",
                         )),
                         code: Some(ObjectIdentity::new("AHbz")),
                         ..AbilityBlueprint::default()
@@ -5221,7 +4641,6 @@ pub(crate) mod tests {
                             "Calls down 8 freezing ice shard waves; each wave deals 40 damage to units in an area.",
                             "Calls down 10 freezing ice shard waves; each wave deals 50 damage to units in an area.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5241,7 +4660,6 @@ pub(crate) mod tests {
                         ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::RightEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Rhde"),
@@ -5254,13 +4672,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Allows Footmen to use the Defend ability, which increases their defensive capabilities against Piercing attacks.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
                         Row::Bottom,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Rhme"),
@@ -5287,10 +4703,8 @@ pub(crate) mod tests {
                             "Further increases the attack damage of Militia, Footmen, Spellbreakers, Dragonhawk Riders, Gryphon Riders and Knights.",
                             "Further increases the attack damage of Militia, Footmen, Spellbreakers, Dragonhawk Riders, Gryphon Riders and Knights.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Rhar"),
@@ -5313,13 +4727,11 @@ pub(crate) mod tests {
                             "Further increases the armor of Militia, Footmen, Spellbreakers, Knights, Flying Machines and Siege Engines.",
                             "Further increases the armor of Militia, Footmen, Spellbreakers, Knights, Flying Machines and Siege Engines.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
                         Row::Middle,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Reuv"),
@@ -5332,13 +4744,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Gives Night Elves the ability to see as far at night as they do during the day.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightCenter,
                         Row::Top,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
                 Object::from(ObjectBlueprint {
                     identity: ObjectIdentity::new("Robk"),
@@ -5351,13 +4761,11 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Transforms Headhunters into Berserkers, giving them increased hit points and the Berserk ability.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftCenter,
                         Row::Middle,
                     ))),
-                    ..ObjectBlueprint::default()
                 }),
             ]
         }
@@ -5378,7 +4786,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Reveals enemy invisible units in an area around the Hero. Contains 2 charges. Lasts 20 seconds.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::RightEdge, Row::Top))),
                     ..ObjectBlueprint::default()
@@ -5397,7 +4804,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Unlearns all of the Hero's spells, allowing the Hero to learn different skills.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
@@ -5419,7 +4825,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Increases the hit points of the Hero by 150 when worn.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftCenter, Row::Top))),
                     ..ObjectBlueprint::default()
@@ -5438,7 +4843,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Increases the Strength, Agility and Intelligence of the Hero by 2 when worn.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((Column::LeftEdge, Row::Top))),
                     ..ObjectBlueprint::default()
@@ -5457,7 +4861,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Teleports the Hero to the targeted allied land unit or structure.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightEdge,
@@ -5479,7 +4882,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Makes the Hero invulnerable to damage for 7 seconds when used. An invulnerable Hero may not be the target of spells or effects.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightCenter,
@@ -5501,7 +4903,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Heals 150 hit points to all friendly non-mechanical units around the Hero when used.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftCenter,
@@ -5523,7 +4924,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Increases the armor of all friendly units in an area around your Hero by 2 for 30 seconds.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5541,7 +4941,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Non-Combat Consumable Renders the Hero invisible for 120 seconds when used. An invisible Hero is untargetable by the enemy unless detected. If the Hero attacks, uses an ability, or casts a spell, the invisibility effect is lost.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5557,7 +4956,6 @@ pub(crate) mod tests {
                     text: ObjectText::from(ObjectTextBlueprint {
                         tip_levels: texts(["Purchase Potion of Healing"]),
                         ubertip_levels: texts(["Heals 250 hit points when used."]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::LeftEdge,
@@ -5579,7 +4977,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Increases the movement speed of the Hero when worn.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5597,7 +4994,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Teleports the Hero and any of its nearby troops to a target friendly town hall.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     default_button_position: Some(Coordinate::from((
                         Column::RightCenter,
@@ -5629,7 +5025,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Orders your units to move to the target area while ignoring enemy units and attacks. Issuing a move order onto a target unit will cause your unit to follow the target using move orders.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5652,7 +5047,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Orders your units to stop whatever order they were previously given. Units that have been told to stop will attack enemy units and move to engage nearby enemies.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5687,7 +5081,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Orders your units to move to the target area and attack any enemy units they see on the way. If you order them to attack a specific unit, your units will ignore other enemy units and will attack the targeted unit until it is destroyed.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5710,7 +5103,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Orders your units to continually move from their current position to the targeted area until given another command. Units on patrol will move to engage enemy units that come within range. Issuing a patrol order onto a target unit will cause your unit to imitate the targeted unit's behavior.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5733,7 +5125,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Orders units that pop out of the building to immediately attack move to the targeted area. You can rally point gold mines or trees to auto-harvest. You can rally point a unit to have new units follow it when they finish building.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5756,7 +5147,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Brings up a list of the available buildings that you may choose to construct.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5779,7 +5169,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Brings up a list of the available buildings that you may choose to construct.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5802,7 +5191,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Brings up a list of the available buildings that you may choose to construct.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5825,7 +5213,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Brings up a list of the available buildings that you may choose to create.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5848,7 +5235,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Brings up a list of the available buildings that you may choose to summon.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5871,7 +5257,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Drops the current un-issued order and allows you to select a different order.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5894,7 +5279,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Drops the current un-issued order and allows you to select a different order.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5913,7 +5297,6 @@ pub(crate) mod tests {
                     text: ObjectText::from(ObjectTextBlueprint {
                         tip_levels: texts(["Cancel"]),
                         ubertip_levels: texts(["Stops training the current unit."]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5932,7 +5315,6 @@ pub(crate) mod tests {
                     text: ObjectText::from(ObjectTextBlueprint {
                         tip_levels: texts(["Cancel"]),
                         ubertip_levels: texts(["Stops reviving the current unit."]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5955,7 +5337,6 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Opens the abilities menu and allows you to assign unused points to the Heroes' abilities.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
                 }),
@@ -5978,1587 +5359,8 @@ pub(crate) mod tests {
                         ubertip_levels: texts([
                             "Orders your units to fire at the targeted area of ground until they are told to stop or are given another order.",
                         ]),
-                        ..ObjectTextBlueprint::default()
                     }),
                     ..ObjectBlueprint::default()
-                }),
-            ]
-        }
-
-        fn default_hotkeys_factory() -> Vec<SectionHotkeys> {
-            vec![
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ACd2"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ACsw"),
-                    hotkey: Some(String::from("W")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AEev"),
-                    research_hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AEim"),
-                    hotkey: Some(String::from("L")),
-                    off_hotkey: Some(String::from("L")),
-                    research_hotkey: Some(String::from("L")),
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AEmb"),
-                    hotkey: Some(String::from("B")),
-                    research_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AEme"),
-                    hotkey: Some(String::from("T")),
-                    research_hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHad"),
-                    research_hotkey: Some(String::from("V")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHbz"),
-                    hotkey: Some(String::from("B")),
-                    research_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHds"),
-                    hotkey: Some(String::from("D")),
-                    off_hotkey: Some(String::from("D")),
-                    research_hotkey: Some(String::from("D")),
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHg1"),
-                    hotkey: Some(String::from("E")),
-                    research_hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHgr"),
-                    hotkey: Some(String::from("E")),
-                    research_hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHh1"),
-                    hotkey: Some(String::from("Q")),
-                    research_hotkey: Some(String::from("Q")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHhb"),
-                    hotkey: Some(String::from("T")),
-                    research_hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHhr"),
-                    hotkey: Some(String::from("Q")),
-                    research_hotkey: Some(String::from("Q")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHre"),
-                    hotkey: Some(String::from("R")),
-                    research_hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHtb"),
-                    hotkey: Some(String::from("T")),
-                    research_hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ANia"),
-                    hotkey: Some(String::from("C")),
-                    research_hotkey: Some(String::from("C")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ANic"),
-                    hotkey: Some(String::from("C")),
-                    research_hotkey: Some(String::from("C")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ANlm"),
-                    hotkey: Some(String::from("W")),
-                    research_hotkey: Some(String::from("W")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ANso"),
-                    hotkey: Some(String::from("B")),
-                    research_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ANvc"),
-                    hotkey: Some(String::from("V")),
-                    research_hotkey: Some(String::from("V")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aatp"),
-                    hotkey: Some(String::from("R")),
-                    off_hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aave"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Abu2"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Abu3"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Abur"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Adef"),
-                    hotkey: Some(String::from("D")),
-                    off_hotkey: Some(String::from("D")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Adri"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aeat"),
-                    hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aenc"),
-                    hotkey: Some(String::from("L")),
-                    off_hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aent"),
-                    hotkey: Some(String::from("G")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Ahar"),
-                    hotkey: Some(String::from("G")),
-                    off_hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Ahrp"),
-                    hotkey: Some(String::from("R")),
-                    off_hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Amic"),
-                    hotkey: Some(String::from("C")),
-                    off_hotkey: Some(String::from("W")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Amil"),
-                    hotkey: Some(String::from("C")),
-                    off_hotkey: Some(String::from("W")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Anei"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aro1"),
-                    hotkey: Some(String::from("R")),
-                    off_hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aro2"),
-                    hotkey: Some(String::from("R")),
-                    off_hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Asd2"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Asd3"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Asdg"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aweb"),
-                    hotkey: Some(String::from("W")),
-                    off_hotkey: Some(String::from("W")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdAttack"),
-                    hotkey: Some(String::from("A")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdAttackGround"),
-                    hotkey: Some(String::from("G")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdBuild"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdBuildHuman"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdBuildNightElf"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdBuildOrc"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdBuildUndead"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdCancel"),
-                    hotkey: Some(String::from("27")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdCancelBuild"),
-                    hotkey: Some(String::from("27")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdCancelRevive"),
-                    hotkey: Some(String::from("27")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdCancelTrain"),
-                    hotkey: Some(String::from("27")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdHoldPos"),
-                    hotkey: Some(String::from("H")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdMove"),
-                    hotkey: Some(String::from("M")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdPatrol"),
-                    hotkey: Some(String::from("P")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdRally"),
-                    hotkey: Some(String::from("Y")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdSelectSkill"),
-                    hotkey: Some(String::from("O")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdStop"),
-                    hotkey: Some(String::from("S")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Edem"),
-                    hotkey: Some(String::from("D")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Hleo"),
-                    hotkey: Some(String::from("L")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Hpal"),
-                    hotkey: Some(String::from("L")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Nal2"),
-                    hotkey: Some(String::from("X")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Nal3"),
-                    hotkey: Some(String::from("X")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Nalc"),
-                    hotkey: Some(String::from("X")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Nalm"),
-                    hotkey: Some(String::from("X")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Nfir"),
-                    hotkey: Some(String::from("O")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Nrob"),
-                    hotkey: Some(String::from("Z")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Ntin"),
-                    hotkey: Some(String::from("Z")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Reuv"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Rhar"),
-                    hotkey: Some(String::from("P,P,P")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Rhde"),
-                    hotkey: Some(String::from("D")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Rhme"),
-                    hotkey: Some(String::from("S,S,S")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Robk"),
-                    hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Rupm"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("bspd"),
-                    hotkey: Some(String::from("S")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("cnob"),
-                    hotkey: Some(String::from("C")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("dust"),
-                    hotkey: Some(String::from("D")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("eaom"),
-                    hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("etoa"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("etol"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("etrp"),
-                    hotkey: Some(String::from("P")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ewsp"),
-                    hotkey: Some(String::from("W")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("halt"),
-                    hotkey: Some(String::from("A")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hars"),
-                    hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hbar"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hbla"),
-                    hotkey: Some(String::from("S")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hcas"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hctw"),
-                    hotkey: Some(String::from("G")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hfoo"),
-                    hotkey: Some(String::from("F")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hgtw"),
-                    hotkey: Some(String::from("G")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hhou"),
-                    hotkey: Some(String::from("F")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hkee"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hmil"),
-                    hotkey: Some(String::from("")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hmtm"),
-                    hotkey: Some(String::from("M")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hmtt"),
-                    hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hpea"),
-                    hotkey: Some(String::from("P")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hrtt"),
-                    hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("htow"),
-                    hotkey: Some(String::from("H")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ncg1"),
-                    hotkey: Some(String::from("")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ncg2"),
-                    hotkey: Some(String::from("")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ncg3"),
-                    hotkey: Some(String::from("")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ncgb"),
-                    hotkey: Some(String::from("")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("nfsh"),
-                    hotkey: Some(String::from("H")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ngad"),
-                    hotkey: Some(String::from("")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ngir"),
-                    hotkey: Some(String::from("G")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ngme"),
-                    hotkey: Some(String::from("")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ngsp"),
-                    hotkey: Some(String::from("S")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("nmer"),
-                    hotkey: Some(String::from("")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("nogm"),
-                    hotkey: Some(String::from("M")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("nqb2"),
-                    hotkey: Some(String::from("")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ntav"),
-                    hotkey: Some(String::from("")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("nzep"),
-                    hotkey: Some(String::from("Z")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("obar"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ocat"),
-                    hotkey: Some(String::from("D")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ogru"),
-                    hotkey: Some(String::from("G")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ohun"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("opeo"),
-                    hotkey: Some(String::from("P")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("otbk"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("otto"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("phea"),
-                    hotkey: Some(String::from("P")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("pinv"),
-                    hotkey: Some(String::from("I")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("pnvl"),
-                    hotkey: Some(String::from("N")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("prvt"),
-                    hotkey: Some(String::from("V")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("shea"),
-                    hotkey: Some(String::from("H")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("spro"),
-                    hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("stel"),
-                    hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("stwp"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("tret"),
-                    hotkey: Some(String::from("O")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("uaco"),
-                    hotkey: Some(String::from("C")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ubsp"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ucry"),
-                    hotkey: Some(String::from("F")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ucs2"),
-                    hotkey: Some(String::from("")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ugar"),
-                    hotkey: Some(String::from("A")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("unp1"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("unp2"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("unpl"),
-                    hotkey: Some(String::from("N")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("uobs"),
-                    hotkey: Some(String::from("O")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-            ]
-        }
-
-        fn localized_hotkeys_factory() -> Vec<SectionHotkeys> {
-            vec![
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ACd2"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ACf2"),
-                    hotkey: Some(String::from("F")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ACsw"),
-                    hotkey: Some(String::from("W")),
-                    off_hotkey: Some(String::from("W")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AEev"),
-                    research_hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AEim"),
-                    hotkey: Some(String::from("L")),
-                    off_hotkey: Some(String::from("L")),
-                    research_hotkey: Some(String::from("L")),
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AEmb"),
-                    hotkey: Some(String::from("B")),
-                    research_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AEme"),
-                    hotkey: Some(String::from("T")),
-                    research_hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHad"),
-                    research_hotkey: Some(String::from("V")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHbz"),
-                    hotkey: Some(String::from("B")),
-                    research_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHds"),
-                    hotkey: Some(String::from("D")),
-                    off_hotkey: Some(String::from("D")),
-                    research_hotkey: Some(String::from("D")),
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHg1"),
-                    hotkey: Some(String::from("E")),
-                    research_hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHgr"),
-                    hotkey: Some(String::from("E")),
-                    research_hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHh1"),
-                    hotkey: Some(String::from("Q")),
-                    research_hotkey: Some(String::from("Q")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHhb"),
-                    hotkey: Some(String::from("T")),
-                    research_hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHhr"),
-                    hotkey: Some(String::from("Q")),
-                    research_hotkey: Some(String::from("Q")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHre"),
-                    hotkey: Some(String::from("R")),
-                    research_hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("AHtb"),
-                    hotkey: Some(String::from("T")),
-                    research_hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ANia"),
-                    hotkey: Some(String::from("C")),
-                    research_hotkey: Some(String::from("C")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ANic"),
-                    hotkey: Some(String::from("C")),
-                    research_hotkey: Some(String::from("C")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ANlm"),
-                    hotkey: Some(String::from("W")),
-                    research_hotkey: Some(String::from("W")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ANso"),
-                    hotkey: Some(String::from("B")),
-                    research_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ANvc"),
-                    hotkey: Some(String::from("V")),
-                    research_hotkey: Some(String::from("V")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aatp"),
-                    hotkey: Some(String::from("R")),
-                    off_hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Abu2"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Abu3"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Abur"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Adef"),
-                    hotkey: Some(String::from("D")),
-                    off_hotkey: Some(String::from("D")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Adri"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aeat"),
-                    hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aenc"),
-                    hotkey: Some(String::from("L")),
-                    off_hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aent"),
-                    hotkey: Some(String::from("G")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Ahar"),
-                    hotkey: Some(String::from("G")),
-                    off_hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Ahrp"),
-                    hotkey: Some(String::from("R")),
-                    off_hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Amic"),
-                    hotkey: Some(String::from("C")),
-                    off_hotkey: Some(String::from("W")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Amil"),
-                    hotkey: Some(String::from("C")),
-                    off_hotkey: Some(String::from("W")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Anei"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aneu"),
-                    hotkey: Some(String::from("J")),
-                    off_hotkey: Some(String::from("J")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aro1"),
-                    hotkey: Some(String::from("R")),
-                    off_hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aro2"),
-                    hotkey: Some(String::from("R")),
-                    off_hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Asd2"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Asd3"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Asdg"),
-                    hotkey: Some(String::from("B")),
-                    off_hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Aweb"),
-                    hotkey: Some(String::from("W")),
-                    off_hotkey: Some(String::from("W")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdAttack"),
-                    hotkey: Some(String::from("A")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdAttackGround"),
-                    hotkey: Some(String::from("G")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdBuild"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdBuildHuman"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdBuildNightElf"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdBuildOrc"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdBuildUndead"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdCancel"),
-                    hotkey: Some(String::from("27")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdCancelBuild"),
-                    hotkey: Some(String::from("27")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdCancelRevive"),
-                    hotkey: Some(String::from("27")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdCancelTrain"),
-                    hotkey: Some(String::from("27")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdHoldPos"),
-                    hotkey: Some(String::from("H")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdMove"),
-                    hotkey: Some(String::from("M")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdPatrol"),
-                    hotkey: Some(String::from("P")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdRally"),
-                    hotkey: Some(String::from("Y")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdSelectSkill"),
-                    hotkey: Some(String::from("O")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("CmdStop"),
-                    hotkey: Some(String::from("S")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Edem"),
-                    hotkey: Some(String::from("D")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Eevi"),
-                    hotkey: Some(String::from("D")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Hleo"),
-                    hotkey: Some(String::from("e")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Hpal"),
-                    hotkey: Some(String::from("L")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Huth"),
-                    hotkey: Some(String::from("L")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Nal2"),
-                    hotkey: Some(String::from("X")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Nal3"),
-                    hotkey: Some(String::from("X")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Nalc"),
-                    hotkey: Some(String::from("X")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Nalm"),
-                    hotkey: Some(String::from("X")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Nfir"),
-                    hotkey: Some(String::from("O")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Nrob"),
-                    hotkey: Some(String::from("Z")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Ntin"),
-                    hotkey: Some(String::from("Z")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Reuv"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Rhar"),
-                    hotkey: Some(String::from("P,P,P")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Rhde"),
-                    hotkey: Some(String::from("D")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Rhme"),
-                    hotkey: Some(String::from("S,S,S")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Robk"),
-                    hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("Rupm"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("bspd"),
-                    hotkey: Some(String::from("S")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("cnob"),
-                    hotkey: Some(String::from("C")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("dust"),
-                    hotkey: Some(String::from("D")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("eaom"),
-                    hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ebsh"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("etoa"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("etol"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("etrp"),
-                    hotkey: Some(String::from("P")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ewsp"),
-                    hotkey: Some(String::from("W")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("halt"),
-                    hotkey: Some(String::from("A")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hars"),
-                    hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hbar"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hbla"),
-                    hotkey: Some(String::from("S")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hcas"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hctw"),
-                    hotkey: Some(String::from("C")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hfoo"),
-                    hotkey: Some(String::from("F")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hgtw"),
-                    hotkey: Some(String::from("G")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hhou"),
-                    hotkey: Some(String::from("F")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hkee"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hmtm"),
-                    hotkey: Some(String::from("M")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hmtt"),
-                    hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hpea"),
-                    hotkey: Some(String::from("P")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("hrtt"),
-                    hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("htow"),
-                    hotkey: Some(String::from("H")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ncap"),
-                    hotkey: Some(String::from("P")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ncaw"),
-                    hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ncg1"),
-                    hotkey: Some(String::from("C")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ncg2"),
-                    hotkey: Some(String::from("C")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ncg3"),
-                    hotkey: Some(String::from("C")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ncgb"),
-                    hotkey: Some(String::from("C")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ncta"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ncte"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("nctl"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("nfsh"),
-                    hotkey: Some(String::from("H")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ngir"),
-                    hotkey: Some(String::from("G")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ngsp"),
-                    hotkey: Some(String::from("S")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("nogm"),
-                    hotkey: Some(String::from("M")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("nzep"),
-                    hotkey: Some(String::from("Z")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("obar"),
-                    hotkey: Some(String::from("B")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ocat"),
-                    hotkey: Some(String::from("D")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ogru"),
-                    hotkey: Some(String::from("G")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ohun"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("opeo"),
-                    hotkey: Some(String::from("P")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("otbk"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("otto"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("phea"),
-                    hotkey: Some(String::from("P")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("pinv"),
-                    hotkey: Some(String::from("I")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("pnvl"),
-                    hotkey: Some(String::from("N")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("prvt"),
-                    hotkey: Some(String::from("V")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("shea"),
-                    hotkey: Some(String::from("H")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("spro"),
-                    hotkey: Some(String::from("R")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("stel"),
-                    hotkey: Some(String::from("E")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("stwp"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("tret"),
-                    hotkey: Some(String::from("O")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("uaco"),
-                    hotkey: Some(String::from("C")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ubsp"),
-                    hotkey: Some(String::from("T")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ucrm"),
-                    hotkey: Some(String::from("F")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ucry"),
-                    hotkey: Some(String::from("F")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("ugar"),
-                    hotkey: Some(String::from("A")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("unp1"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("unp2"),
-                    hotkey: Some(String::from("U")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("unpl"),
-                    hotkey: Some(String::from("N")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-                SectionHotkeys::from(SectionHotkeysBlueprint {
-                    section: String::from("uobs"),
-                    hotkey: Some(String::from("O")),
-                    ..SectionHotkeysBlueprint::default()
-                }),
-            ]
-        }
-
-        fn system_hotkeys_factory() -> Vec<SystemHotkey> {
-            vec![
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("itm1"),
-                    comment: String::from("Item slot 1"),
-                    default_key_code: 103,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::Game,
-                }),
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("itm2"),
-                    comment: String::from("Item slot 2"),
-                    default_key_code: 104,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::Game,
-                }),
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("itm3"),
-                    comment: String::from("Item slot 3"),
-                    default_key_code: 100,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::Game,
-                }),
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("itm4"),
-                    comment: String::from("Item slot 4"),
-                    default_key_code: 101,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::Game,
-                }),
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("itm5"),
-                    comment: String::from("Item slot 5"),
-                    default_key_code: 97,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::Game,
-                }),
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("itm6"),
-                    comment: String::from("Item slot 6"),
-                    default_key_code: 98,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::Game,
-                }),
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("her1"),
-                    comment: String::from("Hero selection 1"),
-                    default_key_code: 112,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::Game,
-                }),
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("her2"),
-                    comment: String::from("Hero selection 2"),
-                    default_key_code: 113,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::Game,
-                }),
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("her3"),
-                    comment: String::from("Hero selection 3"),
-                    default_key_code: 114,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::Game,
-                }),
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("QSav"),
-                    comment: String::from("Quick save"),
-                    default_key_code: 117,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::Menu,
-                }),
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("Ctr1"),
-                    comment: String::from("Ctrl group 1"),
-                    default_key_code: 49,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::ControlGroup,
-                }),
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("Ctr2"),
-                    comment: String::from("Ctrl group 2"),
-                    default_key_code: 50,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::ControlGroup,
-                }),
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("THer"),
-                    comment: String::from("Toggle heros panel"),
-                    default_key_code: 72,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::Observer,
-                }),
-                SystemHotkey::from(SystemHotkeyBlueprint {
-                    section: ObjectIdentity::new("TRpl"),
-                    comment: String::from("Toggle replay panel"),
-                    default_key_code: 82,
-                    default_modifier: HotkeyModifier::Absence,
-                    class: SystemHotkeyClass::Replay,
                 }),
             ]
         }

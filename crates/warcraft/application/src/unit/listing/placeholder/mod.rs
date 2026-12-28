@@ -1,8 +1,8 @@
+use crate::catalog::Catalog;
+use crate::identity::ObjectIdentity;
+use crate::unit::UnitKind;
 use crate::unit::view::UnitView;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_unit::UnitKind;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 const RALLY_COMMAND: ObjectIdentity = ObjectIdentity::new("CmdRally");
 
@@ -29,22 +29,23 @@ impl PlaceholderRule<'_> {
     fn has_no_button(&self, view: UnitView<'_>) -> bool {
         let identity = view.identity();
         let definition = view.definition();
-        let products = [
-            definition.trained_units(),
-            definition.structures(),
-            definition.researches(),
-            definition.sold_items(),
-            definition.sold_units(),
-        ];
-        products.iter().all(|products| products.is_empty())
+        let products = definition
+            .trained_units()
+            .chain(definition.structures())
+            .chain(definition.researches())
+            .chain(definition.sold_items())
+            .chain(definition.sold_units());
+        products.count() == 0
             && self.catalog.maybe_ability_text(identity).is_none()
             && !self.catalog.is_sold_unit(identity)
     }
 
     fn has_rally_command_alone(&self, view: UnitView<'_>) -> bool {
         view.kind() == UnitKind::Structure
-            && view.abilities().is_empty()
-            && view.hero_abilities().is_empty()
-            && self.catalog.command_card(view.identity()) == [RALLY_COMMAND]
+            && view.abilities().chain(view.hero_abilities()).count() == 0
+            && self
+                .catalog
+                .command_card(view.identity())
+                .eq([RALLY_COMMAND])
     }
 }

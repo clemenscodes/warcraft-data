@@ -1,16 +1,16 @@
 mod mark;
 
+use crate::catalog::Catalog;
+use crate::coordinate::Coordinate;
 use crate::grid::query::GridQuery;
+use crate::hotkey::HotkeyToken;
 use crate::slot::SlotDisplay;
+use crate::slot::SlotIdentity;
 use crate::slot::icon::IconPath;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
-use keybind_core_hotkey::HotkeyToken;
-use keybind_core_slot::SlotIdentity;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 pub use mark::TileMark;
 use std::collections::BTreeSet;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_grid::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct Tile {

@@ -1,7 +1,7 @@
 pub mod path;
 
 use crate::content::FileContent;
-use domain_driven_design_core::port::DrivenPort;
+use domain_driven_design_application::port::DrivenPort;
 use path::DestinationPath;
 
 pub trait FileDestination: DrivenPort {
@@ -19,9 +19,9 @@ pub(crate) mod tests {
     pub(crate) mod fixture {
         use crate::content::FileContent;
         use crate::file_destination::path::DestinationPath;
-        use domain_driven_design_core::adapter::Adapter;
-        use domain_driven_design_core::layer::{InfrastructureLayer, Layer};
-        use domain_driven_design_core::port::{DrivenPort, Port};
+        use domain_driven_design_application::adapter::Adapter;
+        use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
+        use domain_driven_design_application::port::{DrivenPort, Port};
         use std::cell::RefCell;
         use std::collections::BTreeMap;
 

@@ -35,7 +35,7 @@ let
   crateChecks = composeChecks "" (
     crate:
     callPackage ./crate {
-      inherit craneLibrary;
+      inherit craneLibrary gates;
       inherit (crate) name;
       inherit (checkSetting crate)
         inputs
@@ -58,7 +58,8 @@ let
         features
         tools
         ;
-      source = crateSource crate;
+      endToEnd = isEndToEnd crate;
+      source = crateSource (crate // { paths = crate.paths ++ [ "gates.toml" ]; });
     }
   );
   compilationChecks = listToAttrs (
@@ -70,6 +71,7 @@ let
           callPackage ./compilation {
             inherit craneLibrary targetTriple;
             inherit (crate) name;
+            inherit (checkSetting crate) environment tools;
             source = crateSource crate;
           }
         )

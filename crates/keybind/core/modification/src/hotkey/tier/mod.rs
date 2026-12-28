@@ -1,9 +1,9 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_catalog::Catalog;
 use keybind_core_hotkey::{AbilityIdentity, Hotkey, HotkeyToken};
-use warcraft_core_catalog::Catalog;
-use warcraft_core_key::letter::Letter;
-use warcraft_core_upgrade::UpgradeDefinition;
+use keybind_core_key::letter::Letter;
+use keybind_core_upgrade::UpgradeDefinition;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
 pub struct UpgradeTiers {

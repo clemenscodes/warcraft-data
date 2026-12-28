@@ -1,8 +1,9 @@
 use crate::CustomKeys;
+use alloc::collections::BTreeMap;
+use alloc::string::ToString;
 use keybind_core_hotkey::ButtonRole;
+use keybind_core_key::letter::Letter;
 use keybind_core_layout::GridLayout;
-use std::collections::BTreeMap;
-use warcraft_core_key::letter::Letter;
 
 impl From<&CustomKeys> for GridLayout {
     fn from(custom_keys: &CustomKeys) -> Self {
@@ -37,7 +38,7 @@ mod tests {
 
     mod fixture {
         use super::{CustomKeys, GridLayout};
-        use warcraft_core_catalog::tests::fixture::catalog_factory;
+        use keybind_core_catalog::tests::fixture::catalog_factory;
 
         pub fn grid_layout_factory(text: &str) -> GridLayout {
             let catalog = catalog_factory();

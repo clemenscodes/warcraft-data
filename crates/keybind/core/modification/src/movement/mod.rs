@@ -5,14 +5,14 @@ use crate::hotkey::HotkeyPolicy;
 use crate::position::PositionAssignment;
 pub use companion::CompanionPolicy;
 pub use displacement::DisplacementPolicy;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_catalog::Catalog;
 use keybind_core_custom_keys::CustomKeys;
+use keybind_core_grid::Coordinate;
 use keybind_core_hotkey::{AbilityIdentity, ButtonRole};
 use keybind_core_layout::GridLayout;
 use keybind_core_slot::{CardContext, SlotIdentity};
-use warcraft_core_catalog::Catalog;
-use warcraft_core_grid::Coordinate;
 
 const BUTTON_ROLES: [ButtonRole; 3] = [
     ButtonRole::OnButton,
@@ -69,7 +69,7 @@ impl SlotMove<'_> {
 
     pub fn change_keys(&self, catalog: &Catalog, custom_keys: CustomKeys) -> CustomKeys {
         let target_slot = custom_keys.maybe_slot(
-            self.slot_identities,
+            self.slot_identities.iter().copied(),
             self.card_context,
             self.target,
         );
@@ -201,8 +201,9 @@ fn mirror_positions(
 mod tests {
     use super::*;
     use crate::position::tests::fixture::{coordinate_factory, custom_keys_factory};
+    use alloc::string::ToString;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
     use keybind_core_slot::tests::fixture::{ability_factory, command_factory, off_state_factory};
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
 
     mod fixture {
         use crate::movement::SlotMove;

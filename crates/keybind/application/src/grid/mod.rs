@@ -5,18 +5,18 @@ mod selection;
 mod tier;
 pub mod tile;
 
+use crate::catalog::Catalog;
+use crate::hotkey::HotkeyToken;
+use crate::identity::ObjectIdentity;
+use crate::layout::GridLayout;
 pub use behavior::GridBehavior;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
-use keybind_core_hotkey::HotkeyToken;
-use keybind_core_layout::GridLayout;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 pub use query::GridQuery;
 pub use selection::SlotSelection;
 use std::collections::{BTreeMap, BTreeSet};
 pub use tier::TierSelection;
 use tile::Tile;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct Grid {
@@ -77,14 +77,16 @@ fn resolve_conflict_tokens(grid_query: &GridQuery<'_>) -> BTreeSet<HotkeyToken> 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::catalog::tests::fixture::catalog_factory;
+    use crate::custom_keys::CustomKeys;
     use crate::grid::query::tests::fixture::token_factory;
     use crate::grid::query::tests::fixture::{coordinate_factory, custom_keys_factory};
     use crate::grid::tile::TileMark;
     use crate::slot::icon::IconPath;
-    use keybind_core_custom_keys::CustomKeys;
-    use keybind_core_slot::tests::fixture::{ability_factory, command_factory, off_state_factory};
-    use keybind_core_slot::{CardContext, SlotIdentity};
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use crate::slot::identity::tests::fixture::{
+        ability_factory, command_factory, off_state_factory,
+    };
+    use crate::slot::{CardContext, SlotIdentity};
 
     mod fixture {
         use super::*;

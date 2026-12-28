@@ -26,14 +26,21 @@
 | Damage Range | The lowest and the highest damage of an attack. |
 | Damage Rate | The average damage of an attack per second. |
 | Distance | The distance an attack reaches. |
+| Divisor | The number an exponent is divided by. |
 | Effective Hit Points | The damage a unit survives with its armor and its evasion. |
 | Evasion | The chance of a unit to evade an attack. |
 | Evasion Ceiling | The highest chance the survival factor of an evasion is computed with. |
 | Evasion Factor | The survival factor of an evasion. |
+| Exponent | The exponent of the power of a falloff. |
+| Factor | What the falloff leaves of the protection of a unit. |
+| Factor Logarithm | The natural logarithm of what a point of negative armor leaves of the protection. |
+| Falloff | The module of the falloff of an armor. |
 | Figure | A float the statistics compute or show. |
 | Floor | The integer below a float. |
 | Floor Count | The count below a float. |
+| Fraction | The fraction of an exponent whose series is summed. |
 | Gain | What a figure gains. |
+| Halving Count | The count of the halvings of an exponent before its series is summed. |
 | Hero Bonuses | What the attributes of a hero add to the figures of its combat. |
 | Hero Level | The level of a hero. |
 | Hero Pool | The mana pool of a hero. |
@@ -43,6 +50,7 @@
 | Inversion | The strength of a matchup as the defender sees it. |
 | Level Count | The count of the levels beyond the first. |
 | Level Figure | The figure of the levels beyond the first. |
+| Lowest Exponent | The exponent below which the factor of a falloff is zero. |
 | Mana Figure | The figure of the regeneration of mana. |
 | Mana Point Count | The mana a hero gains by its intelligence. |
 | Mana Regeneration | The mana a unit regenerates per second. |
@@ -55,6 +63,7 @@
 | Percent | A chance in percent. |
 | Point Count | The count of the points of a value. |
 | Point Figure | The figure of the points at a level. |
+| Power | The power of a falloff. |
 | Primary Count | The points of the primary attribute beyond its base. |
 | Primary Figure | The figure of these points. |
 | Primary Statistic | The statistic of the primary attribute. |
@@ -62,10 +71,16 @@
 | Regeneration Figure | The figure of a regeneration. |
 | Resolve Mana Pool | To decide the mana pool a unit has. |
 | Resolve Survival Factor | To compute the factor by which an armor or an evasion raises the effective hit points. |
+| Root | The root of the power of a falloff. |
 | Speed | The speed of an attack. |
+| Square | The square of a root. |
 | Statistic | A figure of a unit. |
 | Strength Figure | The figure of the points of strength. |
 | Strength Threshold | The factor of the damage above which an attacker is strong. |
+| Sum | The sum of the terms of the series so far. |
+| Term | The index of a term of the series. |
+| Term Count | The count of the terms of the series. |
+| Terms | The indexes of the terms of the series. |
 | Unit Pool | The mana pool of a unit that is no hero. |
 | Unit Statistics | Every figure a person compares a unit by. |
 | Warcraft Core Statistics | The crate warcraft_core_statistics, the statistics of a unit. |

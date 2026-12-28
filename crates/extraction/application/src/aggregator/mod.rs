@@ -1,22 +1,26 @@
+pub mod aggregation;
 pub mod catalog_extraction;
 pub mod composition;
+pub mod source_file;
 
 mod error;
 
 use crate::archive::Archive;
 use crate::archive::paths::path::ArchivePath;
 use crate::catalog_destination::CatalogDestination;
+use crate::catalog_destination::record::CatalogRecord;
+use aggregation::AggregationError;
 use catalog_extraction::CatalogExtraction;
 use composition::AggregatorComposition;
-use domain_driven_design_core::application_service::ApplicationService;
-use domain_driven_design_core::command::SynchronousCommandHandler;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::application_service::ApplicationService;
+use domain_driven_design_application::command::SynchronousCommandHandler;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 use extraction_core_aggregation::Aggregation;
-use extraction_core_record::CatalogRecord;
 use extraction_core_rule::Rule;
 use extraction_core_rule::archive_path;
 use extraction_core_rule::game_data::GameData;
 use extraction_core_rule::source_file::SourceFile;
+use source_file::SourceFileError;
 
 pub use error::AggregatorError;
 
@@ -71,7 +75,10 @@ impl<Composition: AggregatorComposition> Aggregator<Composition> {
         })?;
         SourceFile::try_from((source_path, content.bytes()))
             .map(|source_file| game_data.append_file(&source_file))
-            .map_err(|error| AggregatorError::SourceFile { error })
+            .map_err(|error| {
+                let error = SourceFileError::from(error);
+                AggregatorError::SourceFile { error }
+            })
     }
 }
 
@@ -90,8 +97,12 @@ impl<Composition: AggregatorComposition> SynchronousCommandHandler<CatalogExtrac
             .try_fold(GameData::default(), |game_data, path| {
                 self.try_append_file(game_data, &path)
             })?;
-        let record = CatalogRecord::try_from(Aggregation::from(game_data))
-            .map_err(|error| AggregatorError::Aggregation { error })?;
+        let record = extraction_core_record::CatalogRecord::try_from(Aggregation::from(game_data))
+            .map(CatalogRecord::from)
+            .map_err(|error| {
+                let error = AggregationError::from(error);
+                AggregatorError::Aggregation { error }
+            })?;
         self.catalog_destination
             .try_write_catalog(&record)
             .map_err(|error| AggregatorError::CatalogDestination { error })
@@ -103,8 +114,6 @@ mod tests {
     use super::*;
     use crate::archive::tests::fixture::Archive as ArchiveAdapter;
     use crate::catalog_destination::tests::fixture::CatalogDestination as CatalogDestinationAdapter;
-    use extraction_core_aggregation::AggregationError;
-    use extraction_core_record::identity::RecordIdentity;
 
     mod fixture {
         use super::*;
@@ -186,12 +195,12 @@ E
         aggregator.dispatch_command(CatalogExtraction).unwrap();
 
         let records = aggregator.catalog_destination.records();
-        let identities: Vec<RecordIdentity> = records
+        let identities: Vec<&str> = records
             .iter()
             .flat_map(|record| &record.objects)
-            .map(|(identity, _)| identity.clone())
+            .map(|object| object.identity.as_str())
             .collect();
-        let expectation = ["Adef", "AHbu", "CmdMove", "hfoo", "phea"].map(RecordIdentity::from);
+        let expectation = ["Adef", "AHbu", "CmdMove", "hfoo", "phea"];
         assert_eq!(identities, expectation);
     }
 
@@ -239,7 +248,9 @@ E
         let error = aggregator.dispatch_command(CatalogExtraction).unwrap_err();
 
         let source_path = archive_path::ArchivePath::from(fixture::COMMAND_PATH);
-        let source_error = SourceFile::try_from((source_path, &[0xFF][..])).unwrap_err();
+        let source_error = SourceFile::try_from((source_path, &[0xFF][..]))
+            .map_err(SourceFileError::from)
+            .unwrap_err();
         let expectation = AggregatorError::SourceFile {
             error: source_error,
         };

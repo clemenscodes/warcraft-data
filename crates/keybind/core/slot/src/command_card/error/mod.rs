@@ -1,8 +1,8 @@
 use crate::slot_identity::SlotIdentity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::fmt;
-use warcraft_core_grid::Coordinate;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_grid::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub enum CommandCardError {
@@ -60,6 +60,7 @@ impl core::error::Error for CommandCardError {}
 mod tests {
     use super::*;
     use crate::slot_identity::tests::fixture::ability_factory;
+    use alloc::string::ToString;
 
     #[test]
     fn the_error_names_the_slot_and_its_cell() {

@@ -1,11 +1,11 @@
 use crate::Binding;
 use crate::ability::AbilityEntry;
 use crate::command::CommandEntry;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use keybind_core_hotkey::AbilityIdentity;
-use std::fmt;
-use warcraft_core_identity::ObjectIdentity;
+use keybind_core_identity::ObjectIdentity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub struct BindingEntry<'binding> {
@@ -66,6 +66,8 @@ mod tests {
     use super::*;
     use crate::ability::AbilityBinding;
     use crate::command::CommandBinding;
+    use alloc::string::String;
+    use alloc::string::ToString;
 
     #[test]
     fn an_entry_reads_as_its_section() {

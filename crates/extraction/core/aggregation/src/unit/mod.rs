@@ -7,22 +7,28 @@ use crate::object::ObjectDraft;
 use crate::racial_ability::RacialAbilities;
 use crate::source::ObjectSource;
 use crate::source::tooltip::Tooltip;
+use alloc::string::String;
+use alloc::vec::Vec;
 use combat::CombatRow;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::objects::ObjectRecords;
 use extraction_core_record::objects::object::ObjectRecord;
 use extraction_core_record::objects::object::definition::DefinitionRecord;
 use extraction_core_record::objects::object::definition::unit::UnitRecord;
+use extraction_core_record::objects::object::definition::unit::combat::UnitCombat;
+use extraction_core_record::objects::object::definition::unit::editor::{
+    EditorPresence, EditorVisibility,
+};
+use extraction_core_record::objects::object::definition::unit::{
+    UnitKind, UnitMode, UnitSpecialty,
+};
 use extraction_core_rule::game_data::GameData;
 use extraction_core_rule::object::group::ObjectGroup;
 use extraction_core_rule::unit::balance::UnitBalance;
 use extraction_core_rule::unit::visibility::UnitVisibility;
 use hero::HeroRow;
 use skills::ButtonAbilities;
-use warcraft_core_unit::{
-    EditorPresence, EditorVisibility, UnitCombat, UnitKind, UnitMode, UnitSpecialty,
-};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub(crate) struct UnitObjects {

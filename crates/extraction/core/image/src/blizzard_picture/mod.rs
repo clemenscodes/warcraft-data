@@ -6,11 +6,12 @@ mod header;
 use crate::Image;
 use crate::color_space::ColorSpace;
 use crate::size::ImageSize;
+use alloc::vec::Vec;
 use bytes::PictureBytes;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::iter;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use header::PictureHeader;
-use std::iter;
 
 pub use error::BlizzardPictureError;
 
@@ -76,8 +77,11 @@ impl From<BlizzardPicture> for Image {
 pub mod tests {
     #[cfg(test)]
     use super::*;
+    #[cfg(test)]
+    use alloc::vec;
 
     pub mod fixture {
+        use alloc::vec::Vec;
         pub fn picture_header_factory(bit_count: u32, width: u32, height: u32) -> Vec<u8> {
             let palette_offset = 156;
             let mipmap_offset: u32 = 1180;

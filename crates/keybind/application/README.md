@@ -1,22 +1,92 @@
 # keybind_application
 
-The use cases of an editor of `CustomKeys.txt`: the grids, the details of a slot, the system hotkeys and
-the templates.
+The use cases of an editor of `CustomKeys.txt`: the custom keys and their changes, the command cards, the
+collisions and their resolution, the grids, the details of a slot, the system hotkeys and the templates.
 
-`editor::Editor` and `template::gallery::TemplateGallery` are the application services. Each contains a
-`Catalog`, and a clone of it costs as little as a clone of the catalog. The custom keys are an argument
-of every query, so the services have no state a person changes. Every read model is owned.
-`template::generator::TemplateGenerator` composes the default template from the catalog.
+`game::reference::GameReference`, `editor::Editor`, `template::gallery::TemplateGallery` and
+`template::generator::TemplateGenerator` are the application services. A clone of the first three costs
+little, because their catalog is shared. The custom keys are an argument of every query, so the services
+have no state a person changes.
 
-It belongs to the layer of the application and has the tags `keybind` and `application`. It declares
-the driven ports `template::catalog::TemplateCatalog` and `template::default_text::destination::DefaultTextDestination`. Its tests use the fixtures of
-`warcraft_core_catalog` and `keybind_core_slot` and are run by
-`cargo nextest run --profile debug -p keybind_application`. The tests over the complete data of the
-game are in `keybind_infrastructure_template_catalog_memory`.
+This crate is what others see of the context of the hotkeys. Every public type is a type of the
+application. Where a core has the rule, the type contains the value of the core and never shows it, so a
+read copies nothing and a caller names no core. The game comes in through a port, so the crate names no
+crate of another family either.
+
+An aggregate lives in the core of the context that owns its state. The custom keys and the
+layout belong to the program that edits them, so they have no identity here.
+
+It belongs to the layer of the application and has the tags `keybind` and `application`. It declares the
+driven ports `game::source::GameSource`, `template::catalog::TemplateCatalog` and
+`template::default_text::destination::DefaultTextDestination`. The feature `fixture` publishes the catalog
+its tests use, for the tests of the adapters. The tests are run by
+`cargo nextest run --profile debug -p keybind_application`. The tests over the complete data of the game are
+in `keybind_infrastructure_template_catalog_memory`.
 
 ## The book
 
+- [The catalog](docs/catalog/README.md)
+- [The collisions](docs/collision/README.md)
+- [The collisions across the units](docs/collision/cross_unit_report/README.md)
+- [The affected unit](docs/collision/cross_unit_report/affected_unit/README.md)
+- [The colliding slot](docs/collision/cross_unit_report/colliding_slot/README.md)
+- [The group of a position](docs/collision/cross_unit_report/position_group/README.md)
+- [The shared slot](docs/collision/cross_unit_report/shared_slot/README.md)
+- [The collisions within a unit](docs/collision/unit_report/README.md)
+- [The collision of a hotkey](docs/collision/unit_report/hotkey_collision/README.md)
+- [The collision of a position](docs/collision/unit_report/position_collision/README.md)
+- [The collisions of a unit](docs/collision/unit_report/unit_collisions/README.md)
+- [The command card](docs/command_card/README.md)
+- [The grids of the catalog](docs/command_card/catalog_grids/README.md)
+- [The grid of a command card](docs/command_card/command_grid/README.md)
+- [The replacements](docs/command_card/replacement/README.md)
+- [The role of a grid](docs/command_card/role/README.md)
+- [The name of a slot](docs/command_card/slot_name/README.md)
+- [The grids of a unit](docs/command_card/unit_grids/README.md)
+- [The conflicts](docs/conflict/README.md)
+- [The graph of the conflicts](docs/conflict/graph/README.md)
+- [The carriers](docs/conflict/graph/carriers/README.md)
+- [The collision of two nodes](docs/conflict/graph/collision/README.md)
+- [The node](docs/conflict/graph/node/README.md)
+- [The identity of a node](docs/conflict/graph/node/identity/README.md)
+- [The plan](docs/conflict/plan/README.md)
+- [The planned move](docs/conflict/plan/planned_move/README.md)
+- [The reason of a move](docs/conflict/plan/reason/README.md)
+- [The report of a plan](docs/conflict/plan/report/README.md)
+- [The unresolved slot](docs/conflict/plan/unresolved_slot/README.md)
+- [The queue of the assignments](docs/conflict/queue/README.md)
+- [The cell](docs/conflict/queue/cell/README.md)
+- [The group](docs/conflict/queue/group/README.md)
+- [The cause of a group](docs/conflict/queue/group/cause/README.md)
+- [The scope of a queue](docs/conflict/queue/scope/README.md)
+- [The coordinate](docs/coordinate/README.md)
+- [The column](docs/coordinate/column/README.md)
+- [The error of a coordinate](docs/coordinate/error/README.md)
+- [The row](docs/coordinate/row/README.md)
+- [The custom keys](docs/custom_keys/README.md)
+- [The bindings](docs/custom_keys/binding/README.md)
+- [The binding of an ability](docs/custom_keys/binding/ability/README.md)
+- [The binding of a button](docs/custom_keys/binding/button/README.md)
+- [The binding of a command](docs/custom_keys/binding/command/README.md)
+- [The entry of an ability](docs/custom_keys/binding/entry/README.md)
 - [The editor](docs/editor/README.md)
+- [The game](docs/game/README.md)
+- [The record of the game](docs/game/record/README.md)
+- [The record of an object](docs/game/record/object/README.md)
+- [The record of a definition](docs/game/record/object/definition/README.md)
+- [The record of an ability](docs/game/record/object/definition/ability/README.md)
+- [The class of an ability](docs/game/record/object/definition/ability/class/README.md)
+- [The record of an off state](docs/game/record/object/definition/ability/off_state/README.md)
+- [The record of a command](docs/game/record/object/definition/command/README.md)
+- [The record of a unit](docs/game/record/object/definition/unit/README.md)
+- [The kind of a unit](docs/game/record/object/definition/unit/kind/README.md)
+- [The record of an upgrade](docs/game/record/object/definition/upgrade/README.md)
+- [The record of the hotkeys of a section](docs/game/record/section_hotkeys/README.md)
+- [The record of a system hotkey](docs/game/record/system_hotkey/README.md)
+- [The record of a talent](docs/game/record/talent_variant/README.md)
+- [The record of a swap](docs/game/record/unit_swap/README.md)
+- [The reference of the game](docs/game/reference/README.md)
+- [The source of the game](docs/game/source/README.md)
 - [The grid](docs/grid/README.md)
 - [The behavior of a grid](docs/grid/behavior/README.md)
 - [The drop](docs/grid/drop/README.md)
@@ -26,28 +96,69 @@ game are in `keybind_infrastructure_template_catalog_memory`.
 - [The selection of the tiers](docs/grid/tier/README.md)
 - [The tile](docs/grid/tile/README.md)
 - [The mark of a tile](docs/grid/tile/mark/README.md)
+- [The hotkey](docs/hotkey/README.md)
+- [The identity of an ability](docs/hotkey/ability/README.md)
+- [The role of a button](docs/hotkey/button_role/README.md)
+- [The target of a hotkey](docs/hotkey/target/README.md)
+- [The token](docs/hotkey/token/README.md)
+- [The error of a token](docs/hotkey/token/error/README.md)
+- [The identity of an object](docs/identity/README.md)
+- [The key](docs/key/README.md)
+- [The digit](docs/key/digit/README.md)
+- [The error of a key](docs/key/error/README.md)
+- [The function key](docs/key/function/README.md)
+- [The key of the keypad](docs/key/keypad/README.md)
+- [The letter](docs/key/letter/README.md)
+- [The error of a letter](docs/key/letter/error/README.md)
+- [The button of the mouse](docs/key/mouse/README.md)
+- [The punctuation](docs/key/punctuation/README.md)
+- [The layout](docs/layout/README.md)
+- [The error of a layout](docs/layout/error/README.md)
+- [The modifications](docs/modification/README.md)
+- [The export](docs/modification/export/README.md)
+- [The assignment of a hotkey](docs/modification/hotkey/README.md)
+- [The hotkeys of a card](docs/modification/hotkey/card/README.md)
+- [The conflict of a hotkey](docs/modification/hotkey/conflict/README.md)
+- [The policy of the hotkeys](docs/modification/hotkey/policy/README.md)
+- [The assignment of a layout](docs/modification/layout/README.md)
+- [The effect of a layout](docs/modification/layout/effect/README.md)
+- [The move of a slot](docs/modification/movement/README.md)
+- [The policy of the companion](docs/modification/movement/companion/README.md)
+- [The policy of the displacement](docs/modification/movement/displacement/README.md)
+- [The normal form](docs/modification/normal_form/README.md)
+- [The import](docs/modification/normal_form/import/README.md)
+- [The resolution](docs/modification/resolution/README.md)
 - [The display of a slot](docs/slot/README.md)
-- [The path of an icon](docs/slot/icon/README.md)
+- [The context of a card](docs/slot/context/README.md)
 - [The detail of a slot](docs/slot/detail/README.md)
-- [The query for a detail](docs/slot/detail/query/README.md)
-- [The state a detail displays](docs/slot/detail/state/README.md)
 - [The levels of a detail](docs/slot/detail/level/README.md)
-- [The detail of an off state](docs/slot/detail/off_state/README.md)
-- [The detail of a replacement](docs/slot/detail/replacement/README.md)
 - [The mark of a detail](docs/slot/detail/mark/README.md)
+- [The detail of an off state](docs/slot/detail/off_state/README.md)
+- [The query for a detail](docs/slot/detail/query/README.md)
+- [The detail of a replacement](docs/slot/detail/replacement/README.md)
+- [The state a detail displays](docs/slot/detail/state/README.md)
+- [The path of an icon](docs/slot/icon/README.md)
+- [The identity of a slot](docs/slot/identity/README.md)
 - [The system hotkeys](docs/system_hotkey/README.md)
+- [The class](docs/system_hotkey/class/README.md)
+- [The conflicts of the keys](docs/system_hotkey/conflict/README.md)
+- [The context](docs/system_hotkey/context/README.md)
+- [The effective hotkey](docs/system_hotkey/effective_hotkey/README.md)
+- [The system hotkey](docs/system_hotkey/hotkey/README.md)
+- [The modifier](docs/system_hotkey/modifier/README.md)
 - [The query for the system hotkeys](docs/system_hotkey/query/README.md)
 - [The view of a system hotkey](docs/system_hotkey/view/README.md)
-- [The effective hotkey](docs/system_hotkey/effective_hotkey/README.md)
-- [The conflicts of the keys](docs/system_hotkey/conflict/README.md)
 - [The template](docs/template/README.md)
 - [The catalog of the templates](docs/template/catalog/README.md)
 - [The templates](docs/template/collection/README.md)
-- [The preview of a template](docs/template/preview/README.md)
-- [The gallery of the templates](docs/template/gallery/README.md)
 - [The text of the default template](docs/template/default_text/README.md)
 - [The destination of the text](docs/template/default_text/destination/README.md)
+- [The gallery of the templates](docs/template/gallery/README.md)
 - [The generator of the template](docs/template/generator/README.md)
 - [The composition of the generator](docs/template/generator/composition/README.md)
 - [The error of the generator](docs/template/generator/error/README.md)
+- [The preview of a template](docs/template/preview/README.md)
+- [The text](docs/text/README.md)
+- [The description](docs/text/description/README.md)
+- [The lines](docs/text/line/README.md)
 - [The ubiquitous language](docs/UBIQUITOUS_LANGUAGE.md)

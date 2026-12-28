@@ -1,15 +1,20 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+mod label;
+
+use alloc::string::String;
+use alloc::string::ToString;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use keybind_core_binding::command::CommandBinding;
+use keybind_core_catalog::Catalog;
 use keybind_core_custom_keys::CustomKeys;
 use keybind_core_hotkey::{AbilityIdentity, ButtonRole};
 use keybind_core_slot::SlotIdentity;
-use std::fmt;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_command::CommandLabel;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_text::tip::Tip;
-use warcraft_core_text::tip::title::TipTitle;
+use keybind_core_text::tip::Tip;
+use keybind_core_text::tip::title::TipTitle;
+use label::CommandLabel;
+
+use keybind_core_identity::ObjectIdentity;
 
 const NAME_SUBSTITUTE: &str = "(unknown)";
 
@@ -94,8 +99,8 @@ fn shorten_tip(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
     use keybind_core_slot::tests::fixture::{ability_factory, command_factory, off_state_factory};
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
 
     #[test]
     fn a_slot_has_the_name_of_its_object() {

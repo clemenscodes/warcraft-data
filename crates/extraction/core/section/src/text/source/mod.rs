@@ -1,7 +1,8 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::str;
-use std::str::Utf8Error;
+use alloc::string::String;
+use core::str;
+use core::str::Utf8Error;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 const BYTE_ORDER_MARK: char = '\u{FEFF}';
 

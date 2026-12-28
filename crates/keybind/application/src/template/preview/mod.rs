@@ -1,12 +1,12 @@
+use crate::catalog::Catalog;
+use crate::command_card::{GridRole, UnitGrids};
+use crate::custom_keys::CustomKeys;
 use crate::grid::{Grid, GridBehavior, GridQuery};
+use crate::layout::GridLayout;
+use crate::slot::SlotIdentity;
 use crate::template::Template;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
-use domain_driven_design_core::read_model::ReadModel;
-use keybind_core_command_card::{GridRole, UnitGrids};
-use keybind_core_custom_keys::CustomKeys;
-use keybind_core_layout::GridLayout;
-use keybind_core_slot::SlotIdentity;
-use warcraft_core_catalog::Catalog;
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::read_model::ReadModel;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub struct TemplatePreview {
@@ -76,11 +76,11 @@ fn list_slots(unit_grids: &UnitGrids, grid_role: GridRole) -> Vec<SlotIdentity> 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::catalog::tests::fixture::catalog_factory;
     use crate::grid::query::tests::fixture::custom_keys_factory;
     use crate::grid::query::tests::fixture::token_factory;
+    use crate::identity::ObjectIdentity;
     use crate::template::tests::fixture::template_factory;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
-    use warcraft_core_identity::ObjectIdentity;
 
     #[test]
     fn a_preview_displays_a_unit_under_the_template_and_the_default_keys() {

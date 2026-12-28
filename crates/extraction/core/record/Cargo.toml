@@ -12,15 +12,8 @@ workspace = true
 [lib]
 path = "src/lib.rs"
 
+[features]
+fixture = []
+
 [dependencies]
-domain_driven_design_core.workspace = true
-warcraft_core_ability.workspace = true
-warcraft_core_balance.workspace = true
-warcraft_core_command.workspace = true
-warcraft_core_grid.workspace = true
-warcraft_core_hotkey.workspace = true
-warcraft_core_item.workspace = true
-warcraft_core_quantity.workspace = true
-warcraft_core_race.workspace = true
-warcraft_core_unit.workspace = true
-warcraft_core_upgrade.workspace = true
+domain_driven_design_application.workspace = true

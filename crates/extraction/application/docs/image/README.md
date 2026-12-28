@@ -1,8 +1,10 @@
 # The images
 
 The game stores its images in formats that no other program reads easily. An extraction decodes them
-into an `Image` of `extraction_core_image` and encodes that for its destination. The two ports of
-this module do both.
+into an `Image` and encodes that for its destination. The two ports of this module do both.
+
+`Image::try_from((size, color_space, pixel_bytes))` takes the bytes of the pixels without copying them, four
+for every pixel, and is an `ImageError` where their count does not fit the size.
 
 The files of the game name an icon with the extension `blp`, such as
 `ReplaceableTextures\CommandButtons\BTNPeasant.blp`. The archive contains most of them as `dds` under a path

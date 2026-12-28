@@ -1,7 +1,7 @@
 use super::HeroStatistics;
 use crate::count_figure::CountFigure;
 use crate::floor_count::FloorCount;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
+use domain_driven_design_application::layer::{DomainLayer, Layer};
 use warcraft_core_balance::GameplayConstants;
 
 #[derive(Clone, Debug, PartialEq, PartialOrd, Copy, Default)]

@@ -12,12 +12,17 @@ workspace = true
 [lib]
 path = "src/lib.rs"
 
+[features]
+fixture = []
+
 [dependencies]
-domain_driven_design_core.workspace = true
+domain_driven_design_application.workspace = true
 extraction_core_aggregation.workspace = true
 extraction_core_image.workspace = true
 extraction_core_record.workspace = true
 extraction_core_rule.workspace = true
+extraction_core_table.workspace = true
 
 [dev-dependencies]
 extraction_core_image = { workspace = true, features = ["fixture"] }
+extraction_core_record = { workspace = true, features = ["fixture"] }

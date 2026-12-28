@@ -6,11 +6,12 @@ use crate::queue::gap::CellGap;
 use crate::queue::group::{AssignmentGroup, GroupCause};
 use crate::queue::scope::QueueScope;
 use crate::queue::spill::{NodeSpill, SpillTarget};
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::cmp::Reverse;
-use std::collections::BTreeSet;
-use warcraft_core_grid::Coordinate;
+use alloc::collections::BTreeSet;
+use alloc::vec::Vec;
+use core::cmp::Reverse;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_grid::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub(super) struct Assignment {

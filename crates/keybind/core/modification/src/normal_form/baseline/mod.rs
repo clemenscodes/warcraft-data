@@ -1,12 +1,12 @@
-use domain_driven_design_core::domain::DomainService;
-use domain_driven_design_core::entity::Entity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
+use domain_driven_design_application::domain::DomainService;
+use domain_driven_design_application::entity::Entity;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use keybind_core_ability::AbilityDefinition;
+use keybind_core_catalog::Catalog;
 use keybind_core_custom_keys::CustomKeys;
+use keybind_core_grid::{Column, Coordinate, Row};
 use keybind_core_hotkey::{AbilityIdentity, ButtonRole};
-use warcraft_core_ability::AbilityDefinition;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_grid::{Column, Coordinate, Row};
-use warcraft_core_object::Object;
+use keybind_core_object::Object;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
 pub(crate) struct AbilityPositions;

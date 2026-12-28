@@ -1,5 +1,7 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+
+const HALF: f64 = 0.5;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
 pub struct Thousandths {
@@ -14,7 +16,9 @@ impl ValueObject for Thousandths {}
 
 impl From<f32> for Thousandths {
     fn from(quantity: f32) -> Self {
-        let count = (quantity * 1000.0).round() as i64;
+        let thousandths = f64::from(quantity * 1000.0);
+        let half = HALF.copysign(thousandths);
+        let count = (thousandths + half) as i64;
         Self { count }
     }
 }

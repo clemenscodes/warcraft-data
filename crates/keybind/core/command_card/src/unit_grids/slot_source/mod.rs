@@ -1,12 +1,12 @@
 use super::card_draft::CardSlot;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_catalog::Catalog;
 use keybind_core_hotkey::AbilityIdentity;
+use keybind_core_identity::ObjectIdentity;
+use keybind_core_object::Object;
 use keybind_core_slot::SlotIdentity;
-use warcraft_core_catalog::Catalog;
-use warcraft_core_identity::ObjectIdentity;
-use warcraft_core_object::Object;
-use warcraft_core_unit::UnitDefinition;
+use keybind_core_unit::UnitDefinition;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy)]
 pub(crate) struct SlotSource<'catalog> {
@@ -87,7 +87,7 @@ impl<'catalog> SlotSource<'catalog> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
 
     #[test]
     fn an_object_without_a_visible_icon_has_no_slot() {
@@ -113,21 +113,19 @@ mod tests {
         let unit_identity = ObjectIdentity::new("Hpal");
         let slot_source = SlotSource::from((&catalog, unit_identity, &definition));
         let ability = ObjectIdentity::new("AHhb");
-        let stop_command = ObjectIdentity::new("CmdStop");
+        let command_identity = ObjectIdentity::new("CmdStop");
 
         let card_slots = [
             slot_source.maybe_ability_slot(ability),
             slot_source.maybe_research_slot(ability),
-            slot_source.maybe_command_slot(stop_command),
+            slot_source.maybe_command_slot(command_identity),
         ];
 
         let ability_identity = AbilityIdentity::from(ability);
         let ability_slot = SlotIdentity::Ability { ability_identity };
-        let command_slot = SlotIdentity::Command {
-            command_identity: stop_command,
-        };
+        let command_slot = SlotIdentity::Command { command_identity };
         let ability_object = catalog.maybe_object(ability).unwrap();
-        let command_object = catalog.maybe_object(stop_command).unwrap();
+        let command_object = catalog.maybe_object(command_identity).unwrap();
         let button_position = ability_object.maybe_default_button_position();
         let research_position = ability_object.maybe_default_research_button_position();
         let command_position = command_object.maybe_default_button_position();

@@ -4,7 +4,7 @@ use crate::files::FileArguments;
 use crate::paths::PathArguments;
 use crate::report::ProgramReport;
 use clap::Subcommand;
-use domain_driven_design_core::layer::{Layer, PresentationLayer};
+use domain_driven_design_application::layer::{Layer, PresentationLayer};
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Subcommand)]
 pub(crate) enum Request {

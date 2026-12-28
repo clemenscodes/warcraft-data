@@ -1,6 +1,8 @@
 use crate::entries::Entries;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::format;
+use alloc::string::String;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_section::assignments::assignment::value::Value;
 use extraction_core_section::text::{HeaderSyntax, SectionedText, SourceText};
 

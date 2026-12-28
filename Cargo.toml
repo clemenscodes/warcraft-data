@@ -1,28 +1,31 @@
 [workspace]
 resolver = "3"
 members = [
-  "crates/warcraft/core/memory_value",
   "crates/warcraft/core/identity",
   "crates/warcraft/core/quantity",
   "crates/warcraft/core/race",
   "crates/warcraft/core/grid",
   "crates/warcraft/core/combat",
-  "crates/warcraft/core/version",
-  "crates/warcraft/core/text",
+  "crates/keybind/core/text",
   "crates/warcraft/core/balance",
   "crates/warcraft/core/ability",
-  "crates/warcraft/core/command",
-  "crates/warcraft/core/item",
   "crates/warcraft/core/upgrade",
   "crates/warcraft/core/unit",
   "crates/warcraft/core/object",
-  "crates/warcraft/core/player",
   "crates/warcraft/core/statistics",
-  "crates/warcraft/core/key",
-  "crates/warcraft/core/hotkey",
+  "crates/keybind/core/key",
   "crates/warcraft/core/catalog",
   "crates/warcraft/application",
-  "crates/warcraft/infrastructure/catalog_source/json",
+  "crates/warcraft/infrastructure/catalog/source/json",
+  "crates/warcraft/infrastructure/catalog/destination/json",
+  "crates/keybind/core/identity",
+  "crates/keybind/core/grid",
+  "crates/keybind/core/system_hotkey",
+  "crates/keybind/core/upgrade",
+  "crates/keybind/core/ability",
+  "crates/keybind/core/unit",
+  "crates/keybind/core/object",
+  "crates/keybind/core/catalog",
   "crates/keybind/core/hotkey",
   "crates/keybind/core/slot",
   "crates/keybind/core/layout",
@@ -32,8 +35,8 @@ members = [
   "crates/keybind/core/conflict",
   "crates/keybind/core/collision",
   "crates/keybind/core/modification",
-  "crates/keybind/core/editor_history",
   "crates/keybind/application",
+  "crates/keybind/infrastructure/game_source/warcraft",
   "crates/keybind/infrastructure/template_catalog/memory",
   "crates/keybind/infrastructure/default_text_destination/file_system",
   "crates/keybind/presentation/command_line",
@@ -45,7 +48,7 @@ members = [
   "crates/extraction/core/image",
   "crates/extraction/application",
   "crates/extraction/infrastructure/archive/casc",
-  "crates/extraction/infrastructure/catalog_destination/json",
+  "crates/extraction/infrastructure/catalog_destination/warcraft",
   "crates/extraction/infrastructure/file_destination/directory",
   "crates/extraction/infrastructure/image/decoder/direct_draw_surface",
   "crates/extraction/infrastructure/image/encoder/portable_network_graphics",
@@ -53,7 +56,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.12.0"
+version = "0.13.0"
 edition = "2024"
 publish = false
 license = "AGPL-3.0-only"
@@ -67,7 +70,7 @@ unsafe_code = "forbid"
 name = "warcraft_data"
 
 [workspace.dependencies]
-domain_driven_design_core = { git = "https://github.com/clemenscodes/ddd" }
+domain_driven_design_application = { git = "https://github.com/clemenscodes/ddd" }
 bcdec_rs = "=0.2.0"
 casclib = { git = "https://github.com/clemenscodes/casclib-rs.git" }
 clap = { version = "=4.6.6", features = ["derive", "env", "string"] }
@@ -75,28 +78,31 @@ ddsfile = "=0.6.0"
 image = { version = "=0.25.10", default-features = false, features = ["png"] }
 serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = "=1.0.157"
-warcraft_core_memory_value = { path = "crates/warcraft/core/memory_value" }
 warcraft_core_identity = { path = "crates/warcraft/core/identity" }
 warcraft_core_quantity = { path = "crates/warcraft/core/quantity" }
 warcraft_core_race = { path = "crates/warcraft/core/race" }
 warcraft_core_grid = { path = "crates/warcraft/core/grid" }
 warcraft_core_combat = { path = "crates/warcraft/core/combat" }
-warcraft_core_version = { path = "crates/warcraft/core/version" }
-warcraft_core_text = { path = "crates/warcraft/core/text" }
+keybind_core_text = { path = "crates/keybind/core/text" }
 warcraft_core_balance = { path = "crates/warcraft/core/balance" }
 warcraft_core_ability = { path = "crates/warcraft/core/ability" }
-warcraft_core_command = { path = "crates/warcraft/core/command" }
-warcraft_core_item = { path = "crates/warcraft/core/item" }
 warcraft_core_upgrade = { path = "crates/warcraft/core/upgrade" }
 warcraft_core_unit = { path = "crates/warcraft/core/unit" }
 warcraft_core_object = { path = "crates/warcraft/core/object" }
-warcraft_core_player = { path = "crates/warcraft/core/player" }
 warcraft_core_statistics = { path = "crates/warcraft/core/statistics" }
-warcraft_core_key = { path = "crates/warcraft/core/key" }
-warcraft_core_hotkey = { path = "crates/warcraft/core/hotkey" }
+keybind_core_key = { path = "crates/keybind/core/key" }
 warcraft_core_catalog = { path = "crates/warcraft/core/catalog" }
 warcraft_application = { path = "crates/warcraft/application" }
-warcraft_infrastructure_catalog_source_json = { path = "crates/warcraft/infrastructure/catalog_source/json" }
+warcraft_infrastructure_catalog_source_json = { path = "crates/warcraft/infrastructure/catalog/source/json" }
+warcraft_infrastructure_catalog_destination_json = { path = "crates/warcraft/infrastructure/catalog/destination/json" }
+keybind_core_identity = { path = "crates/keybind/core/identity" }
+keybind_core_grid = { path = "crates/keybind/core/grid" }
+keybind_core_system_hotkey = { path = "crates/keybind/core/system_hotkey" }
+keybind_core_upgrade = { path = "crates/keybind/core/upgrade" }
+keybind_core_ability = { path = "crates/keybind/core/ability" }
+keybind_core_unit = { path = "crates/keybind/core/unit" }
+keybind_core_object = { path = "crates/keybind/core/object" }
+keybind_core_catalog = { path = "crates/keybind/core/catalog" }
 keybind_core_hotkey = { path = "crates/keybind/core/hotkey" }
 keybind_core_slot = { path = "crates/keybind/core/slot" }
 keybind_core_layout = { path = "crates/keybind/core/layout" }
@@ -106,8 +112,8 @@ keybind_core_command_card = { path = "crates/keybind/core/command_card" }
 keybind_core_conflict = { path = "crates/keybind/core/conflict" }
 keybind_core_collision = { path = "crates/keybind/core/collision" }
 keybind_core_modification = { path = "crates/keybind/core/modification" }
-keybind_core_editor_history = { path = "crates/keybind/core/editor_history" }
 keybind_application = { path = "crates/keybind/application" }
+keybind_infrastructure_game_source_warcraft = { path = "crates/keybind/infrastructure/game_source/warcraft" }
 keybind_infrastructure_template_catalog_memory = { path = "crates/keybind/infrastructure/template_catalog/memory" }
 keybind_infrastructure_default_text_destination_file_system = { path = "crates/keybind/infrastructure/default_text_destination/file_system" }
 keybind_presentation_command_line = { path = "crates/keybind/presentation/command_line" }
@@ -119,7 +125,7 @@ extraction_core_aggregation = { path = "crates/extraction/core/aggregation" }
 extraction_core_image = { path = "crates/extraction/core/image" }
 extraction_application = { path = "crates/extraction/application" }
 extraction_infrastructure_archive_casc = { path = "crates/extraction/infrastructure/archive/casc" }
-extraction_infrastructure_catalog_destination_json = { path = "crates/extraction/infrastructure/catalog_destination/json" }
+extraction_infrastructure_catalog_destination_warcraft = { path = "crates/extraction/infrastructure/catalog_destination/warcraft" }
 extraction_infrastructure_file_destination_directory = { path = "crates/extraction/infrastructure/file_destination/directory" }
 extraction_infrastructure_image_decoder_direct_draw_surface = { path = "crates/extraction/infrastructure/image/decoder/direct_draw_surface" }
 extraction_infrastructure_image_encoder_portable_network_graphics = { path = "crates/extraction/infrastructure/image/encoder/portable_network_graphics" }

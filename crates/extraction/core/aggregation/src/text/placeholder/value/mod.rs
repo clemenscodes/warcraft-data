@@ -1,6 +1,12 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::fmt;
+mod integer;
+
+use alloc::format;
+use alloc::string::String;
+use alloc::string::ToString;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use integer::NearestInteger;
 
 const INTEGER_TOLERANCE: f32 = 1e-4;
 
@@ -17,12 +23,11 @@ impl ValueObject for PlaceholderValue {}
 
 impl PlaceholderValue {
     fn format_integer(quantity: f32) -> String {
-        let integer = quantity.round() + 0.0;
-        integer.to_string()
+        NearestInteger::from(quantity).integer().to_string()
     }
 
     fn format_decimal(quantity: f32) -> String {
-        if (quantity - quantity.round()).abs() < INTEGER_TOLERANCE {
+        if (quantity - NearestInteger::from(quantity).integer()).abs() < INTEGER_TOLERANCE {
             Self::format_integer(quantity)
         } else {
             let decimal_text = format!("{quantity:.2}");

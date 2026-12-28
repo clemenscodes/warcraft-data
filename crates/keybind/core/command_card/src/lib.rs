@@ -1,3 +1,7 @@
+#![no_std]
+
+extern crate alloc;
+
 pub mod binding_overview;
 mod catalog_grids;
 mod command_grid;

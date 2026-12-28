@@ -1,10 +1,10 @@
 mod error;
 
 use crate::slot_identity::SlotIdentity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use error::CommandCardError;
-use warcraft_core_grid::Coordinate;
+use keybind_core_grid::Coordinate;
 
 const COLUMN_COUNT: usize = 4;
 const ROW_COUNT: usize = 3;
@@ -64,7 +64,8 @@ impl CommandCard {
 mod tests {
     use super::*;
     use crate::slot_identity::tests::fixture::{ability_factory, command_factory};
-    use warcraft_core_grid::{Column, Row};
+    use alloc::vec::Vec;
+    use keybind_core_grid::{Column, Row};
 
     #[test]
     fn the_default_card_has_no_slot() {

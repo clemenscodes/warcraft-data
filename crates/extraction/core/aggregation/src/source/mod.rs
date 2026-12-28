@@ -2,9 +2,10 @@ pub(crate) mod cells;
 pub(crate) mod tooltip;
 
 use crate::text::placeholder::PlaceholderText;
+use alloc::string::String;
 use cells::SourceCells;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use extraction_core_record::identity::RecordIdentity;
 use extraction_core_rule::game_data::GameData;
 use extraction_core_rule::object::position::ButtonPositions;
@@ -59,6 +60,7 @@ pub(crate) mod tests {
 
     pub(crate) mod fixture {
         use super::*;
+        use alloc::format;
         use extraction_core_record::identity::IdentityList;
         use extraction_core_rule::Rule;
         use extraction_core_rule::archive_path::ArchivePath;

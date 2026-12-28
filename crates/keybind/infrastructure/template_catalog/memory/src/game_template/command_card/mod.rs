@@ -1,9 +1,9 @@
 #[cfg(test)]
 mod tests {
     use crate::game_template::tests::fixture::game_factory;
-    use keybind_core_command_card::{GridRole, ReplacementUnits};
-    use keybind_core_slot::SlotIdentity;
-    use warcraft_core_identity::ObjectIdentity;
+    use keybind_application::command_card::{GridRole, ReplacementUnits};
+    use keybind_application::identity::ObjectIdentity;
+    use keybind_application::slot::SlotIdentity;
 
     mod helper {
         use super::*;

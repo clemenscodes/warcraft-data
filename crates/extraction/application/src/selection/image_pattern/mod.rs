@@ -4,7 +4,7 @@ use super::targets::Targets;
 use super::targets::target::{Representation, Target};
 use crate::archive::paths::path::ArchivePath;
 use crate::file_destination::path::DestinationPath;
-use domain_driven_design_core::layer::{ApplicationLayer, Layer};
+use domain_driven_design_application::layer::{ApplicationLayer, Layer};
 
 const IMAGE_EXTENSIONS: [&str; 2] = [".blp", ".dds"];
 

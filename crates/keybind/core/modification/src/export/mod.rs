@@ -1,9 +1,9 @@
 use crate::normal_form::{AbilityPositions, ShopPositions, prune_abilities};
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use keybind_core_catalog::Catalog;
 use keybind_core_custom_keys::CustomKeys;
-use std::fmt;
-use warcraft_core_catalog::Catalog;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct KeysExport {
@@ -43,7 +43,8 @@ impl fmt::Display for KeysExport {
 mod tests {
     use super::*;
     use crate::position::tests::fixture::custom_keys_factory;
-    use warcraft_core_catalog::tests::fixture::catalog_factory;
+    use alloc::string::ToString;
+    use keybind_core_catalog::tests::fixture::catalog_factory;
 
     #[test]
     fn an_export_completes_the_file_with_the_baseline_and_its_positions() {

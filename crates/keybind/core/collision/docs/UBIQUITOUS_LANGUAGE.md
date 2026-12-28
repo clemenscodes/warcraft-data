@@ -17,6 +17,7 @@
 | Count Collisions | To count the collisions of every kind. |
 | Cross Unit Collision Report | The collisions of slots several units share. |
 | Cross Unit Report | The report of the collisions across units. |
+| Group | The slots of a cell that shared units connect. |
 | Group Count | The count of the position groups. |
 | Group Slots | To group the slots of every grid by their cells. |
 | Has Collision | Whether a report contains a collision. |

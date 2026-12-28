@@ -5,9 +5,7 @@ returns every part of it; a getter whose name starts with `maybe` returns a part
 for some abilities.
 
 An ability has up to `MAXIMUM_ABILITY_LEVEL` levels, and its cooldowns and its evasion chances have
-one entry for each. `try_resolve_cooldown(level)` and `try_resolve_evasion_chance(level)` return the
-entry of a level, which counts from 1, and an `AbilityLevelError` for a level the ability does not
-have.
+one entry for each.
 
 `maybe_code` is the mechanic several abilities share, and `maybe_morph_unit` the unit an ability
 turns its caster into.

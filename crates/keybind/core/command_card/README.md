@@ -1,7 +1,7 @@
 # keybind_core_command_card
 
 The grids of the units: which buttons a unit shows and in which cell the game gives each one. `UnitGrids`
-is a `ReadModel` of `domain_driven_design_core` with a `CommandGrid` for every `GridRole` of a unit: the
+is a `ReadModel` of `domain_driven_design_application` with a `CommandGrid` for every `GridRole` of a unit: the
 main command card, the menu of the structures of a worker, the uprooted form of an ancient and the skill
 tree of a hero. `CatalogGrids` contains the grids of every unit of a catalog. It is computed once with
 `From<&Catalog>` and passed along; its clone shares the grids.

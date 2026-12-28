@@ -1,11 +1,11 @@
 pub mod object;
 
 use crate::identity::RecordIdentity;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::collections::{BTreeMap, btree_map};
+use core::ops::Add;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 use object::ObjectRecord;
-use std::collections::{BTreeMap, btree_map};
-use std::ops::Add;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct ObjectRecords {
@@ -68,6 +68,9 @@ impl<'objects> IntoIterator for &'objects ObjectRecords {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::String;
+    use alloc::vec;
+    use alloc::vec::Vec;
     use object::definition::DefinitionRecord;
     use object::definition::item::ItemRecord;
 

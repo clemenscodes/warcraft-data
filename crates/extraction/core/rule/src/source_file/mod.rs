@@ -1,8 +1,8 @@
 mod error;
 
 use crate::archive_path::ArchivePath;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 pub use error::SourceFileError;
 use extraction_core_section::text::SourceText;
 
@@ -42,6 +42,7 @@ impl TryFrom<(ArchivePath, &[u8])> for SourceFile {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+    use alloc::string::ToString;
 
     pub(crate) mod fixture {
         use super::*;

@@ -13,15 +13,7 @@ workspace = true
 path = "src/lib.rs"
 
 [dependencies]
-domain_driven_design_core.workspace = true
+domain_driven_design_application.workspace = true
 extraction_core_record.workspace = true
 extraction_core_section.workspace = true
 extraction_core_table.workspace = true
-warcraft_core_ability.workspace = true
-warcraft_core_balance.workspace = true
-warcraft_core_grid.workspace = true
-warcraft_core_hotkey.workspace = true
-warcraft_core_item.workspace = true
-warcraft_core_quantity.workspace = true
-warcraft_core_race.workspace = true
-warcraft_core_unit.workspace = true

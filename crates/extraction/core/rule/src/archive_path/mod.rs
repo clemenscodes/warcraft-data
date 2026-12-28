@@ -1,6 +1,7 @@
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
-use std::fmt;
+use alloc::string::String;
+use core::fmt;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
 
 const BASE_DIRECTORY: &str = "war3.w3mod:units";
 const ENGLISH_DIRECTORY: &str = "enus.w3mod:units";
@@ -64,6 +65,7 @@ impl fmt::Display for ArchivePath {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use alloc::string::ToString;
 
     #[test]
     fn the_file_name_of_a_path_follows_its_last_slash() {

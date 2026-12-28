@@ -3,11 +3,12 @@ use crate::archive_path::ArchivePath;
 use crate::entries::{Entries, Entry};
 use crate::section_values::SectionValues;
 use crate::source_file::SourceFile;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use extraction_core_record::coordinate::Coordinate;
 use extraction_core_section::Section;
 use extraction_core_section::text::{HeaderSyntax, SectionedText};
-use warcraft_core_grid::Coordinate;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub struct AbilityButton {

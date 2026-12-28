@@ -1,10 +1,12 @@
 use crate::thousandths::Thousandths;
-use domain_driven_design_core::layer::{DomainLayer, Layer};
-use domain_driven_design_core::value_object::ValueObject;
+use alloc::string::String;
+use alloc::vec::Vec;
+use core::str::FromStr;
+use domain_driven_design_application::layer::{DomainLayer, Layer};
+use domain_driven_design_application::value_object::ValueObject;
+use extraction_core_record::gameplay_constants::damage_matrix::DamageEffectiveness;
+use extraction_core_record::quantity::Multiplier;
 use extraction_core_section::text::{HeaderSyntax, SectionedText, SourceText};
-use std::str::FromStr;
-use warcraft_core_balance::DamageEffectiveness;
-use warcraft_core_quantity::Multiplier;
 
 const SEPARATOR: char = ',';
 const STANDARD_THOUSANDTHS: u32 = 1000;
@@ -37,7 +39,7 @@ impl ConstantValues {
     pub(crate) fn maybe_effectiveness(&self, key_text: &str) -> Option<DamageEffectiveness> {
         let value = self.filter_values(key_text).next_back()?;
         let mut quantities = value.split(SEPARATOR).map(str::trim).map(f32::from_str);
-        let multipliers = std::array::from_fn(|_| {
+        let multipliers = core::array::from_fn(|_| {
             quantities
                 .next()
                 .into_iter()
@@ -46,7 +48,7 @@ impl ConstantValues {
                 .next()
                 .unwrap_or(Multiplier::from(STANDARD_THOUSANDTHS))
         });
-        Some(DamageEffectiveness::from(multipliers))
+        Some(DamageEffectiveness { multipliers })
     }
 
     pub(crate) fn has_multiplier(&self, key_text: &str) -> bool {
