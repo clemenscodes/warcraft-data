@@ -15,6 +15,7 @@ pub(crate) mod tests {
         use keybind_application::modification::normal_form::NormalForm;
         use keybind_application::template::catalog::TemplateCatalog as _;
         use keybind_infrastructure_game_source_warcraft::GameSource;
+        use warcraft_application::catalog::source::CatalogSource as _;
         use warcraft_infrastructure_catalog_source_json::CatalogSource;
 
         #[derive(Clone, Debug)]
@@ -26,7 +27,9 @@ pub(crate) mod tests {
         }
 
         pub(crate) fn game_factory() -> Game {
-            let game_source = GameSource::from(CatalogSource::from(()));
+            let catalog_record = CatalogSource::from(()).try_read_catalog().unwrap();
+            let game_catalog = warcraft_application::catalog::Catalog::from(catalog_record.clone());
+            let game_source = GameSource::from((game_catalog, catalog_record));
             let game_record = game_source.try_read_game().unwrap();
             let catalog = Catalog::from(game_record.clone());
             let catalog_grids = CatalogGrids::from(&catalog);

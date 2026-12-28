@@ -6,38 +6,43 @@ use domain_driven_design_application::layer::{InfrastructureLayer, Layer};
 use domain_driven_design_application::port::{DrivenPort, Port};
 use keybind_application::game::record::GameRecord;
 use keybind_application::game::source;
+use std::convert::Infallible;
 use translation::GameTranslation;
-use warcraft_application::catalog::source::CatalogSource;
+use warcraft_application::catalog::Catalog;
+use warcraft_application::catalog::record::CatalogRecord;
 
-#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Copy, Default)]
-pub struct GameSource<Source> {
-    catalog_source: Source,
+#[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
+pub struct GameSource {
+    catalog: Catalog,
+    catalog_record: CatalogRecord<'static>,
 }
 
-impl<Source> Layer for GameSource<Source> {
+impl Layer for GameSource {
     type Layer = InfrastructureLayer;
 }
 
-impl<Source> Adapter for GameSource<Source> {}
+impl Adapter for GameSource {}
 
-impl<Source> AntiCorruptionLayer for GameSource<Source> {}
+impl AntiCorruptionLayer for GameSource {}
 
-impl<Source> Port for GameSource<Source> {}
+impl Port for GameSource {}
 
-impl<Source> DrivenPort for GameSource<Source> {}
+impl DrivenPort for GameSource {}
 
-impl<Source: CatalogSource> From<Source> for GameSource<Source> {
-    fn from(catalog_source: Source) -> Self {
-        Self { catalog_source }
+impl From<(Catalog, CatalogRecord<'static>)> for GameSource {
+    fn from((catalog, catalog_record): (Catalog, CatalogRecord<'static>)) -> Self {
+        Self {
+            catalog,
+            catalog_record,
+        }
     }
 }
 
-impl<Source: CatalogSource> source::GameSource for GameSource<Source> {
-    type GameSourceError = Source::CatalogSourceError;
+impl source::GameSource for GameSource {
+    type GameSourceError = Infallible;
 
     fn try_read_game(&self) -> Result<GameRecord, Self::GameSourceError> {
-        let catalog_record = self.catalog_source.try_read_catalog()?;
-        let translation = GameTranslation::from(catalog_record);
+        let translation = GameTranslation::from((&self.catalog, self.catalog_record.clone()));
         Ok(GameRecord::from(translation))
     }
 }
@@ -46,44 +51,13 @@ impl<Source: CatalogSource> source::GameSource for GameSource<Source> {
 mod tests {
     use super::*;
     use keybind_application::game::source::GameSource as _;
-    use warcraft_application::catalog::record::CatalogRecord;
-
-    mod fixture {
-        use super::*;
-
-        pub(super) struct CatalogSource {
-            pub(super) catalog_record: Result<CatalogRecord<'static>, String>,
-        }
-
-        impl Layer for CatalogSource {
-            type Layer = InfrastructureLayer;
-        }
-
-        impl Adapter for CatalogSource {}
-
-        impl Port for CatalogSource {}
-
-        impl DrivenPort for CatalogSource {}
-
-        impl warcraft_application::catalog::source::CatalogSource for CatalogSource {
-            type CatalogSourceError = String;
-
-            fn try_read_catalog(&self) -> Result<CatalogRecord<'static>, Self::CatalogSourceError> {
-                self.catalog_record.clone()
-            }
-        }
-    }
 
     #[test]
-    fn a_catalog_reads_as_a_game_and_an_error_remains_the_error_of_its_source() {
-        let error = String::from("the catalog has no document");
-        let catalog_records = [Ok(CatalogRecord::default()), Err(error.clone())];
+    fn a_catalog_and_its_record_read_as_a_game() {
+        let game_source = GameSource::from((Catalog::default(), CatalogRecord::default()));
 
-        let game_records = catalog_records.map(|catalog_record| {
-            let catalog_source = fixture::CatalogSource { catalog_record };
-            GameSource::from(catalog_source).try_read_game()
-        });
+        let game_record = game_source.try_read_game();
 
-        assert_eq!(game_records, [Ok(GameRecord::default()), Err(error)]);
+        assert_eq!(game_record, Ok(GameRecord::default()));
     }
 }

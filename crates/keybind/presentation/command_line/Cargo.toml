@@ -18,4 +18,5 @@ domain_driven_design_application.workspace = true
 keybind_application.workspace = true
 keybind_infrastructure_default_text_destination_file_system.workspace = true
 keybind_infrastructure_game_source_warcraft.workspace = true
+warcraft_application.workspace = true
 warcraft_infrastructure_catalog_source_json.workspace = true

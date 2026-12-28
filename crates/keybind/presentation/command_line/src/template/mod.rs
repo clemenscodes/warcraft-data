@@ -7,12 +7,15 @@ use keybind_application::template::generator::{TemplateGeneration, TemplateGener
 use keybind_infrastructure_default_text_destination_file_system::DefaultTextDestination;
 use keybind_infrastructure_game_source_warcraft::GameSource;
 use std::path::PathBuf;
+use warcraft_application::catalog::Catalog;
+use warcraft_application::catalog::record::CatalogRecord;
+use warcraft_application::catalog::source::CatalogSource as _;
 use warcraft_infrastructure_catalog_source_json::CatalogSource;
 
 struct TemplateComposition;
 
 impl GeneratorComposition for TemplateComposition {
-    type GameSource = GameSource<CatalogSource>;
+    type GameSource = GameSource;
     type DefaultTextDestination = DefaultTextDestination;
 }
 
@@ -34,7 +37,18 @@ impl Layer for TemplateArguments {
 
 impl TemplateArguments {
     pub(crate) fn try_compose_report(&self) -> Result<String, ProgramError> {
-        let game_source = GameSource::from(CatalogSource::from(()));
+        let catalog_record = CatalogSource::from(()).try_read_catalog();
+        catalog_record
+            .map_err(ProgramError::from)
+            .and_then(|catalog_record| self.try_generate_template(catalog_record))
+    }
+
+    fn try_generate_template(
+        &self,
+        catalog_record: CatalogRecord<'static>,
+    ) -> Result<String, ProgramError> {
+        let catalog = Catalog::from(catalog_record.clone());
+        let game_source = GameSource::from((catalog, catalog_record));
         let default_text_destination = DefaultTextDestination::from(self.template_path.clone());
         let generator: TemplateGenerator<TemplateComposition> = TemplateGenerator::from((
             game_source,

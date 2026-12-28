@@ -20,27 +20,27 @@ use warcraft_application::catalog::record::{talent_variant, unit_swap};
 use warcraft_application::identity;
 
 #[derive(Clone, Debug, PartialEq, Eq, Hash, PartialOrd, Ord)]
-pub(crate) struct GameTranslation {
-    catalog: Catalog,
+pub(crate) struct GameTranslation<'catalog> {
+    catalog: &'catalog Catalog,
     catalog_record: CatalogRecord<'static>,
 }
 
-impl Layer for GameTranslation {
+impl Layer for GameTranslation<'_> {
     type Layer = InfrastructureLayer;
 }
 
-impl AntiCorruptionLayer for GameTranslation {}
+impl AntiCorruptionLayer for GameTranslation<'_> {}
 
-impl From<CatalogRecord<'static>> for GameTranslation {
-    fn from(catalog_record: CatalogRecord<'static>) -> Self {
+impl<'catalog> From<(&'catalog Catalog, CatalogRecord<'static>)> for GameTranslation<'catalog> {
+    fn from((catalog, catalog_record): (&'catalog Catalog, CatalogRecord<'static>)) -> Self {
         Self {
-            catalog: Catalog::from(catalog_record.clone()),
+            catalog,
             catalog_record,
         }
     }
 }
 
-impl GameTranslation {
+impl GameTranslation<'_> {
     pub(crate) fn translate_identities(
         identities: impl IntoIterator<Item = identity::ObjectIdentity>,
     ) -> Vec<ObjectIdentity> {
@@ -90,8 +90,8 @@ impl GameTranslation {
     }
 }
 
-impl From<GameTranslation> for GameRecord {
-    fn from(translation: GameTranslation) -> Self {
+impl From<GameTranslation<'_>> for GameRecord {
+    fn from(translation: GameTranslation<'_>) -> Self {
         let GameTranslation {
             catalog,
             catalog_record,
@@ -107,7 +107,7 @@ impl From<GameTranslation> for GameRecord {
             gameplay_constants: _,
         } = catalog_record;
         let object_records = objects.into_iter().map(|object_record| {
-            let object_translation = ObjectTranslation::from((&catalog, object_record));
+            let object_translation = ObjectTranslation::from((catalog, object_record));
             ObjectRecord::from(object_translation)
         });
         let default_records = default_hotkeys
@@ -180,7 +180,9 @@ mod tests {
     fn a_game_contains_what_the_catalog_answers_about_its_objects() {
         let catalog_record = fixture::catalog_record_factory();
 
-        let game_record = GameRecord::from(GameTranslation::from(catalog_record));
+        let catalog = Catalog::from(catalog_record.clone());
+        let game_translation = GameTranslation::from((&catalog, catalog_record));
+        let game_record = GameRecord::from(game_translation);
 
         let talent_variant = TalentVariantRecord {
             talent: ObjectIdentity::new("AHta"),

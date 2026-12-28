@@ -11,7 +11,6 @@
 | Keybind Infrastructure Game Source Warcraft | The crate keybind_infrastructure_game_source_warcraft. |
 | Localized Record | The record of the hotkeys of a section in the language of the game. |
 | Object Translation | The translation of an object. |
-| Source | The source of the catalog this source reads. |
 | System Hotkey Translation | The translation of a system hotkey. |
 | Translate Class | Translate a class. |
 | Translate Column | Translate a column. |

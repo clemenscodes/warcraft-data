@@ -1,9 +1,9 @@
 # keybind_infrastructure_game_source_warcraft
 
 The port of the game filled with a source of the family `warcraft`. `GameSource` fills the driven port
-`game::source::GameSource` of `keybind_application`. It reads the catalog from any
-`catalog::source::CatalogSource` of `warcraft_application` and translates its record into the record of
-the game the hotkeys need.
+`game::source::GameSource` of `keybind_application`. It contains a catalog of
+`warcraft_application` with its record and translates them into the record of the game the hotkeys
+need.
 
 It belongs to the layer of the infrastructure, is an anti-corruption layer, and has the tags `keybind`
 and `infrastructure`. The two families share no type, and only this crate knows both. Its tests touch

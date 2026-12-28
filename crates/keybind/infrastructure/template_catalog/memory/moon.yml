@@ -10,5 +10,7 @@ dependsOn:
   - 'keybind_application'
   - id: 'keybind_infrastructure_game_source_warcraft'
     scope: 'development'
+  - id: 'warcraft_application'
+    scope: 'development'
   - id: 'warcraft_infrastructure_catalog_source_json'
     scope: 'development'
