@@ -400,14 +400,11 @@ mod tests {
     }
 
     #[test]
-    fn a_blank_search_lists_the_units_of_every_race() {
+    fn a_blank_search_lists_the_units_of_the_selected_race() {
         let units = helper::search_units("   ");
 
-        assert!(
-            ["hfoo", "opeo", "nctl"]
-                .iter()
-                .all(|unit| units.contains(unit))
-        );
+        assert!(units.contains(&"hfoo"));
+        assert_eq!(units, helper::filter_race_units(Race::Human, MELEE));
     }
 
     #[test]

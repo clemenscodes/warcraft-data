@@ -24,8 +24,7 @@ impl From<&str> for SearchText {
 
 impl SearchText {
     pub(crate) fn compare_name(&self, unit: ObjectIdentity, name_text: &str) -> SearchResult {
-        let has_name = self.text.is_empty()
-            || name_text.contains(&self.text)
+        let has_name = name_text.contains(&self.text)
             || self.has_identity(unit)
             || self.has_words(name_text);
         if has_name {
@@ -111,14 +110,6 @@ mod tests {
 
         assert_eq!(result, SearchResult::Containment);
         assert_eq!(counterpart, SearchResult::Containment);
-    }
-
-    #[test]
-    fn a_blank_text_is_contained_in_every_name_and_every_ability() {
-        let result = helper::compare_name("   ", "hfoo", "footman");
-
-        assert_eq!(result, SearchResult::Containment);
-        assert_eq!(helper::compare_abilities("", ""), SearchResult::Containment);
     }
 
     #[test]

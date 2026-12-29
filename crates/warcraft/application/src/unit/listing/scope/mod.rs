@@ -28,7 +28,7 @@ impl Layer for UnitScope<'_> {
 impl<'filter> From<&'filter UnitFilter> for UnitScope<'filter> {
     fn from(filter: &'filter UnitFilter) -> Self {
         let blueprint = filter.blueprint();
-        if blueprint.search_text.is_empty() {
+        if blueprint.search_text.trim().is_empty() {
             Self::Browser {
                 race: blueprint.race,
                 modes: blueprint.modes,

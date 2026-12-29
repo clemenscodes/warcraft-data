@@ -193,6 +193,7 @@ those of this repository.
 | `format`, `statix`, `deadnix`, `rustfmt`, `shell` | what `nixfmt`, `statix`, `deadnix`, `cargo fmt` and `shellcheck` report |
 | `comment` | a comment in Nix, shell, Python or Rust, the shebang excepted, test modules included |
 | `unsafe-code` | `unsafe`, the lint `unsafe_code` set in the manifest of a crate, and a workspace manifest that does not forbid it |
+| `lint` | a crate without `[lints]` with `workspace = true`, and a crate with an admitted `unsafe` whose own lints lack `warnings = "deny"` |
 | `language` | an identifier not made, without a gap, of whole terms of its languages: its own `vocabulary.toml`, those of the crates it depends on, linked crates included, the foreign crates its manifest names, and Rust; an identifier with letters outside ASCII. A name the code declares, a binding, a field or an item, passes only on terms; a name a foreign language lists may be used but not declared again, so a parameter `runtime` needs the term `Runtime` |
 | `ubiquitous-language` | a book `docs/UBIQUITOUS_LANGUAGE.md` that differs from what `gates book` prints from the `vocabulary.toml` |
 | `participle` | a term whose head, its last word, is a participle; a noun of a product that ends in -ing or -ed, such as `Posting`, joins `nouns` in `gates.toml` |
